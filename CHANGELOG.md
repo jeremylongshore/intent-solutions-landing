@@ -1,3 +1,14 @@
+# Release v4.19.2
+
+**Release Date**: 2026-11-29
+
+## Changes since v4.19.1
+
+- chore: release v4.19.2 [skip ci] (98f9633)
+- content(field-notes): add rebrand-site-remap-css-design-tokens (0892f41)
+
+---
+
 # Release v4.19.1
 
 **Release Date**: 2026-11-28
