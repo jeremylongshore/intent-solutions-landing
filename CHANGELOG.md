@@ -1,3 +1,14 @@
+# Release v4.20.0
+
+**Release Date**: 2026-11-29
+
+## Changes since v4.19.2
+
+- chore: release v4.20.0 [skip ci] (eed28dd)
+- feat(home): replace the single Outreach feature with a brief for all demos (#107) (782599f)
+
+---
+
 # Release v4.19.2
 
 **Release Date**: 2026-11-29
