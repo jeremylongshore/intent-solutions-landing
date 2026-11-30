@@ -1,3 +1,14 @@
+# Release v4.20.1
+
+**Release Date**: 2026-11-30
+
+## Changes since v4.20.0
+
+- chore: release v4.20.1 [skip ci] (bcc999a)
+- content(field-notes): add brief-search-agents-to-disprove-novelty (6dfaefa)
+
+---
+
 # Release v4.20.0
 
 **Release Date**: 2026-11-29
