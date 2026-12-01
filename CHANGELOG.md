@@ -1,3 +1,14 @@
+# Release v4.21.0
+
+**Release Date**: 2026-12-01
+
+## Changes since v4.20.1
+
+- chore: release v4.21.0 [skip ci] (a8d20bb)
+- feat(home): lead the hero doors with Meet the team and set the estate-bar accent to stripe yellow (#108) (5449e92)
+
+---
+
 # Release v4.20.1
 
 **Release Date**: 2026-11-30
