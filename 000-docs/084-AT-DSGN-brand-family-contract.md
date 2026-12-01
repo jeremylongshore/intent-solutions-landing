@@ -83,3 +83,9 @@ JeremyLongshore.com keeps its own founder expression. The operating and financia
 stay dark figure panels, recoloured from navy and peach to warm neutrals and stripe yellow at their
 sources (`src/diagrams/`, `scripts/build-financial-diagrams.mjs`); the generated atlas pages follow.
 The shared estate bar (000-docs/088) keeps its own palette until it is rolled estate-wide.
+
+**2026-12-01 follow-up.** The master site sets the one thing 088 lets a carrier vary: its
+current-property accent in the estate bar is now stripe yellow (`--estate-accent:
+var(--intent-stripe)`, 12.6:1 on the bar). The bar's mono capitals and shared palette stay, per
+088's October 26 addendum. The homepage hero's door links now lead with "Meet the team", which
+jumps to the team section (`#team`).

@@ -335,3 +335,8 @@ html { scroll-padding-top: 5rem; }
     font-size: 2rem;
   }
 }
+
+/* Estate bar: 088 lets a carrier set only the current-property accent. The master site's is
+   stripe yellow (road-stripe identity, 084 amendment), 12.6:1 on the bar's #050506. The doubled
+   class outranks the shared default whatever order the two stylesheets load in. */
+.is-estate-bar.is-estate-bar { --estate-accent: var(--intent-stripe); }
