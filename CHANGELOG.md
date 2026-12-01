@@ -1,3 +1,14 @@
+# Release v4.21.1
+
+**Release Date**: 2026-12-01
+
+## Changes since v4.21.0
+
+- chore: release v4.21.1 [skip ci] (9cf8cd0)
+- docs(bbb): distinguish dated install evidence from merged source (#98) (b29a1b3)
+
+---
+
 # Release v4.21.0
 
 **Release Date**: 2026-12-01
