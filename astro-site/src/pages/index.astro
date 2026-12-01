@@ -378,12 +378,14 @@ const method = [
   a.map-node:hover,
   a.map-node:focus-visible { border-color: var(--intent-accent-hi); transform: translateY(-2px); }
   a.map-node:active { transform: translateY(0); }
-  .map-parent { box-shadow: 0.35rem 0.35rem 0 var(--intent-sign); }
   .map-node strong { display: block; color: var(--intent-text); font-family: var(--font-display); font-size: 1.05rem; font-weight: 900; }
   .map-node p { margin: 0.3rem 0 0; color: var(--intent-muted); font-size: 0.84rem; line-height: 1.5; }
 
-  .map-connector { display: flex; justify-content: center; height: 1.5rem; }
-  .map-connector span { width: 2px; background: var(--intent-sign); }
+  /* A fork from "The work" to the two cards beneath it: a stem, then a bar with a drop to each
+     card's centre (the pair is two equal columns, so the centres sit near 25% and 75%). */
+  .map-connector { position: relative; height: 1.75rem; }
+  .map-connector span { position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 50%; background: var(--intent-sign); }
+  .map-connector::after { content: ""; position: absolute; left: 25%; right: 25%; top: 50%; bottom: 0; border: 2px solid var(--intent-sign); border-bottom: 0; }
   .map-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
   .map-separate { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 2px dashed var(--intent-sign); }
 
@@ -504,6 +506,10 @@ const method = [
     .wrap { width: min(100% - 1.5rem, 72rem); }
     .hero { min-height: auto; padding-top: 2.5rem; }
     .hero-copy h1 { font-size: clamp(2rem, 8.8vw, 3.4rem); }
+    /* Stacked on a phone, the branch diagram no longer reads: the connector reached only the
+       first child and the layout must not single out one card. All four cards look alike here. */
+    .map-parent { margin-bottom: 0.75rem; }
+    .map-connector { display: none; }
     .map-pair,
     .proof-specimen,
     .receipt-grid { grid-template-columns: minmax(0, 1fr); }
