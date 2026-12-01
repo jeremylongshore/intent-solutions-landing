@@ -1,3 +1,15 @@
+# Release v4.21.1
+
+**Release Date**: 2026-12-01
+
+## Changes since v4.21.0
+
+- chore: release v4.21.1 [skip ci] (95ccdf1)
+- fix(home): make the "What does done look like?" cards read as one set on every screen (#109) (c65b8c0)
+- docs(bbb): distinguish dated install evidence from merged source (#98) (b29a1b3)
+
+---
+
 # Release v4.21.0
 
 **Release Date**: 2026-12-01
