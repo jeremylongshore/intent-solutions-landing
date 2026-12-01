@@ -2,7 +2,7 @@ import { atlasPages, atlasPath, atlasDate, chapterNames } from '../data/operatin
 
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const statusLabels = {existing:'Existing capability',mixed:'Existing + developing',proposed:'Proposed model','in-progress':'In development','in-development':'In development',unproven:'Unvalidated outcome'};
-const palette = {orange:'#ffab70',cyan:'#73d6df',green:'#90d4ae',purple:'#c3a4ef',blue:'#8abcf5',amber:'#ecd080',slate:'#b2bfce'};
+const palette = {orange:'#ffd670',cyan:'#adaba5',green:'#90d4ae',purple:'#c3a4ef',blue:'#c3c1bc',amber:'#ecd080',slate:'#c3c2bd'};
 const color = key => palette[key] || palette.slate;
 const loc = n => `left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px;--tone:${color(n.color)}`;
 
@@ -39,7 +39,7 @@ export function renderPage(page, {stylesheet,estateBar,estateStyle,brandMark}) {
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(chapterNames[page.id])} | Intent Solutions Operating Atlas</title>
 <meta name="description" content="${esc(page.lead)}"><link rel="canonical" href="https://intentsolutions.io${atlasPath(page.id)}">
-<meta name="theme-color" content="#0f1117"><style>${estateStyle}\n${stylesheet}</style></head>
+<meta name="theme-color" content="#141312"><style>${estateStyle}\n${stylesheet}</style></head>
 <body class="operating-atlas"><a class="atlas-skip" href="#atlas-content">Skip to the diagram</a>
 ${estateBar}
 <div class="atlas-layout">
@@ -63,6 +63,7 @@ ${estateBar}
   ${(page.tables || []).map(t=>`<section class="atlas-table-section"><h2>${esc(t.title)}</h2><p>${esc(t.description)}</p><div class="atlas-table-scroll" tabindex="0" aria-label="Scroll the commercial model comparison"><table><thead><tr>${t.columns.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row=>`<tr>${row.map((v,i)=>i?`<td>${esc(v)}</td>`:`<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('')}
   <details class="atlas-text"><summary>Read the relationships as text</summary><p>${esc(page.diagram.description)}</p><ul>${page.diagram.edges.map(e=>`<li><strong>${esc(page.diagram.nodes.find(n=>n.id===e.from)?.title || e.from)}</strong> → ${esc(page.diagram.nodes.find(n=>n.id===e.to)?.title || e.to)}${e.label ? `: ${esc(e.label)}` : ''} <span>(${esc(e.kind)})</span></li>`).join('')}</ul></details>
   <section class="atlas-sources" aria-labelledby="sources-heading"><h2 id="sources-heading">Basis and scope</h2><p>Reviewed ${atlasDate}. Public links support the named properties and capabilities. The relationships explain the operating method and owner-directed vision; they do not imply that every initiative is deployed or commercially proven.</p><ul>${page.sources.map(s=>`<li>${s.href ? `<a href="${esc(s.href)}">${esc(s.label)} ↗</a>` : esc(s.label)}</li>`).join('')}</ul><p class="atlas-downloads"><a href="${graphStem}.mmd" download>Mermaid source</a><a href="/estate-blueprint.graph.json" download>Complete source graph</a><a href="/intent-solutions-operating-atlas.pdf" download>Workshop PDF</a><a href="/estate-blueprint.print.html">Print view</a></p></section>
+  ${page.door ? `<section class="atlas-door" aria-labelledby="door-heading"><p class="atlas-door-kicker">${esc(page.door.kicker)}</p><h2 id="door-heading">${esc(page.door.title)}</h2><p>${esc(page.door.body)}</p><a href="${esc(page.door.href)}">${esc(page.door.label)} →</a></section>` : ''}
   <nav class="atlas-pagination" aria-label="Adjacent chapters">${previous ? `<a href="${atlasPath(previous.id)}">← ${previous.number} / ${esc(chapterNames[previous.id])}</a>` : '<span>One company. Eight complementary views.</span>'}${next ? `<a href="${atlasPath(next.id)}">${next.number} / ${esc(chapterNames[next.id])} →</a>` : '<a href="/contact/?door=outcome">Request an outcome →</a>'}</nav>
 </main></div><script>${interactionScript}</script></body></html>`;
 }

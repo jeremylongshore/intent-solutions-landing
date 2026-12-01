@@ -1,3 +1,300 @@
+# Release v4.21.0
+
+**Release Date**: 2026-12-01
+
+## Changes since v4.20.1
+
+- chore: release v4.21.0 [skip ci] (a8d20bb)
+- feat(home): lead the hero doors with Meet the team and set the estate-bar accent to stripe yellow (#108) (5449e92)
+
+---
+
+# Release v4.20.1
+
+**Release Date**: 2026-11-30
+
+## Changes since v4.20.0
+
+- chore: release v4.20.1 [skip ci] (bcc999a)
+- content(field-notes): add brief-search-agents-to-disprove-novelty (6dfaefa)
+
+---
+
+# Release v4.20.0
+
+**Release Date**: 2026-11-29
+
+## Changes since v4.19.2
+
+- chore: release v4.20.0 [skip ci] (eed28dd)
+- feat(home): replace the single Outreach feature with a brief for all demos (#107) (782599f)
+
+---
+
+# Release v4.19.2
+
+**Release Date**: 2026-11-29
+
+## Changes since v4.19.1
+
+- chore: release v4.19.2 [skip ci] (98f9633)
+- content(field-notes): add rebrand-site-remap-css-design-tokens (0892f41)
+
+---
+
+# Release v4.19.1
+
+**Release Date**: 2026-11-28
+
+## Changes since v4.19.0
+
+- chore: release v4.19.1 [skip ci] (86bf366)
+- content(field-notes): add claude-code-stop-hook-skill-compliance-gate (19cd5d0)
+
+---
+
+# Release v4.19.0
+
+**Release Date**: 2026-11-28
+
+## Changes since v4.18.1
+
+- chore: release v4.19.0 [skip ci] (497a5a0)
+- feat(brand): roll out the road-stripe identity across intentsolutions.io (#106) (6aa32ea)
+
+---
+
+# Release v4.18.1
+
+**Release Date**: 2026-11-26
+
+## Changes since v4.18.0
+
+- chore: release v4.18.1 [skip ci] (09c0323)
+- content(field-notes): add retry-limit-should-ask-why-it-failed (54cf9e8)
+
+---
+
+# Release v4.18.0
+
+**Release Date**: 2026-11-25
+
+## Changes since v4.17.3
+
+- chore: release v4.18.0 [skip ci] (6a24639)
+- feat(home): show the team at the bottom of the homepage and retitle Max (#105) (092e673)
+
+---
+
+# Release v4.17.3
+
+**Release Date**: 2026-11-21
+
+## Changes since v4.17.2
+
+- chore: release v4.17.3 [skip ci] (5d6a194)
+- content(field-notes): add store-facets-not-grades-rerun-safe-index (e8d1ef0)
+
+---
+
+# Release v4.17.2
+
+**Release Date**: 2026-11-19
+
+## Changes since v4.17.1
+
+- chore: release v4.17.2 [skip ci] (05e35fa)
+- content(field-notes): add promoted-is-not-findable (a6bc6a8)
+
+---
+
+# Release v4.17.1
+
+**Release Date**: 2026-11-19
+
+## Changes since v4.17.0
+
+- chore: release v4.17.1 [skip ci] (c43f275)
+- content(field-notes): add publish-derived-data-from-an-allow-list (2e7ed9a)
+
+---
+
+# Release v4.17.0
+
+**Release Date**: 2026-11-19
+
+## Changes since v4.16.6
+
+- chore: release v4.17.0 [skip ci] (e6b1322)
+- feat(estate-bar): add the STCI site as a bar carrier (#104) (15b8f92)
+
+---
+
+# Release v4.16.6
+
+**Release Date**: 2026-11-15
+
+## Changes since v4.16.5
+
+- chore: release v4.16.6 [skip ci] (5633aec)
+- content(field-notes): add timeout-is-a-sequence-problem-not-a-context-problem (6193128)
+
+---
+
+# Release v4.16.5
+
+**Release Date**: 2026-11-13
+
+## Changes since v4.16.4
+
+- chore: release v4.16.5 [skip ci] (93744c6)
+- content(field-notes): add bind-metadata-sidecar-to-store-generation-marker (55a31aa)
+
+---
+
+# Release v4.16.4
+
+**Release Date**: 2026-11-13
+
+## Changes since v4.16.3
+
+- chore: release v4.16.4 [skip ci] (90e85b7)
+- content(field-notes): add test-gate-could-not-run-vs-failed (7363b33)
+
+---
+
+# Release v4.16.3
+
+**Release Date**: 2026-11-13
+
+## Changes since v4.16.2
+
+- chore: release v4.16.3 [skip ci] (ed080d8)
+- content(field-notes): add map-onboarding-journey-across-sites-as-graph (a9a316e)
+
+---
+
+# Release v4.16.2
+
+**Release Date**: 2026-11-13
+
+## Changes since v4.16.1
+
+- chore: release v4.16.2 [skip ci] (042c858)
+- content(field-notes): add mcp-structuredcontent-claude-code-drops-text-content (9cc6fdb)
+
+---
+
+# Release v4.16.1
+
+**Release Date**: 2026-11-13
+
+## Changes since v4.16.0
+
+- chore: release v4.16.1 [skip ci] (ed195e9)
+- content(field-notes): add secret-scanner-false-positives-whitespace-stripping (4dd3f53)
+
+---
+
+# Release v4.16.0
+
+**Release Date**: 2026-11-11
+
+## Changes since v4.15.6
+
+- chore: release v4.16.0 [skip ci] (e16d04f)
+- feat(site): engineer and firm doors, How it works and alliance pages, copy reconciliation (#102) (4daab37)
+
+---
+
+# Release v4.15.6
+
+**Release Date**: 2026-11-04
+
+## Changes since v4.15.5
+
+- chore: release v4.15.6 [skip ci] (1435787)
+- content(field-notes): add rate-limit-signup-form-without-refusing-anyone (db31745)
+
+---
+
+# Release v4.15.5
+
+**Release Date**: 2026-11-03
+
+## Changes since v4.15.4
+
+- chore: release v4.15.5 [skip ci] (3e0519b)
+- Publish separate Data Retention Policy (#101) (dfa38cc)
+
+---
+
+# Release v4.15.4
+
+**Release Date**: 2026-11-02
+
+## Changes since v4.15.3
+
+- chore: release v4.15.4 [skip ci] (156bd88)
+- content(field-notes): add ai-provider-cleanup-from-possible-disclosure (7b8d073)
+
+---
+
+# Release v4.15.3
+
+**Release Date**: 2026-11-02
+
+## Changes since v4.15.2
+
+- chore: release v4.15.3 [skip ci] (e1431f6)
+- content(field-notes): add database-restore-does-not-undo-outward-effects (8bce379)
+
+---
+
+# Release v4.15.2
+
+**Release Date**: 2026-11-02
+
+## Changes since v4.15.1
+
+- chore: release v4.15.2 [skip ci] (4d0e481)
+- content(field-notes): add ssrf-egress-proxy-deny-your-own-production-hosts (8de49b5)
+
+---
+
+# Release v4.15.1
+
+**Release Date**: 2026-10-27
+
+## Changes since v4.15.0
+
+- chore: release v4.15.1 [skip ci] (c548fda)
+- Add supplemental Discord application privacy notice (#100) (605c28b)
+
+---
+
+# Release v4.15.0
+
+**Release Date**: 2026-10-26
+
+## Changes since v4.14.0
+
+- chore: release v4.15.0 [skip ci] (81008ef)
+- feat(about): play the company film on the About page (#99) (707f1f3)
+
+---
+
+# Release v4.14.0
+
+**Release Date**: 2026-10-26
+
+## Changes since v4.13.5
+
+- chore: release v4.14.0 [skip ci] (dc18a1e)
+- feat(film): add the Intent Solutions connected-company film; masters on a release (#63) (86442ba)
+
+---
+
 # Release v4.13.5
 
 **Release Date**: 2026-10-26
