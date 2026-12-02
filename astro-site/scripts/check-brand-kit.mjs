@@ -23,8 +23,17 @@ if (hash !== source.files['colors.json']) {
 }
 
 const kit = JSON.parse(bytes);
-const { scopes } = readTokens(['src/styles/tokens.css'], { root });
+const { scopes, conflicts, unmodelled } = readTokens(['src/styles/tokens.css', 'src/styles/global.css'], { root });
 const tokens = scopes[':root'];
+// A kit colour has one value, declared once, on :root. A second declaration
+// anywhere (another :root block, a surface, a class, a media query) would be
+// a different colour wearing the kit's name.
+for (const conflict of conflicts.filter((entry) => entry.name.startsWith('--kit-'))) problems.push(`declared twice with different values: ${conflict.detail}`);
+for (const [scope, declared] of Object.entries(scopes)) {
+  if (scope === ':root') continue;
+  for (const name of Object.keys(declared).filter((token) => token.startsWith('--kit-'))) problems.push(`${name} is redefined on the ${scope} surface.`);
+}
+for (const entry of unmodelled.filter((item) => item.name.startsWith('--kit-'))) problems.push(`${entry.name} is redefined under ${entry.where}.`);
 const slug = (name) => `--kit-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 const wanted = new Map(kit.colors.map((colour) => [slug(colour.name), colour.hex.toUpperCase()]));
 for (const [name, hex] of wanted) {

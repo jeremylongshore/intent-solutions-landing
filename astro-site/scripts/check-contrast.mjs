@@ -22,26 +22,33 @@ if (!Array.isArray(spec.pairs) || spec.pairs.length === 0) {
   process.exit(2);
 }
 
-const { scopes, conflicts, unknown } = readTokens(spec.sources, { root });
+const { scopes, conflicts, unmodelled } = readTokens(spec.sources, { root });
 const scopeOf = (pair) => (pair.surface && pair.surface !== 'default' ? pair.surface : ':root');
 
 // One value per token per surface. If a token is declared twice in the same
-// scope with different values, or under a selector this script does not model
-// (a media query, a component), which one a page gets depends on the cascade,
-// and a ratio computed here would be for a colour the visitor may never see.
-// That is an error, not a guess, for any token a pair reaches.
+// scope with different values, or under a selector or condition this script
+// does not model (a class, a media query), which one a page gets depends on a
+// cascade it does not evaluate, and a ratio computed here would be for a
+// colour the visitor may never see. For any token a pair reaches, that is an
+// error, not a guess.
 const used = new Set();
 for (const pair of spec.pairs) {
   if (scopeOf(pair) !== ':root' && !scopes[scopeOf(pair)]) {
     console.error(`contrast matrix: pair "${pair.use}" names surface "${pair.surface}", which no token file defines.`);
     process.exit(2);
   }
-  for (const end of [pair.fg, pair.bg]) for (const name of reach(scopes, end, scopeOf(pair))) used.add(name);
+  for (const end of [pair.fg, pair.bg]) for (const key of reach(scopes, end, scopeOf(pair))) used.add(key.split(' ')[1]);
 }
-const blocking = conflicts.filter((line) => used.has(line.split(' in ')[0]));
+const blocking = conflicts.filter((conflict) => used.has(conflict.name));
 if (blocking.length) {
   console.error('contrast matrix: a token in the matrix is declared more than once with different values:');
-  for (const line of blocking) console.error(`  ${line}`);
+  for (const conflict of blocking) console.error(`  ${conflict.detail}`);
+  process.exit(2);
+}
+const elsewhere = unmodelled.filter((entry) => used.has(entry.name));
+if (elsewhere.length) {
+  console.error('contrast matrix: a token in the matrix is also declared where this script cannot tell which value a page gets:');
+  for (const entry of elsewhere) console.error(`  ${entry.name} under ${entry.where}`);
   process.exit(2);
 }
 
@@ -78,5 +85,5 @@ for (const pair of spec.pairs) {
 }
 console.log(`contrast matrix: ${spec.pairs.length} pairs from ${spec.sources.join(', ')}`);
 console.log(rows.join('\n'));
-if (unknown.length) console.log(`note: ${unknown.length} block(s) declare custom properties under selectors this script does not model; none is reached by a pair.`);
+if (unmodelled.length) console.log(`note: ${unmodelled.length} custom propert${unmodelled.length === 1 ? 'y is' : 'ies are'} declared outside :root and the surfaces (${[...new Set(unmodelled.map((entry) => entry.name))].join(', ')}); no pair reaches ${unmodelled.length === 1 ? 'it' : 'them'}.`);
 process.exit(failed ? 1 : 0);

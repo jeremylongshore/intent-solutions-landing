@@ -22,7 +22,12 @@ Issue #110 moves the site from the road-stripe identity (2026-11-28) to Night & 
 (2026-12-01) in three pull requests. This file arrives with the second: colour is now
 centralised in `astro-site/src/styles/tokens.css` with no visual change. Today's Tier 2
 defaults reproduce the road-stripe colours exactly. The Night & Gold amendment to `084` has
-not been written yet; until it is, the `--derived-*` values are proposals from `096`.
+not been written yet; until it is, the `--derived-*` values are proposals, from `096` with one
+exception: `--derived-raised-night` (`#17323F`) was supplied by the director and is not in
+`096`; its ratios were computed separately and are now checked by the contrast matrix. The
+default (no surface) values of the disabled-action, success and warning roles hold the paper
+proposals, because the road-stripe identity has no value for them and no component reads them
+yet.
 
 ## The three tiers
 
@@ -31,7 +36,8 @@ All colour lives in `astro-site/src/styles/tokens.css`.
 1. **Tier 1, primitives.** The only place a literal colour may appear. Three groups:
    - `--kit-*`: one per entry in `colors.json`, same hex.
    - `--derived-*`: values the kit does not define, proposed in `096` (link on night, bronze,
-     button hover and pressed steps, disabled, control boundary, divider, raised night, status).
+     button hover and pressed steps, disabled, control boundary, divider, status), plus raised
+     night, which the director supplied (see Status).
    - Road-stripe primitives (`--stripe-*`, `--sign-*`, `--concrete*`, `--ink-*`, `--ch-*` and
      the alpha variants): today's identity. They are removed after the redesign.
 2. **Tier 2, semantic tokens.** Named for the job: `--surface-page`, `--text-primary`,
@@ -40,9 +46,14 @@ All colour lives in `astro-site/src/styles/tokens.css`.
 3. **Tier 3, surface modes.** `[data-surface="night"]` and `[data-surface="paper"]` each
    redefine the full Tier 2 set from `--kit-*` and `--derived-*` only.
 
-**The rule:** components and pages reference Tier 2 only. Literals live in Tier 1 only.
-`npm run lint:tokens` enforces it (raw colours are a ratchet that may only fall; an undefined
-token fails).
+**The rule:** literals live in Tier 1 only, and components and pages read Tier 2 tokens.
+`npm run lint:tokens` gates two things: it counts raw colour literals per file as a ratchet
+that may only fall (86 remain today, all in the diagram generators under `src/diagrams/`,
+`scripts/build-financial-diagrams.mjs` and `src/styles/bbb.css`), and it fails on a `var()`
+read of a token that is defined nowhere. Reading Tier 2 rather than a primitive is a rule for
+reviewers, not a gate. Some of today's code reads primitives directly where no role has the
+same value, for example `--pure-black` in `about.astro` and the `--diagram-*` primitives in
+`estate.astro`.
 
 The legacy names in `global.css` (`--intent-*`, `--color-*`) still exist. The alias map at the
 end of `tokens.css` says what each becomes. They are kept until no component reads them.
@@ -60,6 +71,12 @@ end of `tokens.css` says what each becomes. They are kept until no component rea
   directly follows the surface, so migrate a component to Tier 2 before putting it on a surface.
 
 ## Rules an implementer needs
+
+These are the rules for a section once it is put on a surface, which is the redesign's work.
+Today's pages do not all meet them yet: the phone action bar still repeats a button, footer
+links are not underlined, and form errors carry no icon. A surface block sets the ground, the
+text colour and the colour scheme, but adds no underline or focus style by itself; components
+must read `--link` and `--focus-ring`.
 
 - **Gold sits on night only.** On night the one primary action is gold with a night label. On
   paper the primary action is night with a paper label. Never gold text, a thin gold line or
@@ -81,6 +98,10 @@ end of `tokens.css` says what each becomes. They are kept until no component rea
    comment, then set it in both surface blocks.
 3. Add every text-on-surface pair the token makes possible to
    `astro-site/tests/contrast/pairs.json` and run `npm run check:contrast` from `astro-site/`.
+   The matrix covers 97 pairs in three scopes: the default a page gets today (including the
+   legacy `--intent-*` aliases today's pages actually read), `night` and `paper`. It resolves
+   a token the way the cascade does: a token declared on a surface resolves there, and one the
+   surface only inherits arrives with the default's values (see Surfaces).
 4. Regenerate the token table below with `npm run design:table -- --write` from
    `astro-site/`, then re-pin from the repository root: `scripts/audit-harness init`.
 

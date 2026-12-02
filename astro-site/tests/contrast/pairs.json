@@ -1,7 +1,8 @@
 {
-  "$comment": "Every text-on-surface pair the design allows. 'surface' names the data-surface the pair is on; no 'surface' means the default a page gets today. min 4.5 = text (WCAG 1.4.3), 3 = large text, focus rings and control boundaries (1.4.11). scripts/check-contrast.mjs computes each ratio from the token file, resolving each token in its surface as the cascade would.",
+  "$comment": "Every text-on-surface pair the design allows. 'surface' names the data-surface the pair is on; no 'surface' means the default a page gets today. min 4.5 = text (WCAG 1.4.3), 3 = large text, focus rings and control boundaries (1.4.11). scripts/check-contrast.mjs computes each ratio from the token files, resolving each token the way the cascade does: a token declared on a surface resolves there; one a surface only inherits arrives with the default's values. The '--intent-*' pairs are the aliases today's pages actually read; they stay in the matrix until no component reads them.",
   "sources": [
-    "src/styles/tokens.css"
+    "src/styles/tokens.css",
+    "src/styles/global.css"
   ],
   "pairs": [
     {
@@ -111,6 +112,120 @@
       "bg": "--nav-bg",
       "min": 3,
       "use": "focus ring on the signage ground"
+    },
+    {
+      "fg": "--intent-text",
+      "bg": "--intent-ink",
+      "min": 4.5,
+      "use": "today's pages: body text on the page ground"
+    },
+    {
+      "fg": "--intent-text-2",
+      "bg": "--intent-ink",
+      "min": 4.5,
+      "use": "today's pages: secondary text on the page ground"
+    },
+    {
+      "fg": "--intent-muted",
+      "bg": "--intent-ink",
+      "min": 4.5,
+      "use": "today's pages: supporting text on the page ground"
+    },
+    {
+      "fg": "--intent-faint",
+      "bg": "--intent-ink",
+      "min": 4.5,
+      "use": "today's pages: captions on the page ground"
+    },
+    {
+      "fg": "--intent-text",
+      "bg": "--intent-surface",
+      "min": 4.5,
+      "use": "today's pages: body text on a panel"
+    },
+    {
+      "fg": "--intent-muted",
+      "bg": "--intent-surface",
+      "min": 4.5,
+      "use": "today's pages: supporting text on a panel"
+    },
+    {
+      "fg": "--intent-faint",
+      "bg": "--intent-surface",
+      "min": 4.5,
+      "use": "today's pages: captions on a panel"
+    },
+    {
+      "fg": "--intent-muted",
+      "bg": "--intent-surface-2",
+      "min": 4.5,
+      "use": "today's pages: supporting text on a raised panel"
+    },
+    {
+      "fg": "--intent-muted",
+      "bg": "--intent-surface-3",
+      "min": 4.5,
+      "use": "today's pages: supporting text on an inset panel"
+    },
+    {
+      "fg": "--intent-sign",
+      "bg": "--intent-stripe",
+      "min": 4.5,
+      "use": "today's pages: nav and hero text on the signage ground"
+    },
+    {
+      "fg": "--intent-text-2",
+      "bg": "--intent-stripe",
+      "min": 4.5,
+      "use": "today's pages: hero lede on the signage ground"
+    },
+    {
+      "fg": "--intent-muted",
+      "bg": "--intent-stripe",
+      "min": 4.5,
+      "use": "today's pages: supporting text on the signage ground"
+    },
+    {
+      "fg": "--intent-stripe",
+      "bg": "--intent-accent",
+      "min": 4.5,
+      "use": "today's pages: primary button label"
+    },
+    {
+      "fg": "--intent-stripe",
+      "bg": "--intent-accent-lo",
+      "min": 4.5,
+      "use": "today's pages: primary button label, pressed"
+    },
+    {
+      "fg": "--intent-ink",
+      "bg": "--intent-sign",
+      "min": 4.5,
+      "use": "today's pages: footer text"
+    },
+    {
+      "fg": "--intent-stripe",
+      "bg": "--intent-sign",
+      "min": 4.5,
+      "use": "today's pages: footer headings and links"
+    },
+    {
+      "fg": "--sign-muted-on-black",
+      "bg": "--sign-black",
+      "min": 4.5,
+      "use": "today's pages: footer links at rest"
+    },
+    {
+      "fg": "--intent-accent-hi",
+      "bg": "--intent-ink",
+      "min": 3,
+      "use": "today's pages: focus ring on the page ground"
+    },
+    {
+      "fg": "--intent-accent-hi",
+      "bg": "--intent-stripe",
+      "min": 3,
+      "use": "today's pages: focus ring on the signage ground"
     },
     {
       "surface": "night",
