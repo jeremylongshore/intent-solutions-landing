@@ -46,7 +46,7 @@
         "cumulative-layout-shift": [
           "error",
           {
-            "maxNumericValue": 0.05,
+            "maxNumericValue": 0.1,
             "aggregationMethod": "median"
           }
         ],

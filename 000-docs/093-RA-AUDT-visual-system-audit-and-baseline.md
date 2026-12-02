@@ -178,9 +178,13 @@ container. Medians:
 | Home | 100 | 96 | 100 | 100 | 1.5 s | 0 | 209 KB |
 | About | 100 | 96 | 100 | 100 | 1.5 s | 0.005 | 418 KB |
 | Contact | 100 | 100 | 100 | 100 | 1.5 s | 0.003 | 286 KB |
-| Financial atlas | 89 | 100 | 100 | 100 | 1.5 s | 0 | 274 KB |
+| Financial atlas | 89 | 100 | 100 | 100 | 1.5 s | 0.004 or 0.052 | 274 KB |
 
-The site is fast and the redesign must keep it so. The financial atlas page's score moved
+The site is fast and the redesign must keep it so. One defect: the financial atlas page shifts
+its layout by about 0.05 when something on it arrives late (seen in two of three runs on a
+hosted CI runner) and by 0.004 when it does not. Both are inside the "good" range, and the
+cause is not yet identified; the web font swapping in and the page's scripted figures are the
+candidates. The financial atlas page's score moved
 between 78 and 90 across three runs on a busy machine, driven by blocking time, so timing
 scores are warnings in the gate and the others are errors. The two accessibility scores of 96
 are the same axe findings counted above (the menu toggle's name on both pages, the monogram on
