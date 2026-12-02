@@ -42,7 +42,8 @@ html[data-direction="a"] [data-surface="night"] {
   --text-primary: var(--a-platinum);
   --text-secondary: var(--a-steel);
   --text-muted: var(--a-steel);
-  --accent: var(--a-gold);
+  --accent: var(--a-gold); /* accent text: 10.76 on obsidian, 9.38 on graphite */
+  --accent-decor: var(--a-gold); /* non-text marks outside the reading sections: the lane line, nav hover underline */
   --action-primary-bg: var(--a-gold);
   --action-primary-fg: var(--a-obsidian); /* 10.76 on gold */
   --action-primary-bg-hover: var(--a-gold-hover);
@@ -81,11 +82,40 @@ html[data-direction="a"] [data-surface="night"][data-region="footer"] {
   --action-secondary-bg-hover: var(--a-obsidian);
 }
 
-/* 1d. Bronze is declared but not assigned to any token. The only Tier 2 accent, --accent, is
-   also read as text at body sizes (explainer step numbers at 1.2rem, contact step markers), and
-   bronze reaches 3.50 on obsidian and 3.06 on graphite, under the 4.5 text needs. A first pass
-   that set --accent to bronze inside sections produced 22 new axe contrast failures. Bronze
-   needs a decorative-only token (see the report). */
+/* The phone menu panel reads the navigation's raised step but opens over the obsidian hero, so in
+   the navigation the raised step stays graphite and the panel lifts off what it covers. */
+html[data-direction="a"] [data-surface="night"][data-region="nav"] {
+  --surface-raised: var(--a-graphite);
+}
+
+/* 1d. Bronze decorates the reading sections through --accent-decor (non-text marks, 3:1): the
+   team monogram, the receipt-link underline colour, bullet dots and prose list markers. Bronze
+   is 3.50 on obsidian and 3.06 on graphite. --accent stays gold, because it is read as text at
+   body sizes. Gold keeps the mark, the actions, the lane line (band region) and the navigation
+   hover underline. */
+html[data-direction="a"] [data-surface="night"][data-region="section"],
+html[data-direction="a"] [data-surface="night"][data-region="section-alt"] {
+  --accent-decor: var(--a-bronze);
+}
+
+/* 1e. Cards are graphite, the brief's card surface, on every ground: they step up from an
+   obsidian section and match the graphite photograph ground. Their hover drops back to
+   obsidian. */
+html[data-direction="a"] [data-surface="night"][data-region="card"] {
+  --surface-page: var(--a-graphite);
+  --surface-raised: var(--a-obsidian);
+  --surface-inset: var(--a-graphite);
+  --action-secondary-bg-hover: var(--a-obsidian);
+}
+
+/* Inside a graphite section (About's team section is section-alt) a graphite card would sit
+   flush, so there the card takes obsidian and hovers to graphite. */
+html[data-direction="a"] [data-region="section-alt"] [data-surface="night"][data-region="card"] {
+  --surface-page: var(--a-obsidian);
+  --surface-raised: var(--a-graphite);
+  --surface-inset: var(--a-obsidian);
+  --action-secondary-bg-hover: var(--a-graphite);
+}
 
 /* ========================================================================================== */
 /* 2. Direction B: light editorial                                                             */
@@ -101,15 +131,42 @@ html[data-direction="b"] [data-surface="paper"][data-region="section-alt"] {
   --action-secondary-bg-hover: var(--kit-paper);
 }
 
+/* A night card on a paper ground is edged by its own fill (night on paper 14.29, on white
+   15.44), so its 2px rule takes the card's colour instead of drawing a pale ring around the
+   chip. Inside the card the photograph frame follows (night photograph ground). On hover a
+   map tile's rule still turns paper. */
+html[data-direction="b"] [data-region="hero"] [data-surface="night"][data-region="card"],
+html[data-direction="b"] [data-region="section"] [data-surface="night"][data-region="card"],
+html[data-direction="b"] [data-region="section-alt"] [data-surface="night"][data-region="card"] {
+  --border-strong: var(--kit-night);
+}
+
 /* ========================================================================================== */
 /* 3. Direction C: Night & Gold, night-led                                                     */
 /* ========================================================================================== */
+
+/* The same edge for C's night team chips on paper sections. The hero tiles sit on a night hero
+   and keep the pale rule they need there. */
+html[data-direction="c"] [data-region="section"] [data-surface="night"][data-region="card"],
+html[data-direction="c"] [data-region="section-alt"] [data-surface="night"][data-region="card"] {
+  --border-strong: var(--kit-night);
+}
 
 /* The footer takes night's raised step as its ground, so the closing block and the footer, both
    night and adjacent, part by one value step as well as the closing block's 2px rule. Its raised
    step drops back to night. On #17323F: paper 12.43, muted-on-night 6.15, link-night 6.97,
    gold 6.13 (tokens.css). */
 html[data-direction="c"] [data-surface="night"][data-region="footer"] {
+  --surface-page: var(--derived-raised-night);
+  --surface-raised: var(--kit-night);
+  --surface-inset: var(--derived-raised-night);
+  --action-secondary-bg-hover: var(--kit-night);
+}
+
+/* The hero tiles sit on the night hero, where a night card would be flush; they take night's
+   raised step, as they had before the card region existed, and hover back to night. On
+   #17323F: paper 12.43, muted-on-night 6.15 (also the 2px rule), gold 6.13. */
+html[data-direction="c"] [data-region="hero"] [data-surface="night"][data-region="card"] {
   --surface-page: var(--derived-raised-night);
   --surface-raised: var(--kit-night);
   --surface-inset: var(--derived-raised-night);
