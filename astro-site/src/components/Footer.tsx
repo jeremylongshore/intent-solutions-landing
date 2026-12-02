@@ -1,5 +1,5 @@
 import estateLinks from '../generated/estate-bar/links.json';
-import { markFor, surface } from '../data/direction';
+import { region, markFor } from '../data/direction';
 // Labels and hrefs come from the canonical estate bar (/estate-bar/links.json),
 // so the footer can never name a property differently from the top strip.
 // The company's own ways in for engineers and firms, and the two atlases, follow the
@@ -35,7 +35,7 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="site-footer" data-surface={surface('footer')}>
+    <footer className="site-footer" {...region('footer')}>
       <div className="footer-grid">
         <div className="footer-brand">
           <a href="/" aria-label="Intent Solutions home">

@@ -2,13 +2,13 @@
 import Layout from './Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer';
-import { surface } from '../data/direction';
+import { region } from '../data/direction';
 const { title, description, noindex = false } = Astro.props;
 ---
 <Layout title={`${title} | Intent Solutions`} description={description} noindex={noindex}>
   <SiteNav />
   <main id="main" class="directory">
-    <header class="directory-header surface-bleed" data-surface={surface('page-header')}>
+    <header class="directory-header surface-bleed" {...region('page-header')}>
       <a href="/">Intent Solutions home</a>
       <h1>{title}</h1>
       <p class="intro">{description}</p>

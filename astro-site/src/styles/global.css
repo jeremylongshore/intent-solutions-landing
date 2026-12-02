@@ -145,14 +145,12 @@ html { scroll-padding-top: calc(4rem + 2px + 45px); }
 }
 .button.primary,
 .btn-primary,
-.nav-cta,
 .contact-submit {
   background: var(--action-primary-bg);
   color: var(--action-primary-fg);
 }
 .button.primary:hover,
 .btn-primary:hover,
-.nav-cta:hover,
 .contact-submit:hover:not(:disabled) {
   background: var(--action-primary-bg-hover);
   color: var(--action-primary-fg);
@@ -160,7 +158,6 @@ html { scroll-padding-top: calc(4rem + 2px + 45px); }
 }
 .button.primary:active,
 .btn-primary:active,
-.nav-cta:active,
 .contact-submit:active:not(:disabled) {
   background: var(--action-primary-bg-active);
   transform: translateY(0);
@@ -171,8 +168,11 @@ html { scroll-padding-top: calc(4rem + 2px + 45px); }
   color: var(--action-primary-fg-disabled);
   cursor: not-allowed;
 }
+/* The navigation's call to action is outlined, so the page's own filled primary is the one filled
+   button in view. */
 .button.secondary,
 .btn-secondary,
+.nav-cta,
 .contact-secondary {
   background: var(--action-secondary-bg);
   color: var(--action-secondary-fg);
@@ -180,6 +180,7 @@ html { scroll-padding-top: calc(4rem + 2px + 45px); }
 }
 .button.secondary:hover,
 .btn-secondary:hover,
+.nav-cta:hover,
 .contact-secondary:hover {
   background: var(--action-secondary-bg-hover);
   color: var(--action-secondary-fg-hover);
@@ -187,6 +188,7 @@ html { scroll-padding-top: calc(4rem + 2px + 45px); }
 }
 .button.secondary:active,
 .btn-secondary:active,
+.nav-cta:active,
 .contact-secondary:active { transform: translateY(0); }
 
 @layer theme {
@@ -418,7 +420,8 @@ html { scroll-padding-top: calc(4rem + 2px + 45px); }
   }
 }
 
-/* Estate bar: 088 lets a carrier set only the current-property accent. The master site's is
-   stripe yellow (road-stripe identity, 084 amendment), 12.6:1 on the bar's #050506. The doubled
-   class outranks the shared default whatever order the two stylesheets load in. */
-.is-estate-bar.is-estate-bar { --estate-accent: var(--intent-stripe); }
+/* Estate bar: 088 lets a carrier set only the current-property accent; the master site's is kit
+   gold. The bar's ground is the estate's own black, not night or paper, which is why this reads a
+   primitive rather than a semantic token. The doubled class outranks the shared default whatever
+   order the two stylesheets load in. */
+.is-estate-bar.is-estate-bar { --estate-accent: var(--kit-gold); }

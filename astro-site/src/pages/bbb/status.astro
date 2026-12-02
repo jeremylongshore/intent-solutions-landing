@@ -1,6 +1,6 @@
 ---
 import BbbFrame from '../../components/bbb/BbbFrame.astro';
-import { surface } from '../../data/direction';
+import { region } from '../../data/direction';
 import { verifiedAt, sourceVerifiedAt, sourceRefs, deliveryStatus, proven, limits, repos, tracker } from '../../data/bbb.mjs';
 
 const formatted = new Date(`${verifiedAt}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -11,14 +11,14 @@ const formatted = new Date(`${verifiedAt}T12:00:00Z`).toLocaleDateString('en-US'
   description="What works in Bob’s Big Brain today, what is not finished, and the exact commits each claim was checked against. Beta, under development."
   current="status"
 >
-  <section class="bbb-pagehead" aria-labelledby="st-title" data-surface={surface('page-header')}>
+  <section class="bbb-pagehead" aria-labelledby="st-title" {...region('page-header')}>
     <div class="bbb-container bbb-head">
       <h1 id="st-title">What we have verified</h1>
       <p class="bbb-lead">Original local installation: <time datetime={verifiedAt}>{formatted}</time>. Source checked separately on <time datetime={sourceVerifiedAt}>{sourceVerifiedAt}</time>.</p>
     </div>
   </section>
 
-  <section class="bbb-section bbb-section--band" aria-labelledby="proven-title" data-surface={surface('section-alt')}>
+  <section class="bbb-section bbb-section--band" aria-labelledby="proven-title" {...region('section-alt')}>
     <div class="bbb-container bbb-split">
       <div class="bbb-head">
         <h2 id="proven-title">What a clean local install proved</h2>
@@ -29,7 +29,7 @@ const formatted = new Date(`${verifiedAt}T12:00:00Z`).toLocaleDateString('en-US'
     </div>
   </section>
 
-  <section class="bbb-section" aria-labelledby="limits-title" data-surface={surface('section')}>
+  <section class="bbb-section" aria-labelledby="limits-title" {...region('section')}>
     <div class="bbb-container">
       <div class="bbb-head">
         <h2 id="limits-title">Original findings and later source fixes</h2>
@@ -48,7 +48,7 @@ const formatted = new Date(`${verifiedAt}T12:00:00Z`).toLocaleDateString('en-US'
     </div>
   </section>
 
-  <section class="bbb-section bbb-section--band" aria-labelledby="ver-title" data-surface={surface('section-alt')}>
+  <section class="bbb-section bbb-section--band" aria-labelledby="ver-title" {...region('section-alt')}>
     <div class="bbb-container">
       <div class="bbb-head">
         <h2 id="ver-title">Original installation pins</h2>
@@ -73,7 +73,7 @@ const formatted = new Date(`${verifiedAt}T12:00:00Z`).toLocaleDateString('en-US'
     </div>
   </section>
 
-  <section class="bbb-section" aria-labelledby="source-title" data-surface={surface('section')}>
+  <section class="bbb-section" aria-labelledby="source-title" {...region('section')}>
     <div class="bbb-container bbb-head">
       <h2 id="source-title">Merged source, release and live status</h2>
       <p>{deliveryStatus}</p>
@@ -85,7 +85,7 @@ const formatted = new Date(`${verifiedAt}T12:00:00Z`).toLocaleDateString('en-US'
     </div>
   </section>
 
-  <section class="bbb-section" aria-labelledby="st-next" data-surface={surface('closing')}>
+  <section class="bbb-section" aria-labelledby="st-next" {...region('closing')}>
     <div class="bbb-container bbb-close">
       <h2 id="st-next">Comfortable with beta?</h2>
       <div class="bbb-actions">

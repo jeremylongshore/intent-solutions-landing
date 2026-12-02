@@ -3,7 +3,7 @@ import '../styles/global.css';
 import '../styles/directions/index.css';
 import { SEO } from 'astro-seo';
 import EstateBar from '../components/EstateBar.astro';
-import { direction, surface } from '../data/direction';
+import { region, direction } from '../data/direction';
 
 interface Props {
   title: string;
@@ -112,7 +112,7 @@ const siteJsonLd = [
       html, body { overflow-x: clip; }
     </style>
   </head>
-  <body data-surface={surface('page')}>
+  <body {...region('page')}>
     <a class="skip-link" href="#main">Skip to content</a>
     <EstateBar />
     <slot />

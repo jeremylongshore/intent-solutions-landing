@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer';
 import team from '../data/team.json';
-import { surface, teamPhoto } from '../data/direction';
+import { region, teamPhoto } from '../data/direction';
 
 const offerings = [
   {
@@ -168,7 +168,7 @@ const faqJsonLd = {
   <SiteNav />
 
   <main id="main" class="about">
-    <section class="about-hero" aria-labelledby="about-title" data-surface={surface('hero')}>
+    <section class="about-hero" aria-labelledby="about-title" {...region('hero')}>
       <div class="wrap narrow">
         <h1 id="about-title">About Intent Solutions</h1>
         <p class="lede">
@@ -182,7 +182,7 @@ const faqJsonLd = {
       </div>
     </section>
 
-    <section class="section film-section surface" aria-labelledby="film-title" data-surface={surface('section-alt')}>
+    <section class="section film-section surface" aria-labelledby="film-title" {...region('section-alt')}>
       <div class="wrap">
         <div class="section-head wide-head">
           <h2 id="film-title">The company in 30 seconds</h2>
@@ -214,7 +214,7 @@ const faqJsonLd = {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="what-we-do-title" data-surface={surface('section')}>
+    <section class="section" aria-labelledby="what-we-do-title" {...region('section')}>
       <div class="wrap section-layout">
         <div class="section-head">
           <h2 id="what-we-do-title">What Intent Solutions does</h2>
@@ -228,7 +228,7 @@ const faqJsonLd = {
       </div>
     </section>
 
-    <section class="section surface" aria-labelledby="different-title" data-surface={surface('section-alt')}>
+    <section class="section surface" aria-labelledby="different-title" {...region('section-alt')}>
       <div class="wrap section-layout">
         <div class="section-head">
           <h2 id="different-title">What makes Intent Solutions different</h2>
@@ -242,7 +242,7 @@ const faqJsonLd = {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="users-title" data-surface={surface('section')}>
+    <section class="section" aria-labelledby="users-title" {...region('section')}>
       <div class="wrap section-layout">
         <div class="section-head">
           <h2 id="users-title">Who uses Intent Solutions</h2>
@@ -254,7 +254,7 @@ const faqJsonLd = {
       </div>
     </section>
 
-    <section id="team" class="section surface" aria-labelledby="team-title" data-surface={surface('section-alt')}>
+    <section id="team" class="section surface" aria-labelledby="team-title" {...region('section-alt')}>
       <div class="wrap section-layout">
         <div class="section-head">
           <h2 id="team-title">The team behind Intent Solutions</h2>
@@ -293,7 +293,7 @@ const faqJsonLd = {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="works-title" data-surface={surface('section')}>
+    <section class="section" aria-labelledby="works-title" {...region('section')}>
       <div class="wrap section-layout">
         <div class="section-head">
           <h2 id="works-title">How Intent Solutions works</h2>
@@ -324,7 +324,7 @@ const faqJsonLd = {
       </div>
     </section>
 
-    <section class="section facts-section surface" aria-labelledby="facts-title" data-surface={surface('section-alt')}>
+    <section class="section facts-section surface" aria-labelledby="facts-title" {...region('section-alt')}>
       <div class="wrap">
         <div class="section-head wide-head">
           <h2 id="facts-title">Key facts</h2>
@@ -351,7 +351,7 @@ const faqJsonLd = {
       </div>
     </section>
 
-    <section class="section faq-section" aria-labelledby="faq-title" data-surface={surface('section')}>
+    <section class="section faq-section" aria-labelledby="faq-title" {...region('section')}>
       <div class="wrap section-layout">
         <div class="section-head">
           <h2 id="faq-title">Frequently asked questions</h2>

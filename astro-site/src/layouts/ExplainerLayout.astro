@@ -4,7 +4,7 @@
 import Layout from './Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer';
-import { surface } from '../data/direction';
+import { region } from '../data/direction';
 interface Props {
   title: string;
   description: string;
@@ -18,7 +18,7 @@ const { title, description, heading, standfirst, status, proposed = false } = As
 <Layout title={title} description={description}>
   <SiteNav />
   <main id="main" class="explainer">
-    <section class="explainer-hero" aria-labelledby="explainer-title" data-surface={surface('page-header')}>
+    <section class="explainer-hero" aria-labelledby="explainer-title" {...region('page-header')}>
       <div class="wrap narrow">
         <p class:list={['explainer-status', { proposed }]}>{status}</p>
         <h1 id="explainer-title">{heading}</h1>

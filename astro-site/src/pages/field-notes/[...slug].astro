@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import Footer from '../../components/Footer';
 import { getCollection, render } from 'astro:content';
-import { surface } from '../../data/direction';
+import { region } from '../../data/direction';
 
 export async function getStaticPaths() {
   const posts = await getCollection('field-notes');
@@ -49,9 +49,9 @@ const jsonLd = {
   <SiteNav />
 
   <main id="main" class="min-h-screen">
-    <article class="pb-16 sm:pb-24" data-surface={surface('section')}>
+    <article class="pb-16 sm:pb-24" {...region('section')}>
       <div class="container mx-auto px-6 sm:px-8 max-w-3xl">
-        <header class="surface-bleed pt-6 pb-10 mb-12" data-surface={surface('page-header')}>
+        <header class="surface-bleed pt-6 pb-10 mb-12" {...region('page-header')}>
           <a
             href="/field-notes/"
             class="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[var(--link)] underline underline-offset-[0.2em] hover:text-[var(--link-hover)] transition-smooth mb-6"

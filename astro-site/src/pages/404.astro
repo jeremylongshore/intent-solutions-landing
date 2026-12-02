@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer';
-import { surface } from '../data/direction';
+import { region } from '../data/direction';
 ---
 
 <Layout
@@ -13,7 +13,7 @@ import { surface } from '../data/direction';
   <SiteNav />
 
   <main id="main" class="min-h-[60vh] px-6">
-    <header class="surface-bleed max-w-xl mx-auto w-full text-center pt-16 pb-12" data-surface={surface('page-header')}>
+    <header class="surface-bleed max-w-xl mx-auto w-full text-center pt-16 pb-12" {...region('page-header')}>
       <p class="text-sm font-semibold tracking-[0.28em] uppercase text-[var(--text-muted)] mb-4">
         Error 404
       </p>

@@ -1,6 +1,6 @@
 ---
 import BbbFrame from '../../components/bbb/BbbFrame.astro';
-import { surface } from '../../data/direction';
+import { region } from '../../data/direction';
 import CopyBlock from '../../components/bbb/CopyBlock.astro';
 import ChainDemo from '../../components/bbb/ChainDemo.astro';
 
@@ -30,7 +30,7 @@ const chains = [
   description="Receipts in Bob’s Big Brain are SHA-256 hash-chained governance records you can verify yourself. Here is what they prove and what they do not. Beta."
   current="receipts"
 >
-  <section class="bbb-pagehead" aria-labelledby="rc-title" data-surface={surface('page-header')}>
+  <section class="bbb-pagehead" aria-labelledby="rc-title" {...region('page-header')}>
     <div class="bbb-container bbb-split">
       <div class="bbb-head">
         <h1 id="rc-title">What a receipt proves</h1>
@@ -43,7 +43,7 @@ const chains = [
     </div>
   </section>
 
-  <section class="bbb-section bbb-section--band" aria-labelledby="chains-title" data-surface={surface('section-alt')}>
+  <section class="bbb-section bbb-section--band" aria-labelledby="chains-title" {...region('section-alt')}>
     <div class="bbb-container">
       <div class="bbb-head">
         <h2 id="chains-title">Three records, three checks</h2>
@@ -62,7 +62,7 @@ const chains = [
     </div>
   </section>
 
-  <section class="bbb-section" aria-labelledby="try-title" data-surface={surface('section')}>
+  <section class="bbb-section" aria-labelledby="try-title" {...region('section')}>
     <div class="bbb-container">
       <div class="bbb-head">
         <h2 id="try-title">Break one yourself</h2>
@@ -72,7 +72,7 @@ const chains = [
     </div>
   </section>
 
-  <section class="bbb-section bbb-section--band" aria-labelledby="verify-title" data-surface={surface('section-alt')}>
+  <section class="bbb-section bbb-section--band" aria-labelledby="verify-title" {...region('section-alt')}>
     <div class="bbb-container bbb-split">
       <div class="bbb-head">
         <h2 id="verify-title">Check it without trusting us</h2>
@@ -82,7 +82,7 @@ const chains = [
     </div>
   </section>
 
-  <section class="bbb-section" aria-labelledby="not-title" data-surface={surface('section')}>
+  <section class="bbb-section" aria-labelledby="not-title" {...region('section')}>
     <div class="bbb-container">
       <div class="bbb-head">
         <h2 id="not-title">What a receipt does not prove</h2>

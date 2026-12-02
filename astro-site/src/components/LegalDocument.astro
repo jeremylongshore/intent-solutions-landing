@@ -4,7 +4,7 @@
 // 000-docs/091-AT-MAINT-terms-and-acceptable-use-rendering.md); its wording is
 // never edited here. Approved policy changes replace the source file and its
 // browser-test digest together.
-import { surface } from '../data/direction';
+import { region } from '../data/direction';
 
 interface Props {
   id: string;
@@ -16,7 +16,7 @@ const { id, title, html } = Astro.props;
 
 <main id="main">
   <section class="legal-page" aria-labelledby={`${id}-title`}>
-    <header class="legal-header surface-bleed" data-surface={surface('page-header')}>
+    <header class="legal-header surface-bleed" {...region('page-header')}>
       <h1 id={`${id}-title`}>{title}</h1>
     </header>
     <article class="legal-document" aria-label={title} set:html={html} />

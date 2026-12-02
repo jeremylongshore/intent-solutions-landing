@@ -48,6 +48,12 @@ export function surface(region: Region): Surface {
   return surfaces[region][direction];
 }
 
+// The attributes for an element that is a region: its surface, plus a stable data-region hook
+// for direction-specific styling. Spread it onto the element: <section {...region('section')}>.
+export function region(name: Region): { 'data-surface': Surface; 'data-region': Region } {
+  return { 'data-surface': surface(name), 'data-region': name };
+}
+
 // The logo file for a region: the gold mark on night, the night mark on paper.
 export function markFor(region: Region): string {
   return surface(region) === 'night' ? '/images/brand/mark-gold.svg' : '/images/brand/mark-night.svg';

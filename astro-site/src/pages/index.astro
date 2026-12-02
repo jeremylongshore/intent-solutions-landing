@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer';
 import team from '../data/team.json';
-import { surface, teamPhoto } from '../data/direction';
+import { region, teamPhoto } from '../data/direction';
 
 const receipts = [
   {
@@ -67,7 +67,7 @@ const method = [
   <SiteNav />
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title" data-surface={surface('hero')}>
+    <section class="hero" aria-labelledby="hero-title" {...region('hero')}>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">Bring us the work <span>you need AI to do.</span></h1>
@@ -125,9 +125,9 @@ const method = [
         </aside>
       </div>
     </section>
-    <div class="lane-line" aria-hidden="true" data-surface={surface('band')}><span></span></div>
+    <div class="lane-line" aria-hidden="true" {...region('band')}><span></span></div>
 
-    <section id="proof" class="proof section" aria-labelledby="proof-title" data-surface={surface('section')}>
+    <section id="proof" class="proof section" aria-labelledby="proof-title" {...region('section')}>
       <div class="wrap">
         <div class="proof-intro">
           <div class="section-head left">
@@ -180,7 +180,7 @@ const method = [
       </div>
     </section>
 
-    <section id="method" class="method section" aria-labelledby="method-title" data-surface={surface('section-alt')}>
+    <section id="method" class="method section" aria-labelledby="method-title" {...region('section-alt')}>
       <div class="wrap method-grid">
         <div class="section-head left method-head">
           <h2 id="method-title">The tools can change. The discipline stays.</h2>
@@ -204,7 +204,7 @@ const method = [
       </div>
     </section>
 
-    <section id="team" class="team section" aria-labelledby="team-title" data-surface={surface('section')}>
+    <section id="team" class="team section" aria-labelledby="team-title" {...region('section')}>
       <div class="wrap team-grid">
         <p class="team-mark" aria-hidden="true">IS</p>
         <div>
@@ -234,8 +234,8 @@ const method = [
       </div>
     </section>
 
-    <section class="closing" aria-labelledby="closing-title" data-surface={surface('closing')}>
-      <div class="lane-line" aria-hidden="true" data-surface={surface('band')}><span></span></div>
+    <section class="closing" aria-labelledby="closing-title" {...region('closing')}>
+      <div class="lane-line" aria-hidden="true" {...region('band')}><span></span></div>
       <div class="wrap closing-copy">
         <h2 id="closing-title">What work needs to change?</h2>
         <p>Tell us what your team does today and what a useful result would look like. We review the fit before proposing the work.</p>
@@ -248,7 +248,7 @@ const method = [
   </main>
 
   <Footer />
-  <nav class="mobile-outcome-action" aria-label="Quick action" data-surface={surface('action-bar')} hidden>
+  <nav class="mobile-outcome-action" aria-label="Quick action" {...region('action-bar')} hidden>
     <a class="button primary" href="/contact/?door=outcome">Request an outcome</a>
   </nav>
 </Layout>
