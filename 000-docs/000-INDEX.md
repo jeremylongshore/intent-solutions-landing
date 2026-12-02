@@ -8,6 +8,7 @@
 - [096: Night & Gold design research](096-RA-ANLY-night-and-gold-design-research.md) (principles to take and refuse, brand findings, accessibility inputs for the palette)
 - [097: Visual direction decision](097-AT-DECR-visual-direction-decision.md) (three working builds, blind review, the choice of night-led Night & Gold, the disagreements verbatim)
 - [098: Direction reviews, as recorded](098-RA-ANLY-direction-reviews-as-recorded.md) (evidence appendix to 097: each review and the author's withheld rationale)
+- [099: Accessibility report, Night & Gold redesign](099-RA-AUDT-accessibility-report-night-and-gold.md) (all 55 WCAG 2.2 A and AA criteria with an honest status each; not a conformance claim)
 
 ## October 2026 rendering and indexing repairs
 

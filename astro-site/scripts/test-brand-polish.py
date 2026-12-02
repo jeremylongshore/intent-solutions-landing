@@ -110,11 +110,15 @@ with sync_playwright() as p:
     page.unroute('**/api/forms/contact', fail)
     page.route('**/api/forms/contact', lambda route: route.fulfill(status=200, json={'ok': True}))
     page.get_by_role('button', name='Send request').click()
-    expect(page.get_by_role('status')).to_contain_text('Request received')
-    expect(page.get_by_role('status')).to_be_focused()
+    # The form has two status regions of its own (the error summary and "Sending your
+    # request"); on success the form is replaced by the confirmation, so the assertion
+    # names the confirmation rather than any status region.
+    confirmation = page.get_by_role('status').filter(has_text='Request received')
+    expect(confirmation).to_contain_text('Request received')
+    expect(confirmation).to_be_focused()
     page.clock.install()
     page.clock.fast_forward(6000)
-    expect(page.get_by_role('status')).to_contain_text('Request received')
+    expect(confirmation).to_contain_text('Request received')
     page.get_by_role('button', name='Send another request').click()
     expect(page.get_by_role('button', name='Send request')).to_be_enabled()
     expect(page.get_by_label('What kind of request is this?')).to_have_value('consulting')
