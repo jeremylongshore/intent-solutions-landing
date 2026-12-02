@@ -1,77 +1,48 @@
 #!/usr/bin/env node
 // Contrast matrix: every text-on-surface pair the design allows, computed from
-// the token file with the WCAG 2 relative-luminance formula.
+// the token files with the WCAG 2 relative-luminance formula.
 //
-// tests/contrast/pairs.json lists the pairs. A pair below its minimum fails.
-// A foreground/background combination that is not in the matrix is not an
-// approved pairing: add it there, with its use, before using it.
+// tests/contrast/pairs.json lists the pairs. Each pair names the surface it is
+// on: "default" (what a page gets with no surface declared) or a data-surface
+// name. A token is resolved in that surface's block, then in :root, as the
+// cascade would. A pair below its minimum fails. A foreground/background
+// combination that is not in the matrix is not an approved pairing: add it
+// there, with its use, before using it.
 //
 // This checks the palette, not the pages. axe checks rendered text; neither
 // replaces looking at the page.
 import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readTokens, resolve, reach, parseColour } from './lib/css-tokens.mjs';
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const spec = JSON.parse(fs.readFileSync(path.join(root, 'tests', 'contrast', 'pairs.json'), 'utf8'));
+const root = new URL('../', import.meta.url);
+const spec = JSON.parse(fs.readFileSync(new URL('tests/contrast/pairs.json', root), 'utf8'));
 
 if (!Array.isArray(spec.pairs) || spec.pairs.length === 0) {
   console.error('contrast matrix: tests/contrast/pairs.json lists no pairs. An empty matrix proves nothing.');
   process.exit(2);
 }
 
-// One value per token. If a token is declared twice with different values
-// (a second :root block, a media query, a surface override), which one a page
-// gets depends on the cascade, and this script would be computing a ratio for
-// a colour the visitor may never see. That is an error here, not a guess. A
-// token that legitimately varies by surface is listed in the matrix under a
-// surface-qualified name instead (see "surfaces" in pairs.json).
-const tokens = {};
-const conflicts = [];
-for (const source of spec.sources) {
-  const text = fs.readFileSync(path.join(root, source), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  // A declaration ends at a semicolon or, when it is the last in its block, at the brace.
-  for (const match of text.matchAll(/(--[a-zA-Z0-9_-]+)\s*:\s*([^;{}]+)(?=[;}])/g)) {
-    const value = match[2].trim();
-    if (match[1] in tokens && tokens[match[1]] !== value) conflicts.push(`${match[1]}: "${tokens[match[1]]}" and "${value}" in ${source}`);
-    else tokens[match[1]] = value;
-  }
-}
-// Every token a pair reaches, directly or through var() aliases.
+const { scopes, conflicts, unknown } = readTokens(spec.sources, { root });
+const scopeOf = (pair) => (pair.surface && pair.surface !== 'default' ? pair.surface : ':root');
+
+// One value per token per surface. If a token is declared twice in the same
+// scope with different values, or under a selector this script does not model
+// (a media query, a component), which one a page gets depends on the cascade,
+// and a ratio computed here would be for a colour the visitor may never see.
+// That is an error, not a guess, for any token a pair reaches.
 const used = new Set();
-const reach = (name) => {
-  if (!name.startsWith('--') || used.has(name)) return;
-  used.add(name);
-  for (const match of (tokens[name] ?? '').matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)) reach(match[1]);
-};
 for (const pair of spec.pairs) {
-  reach(pair.fg);
-  reach(pair.bg);
+  if (scopeOf(pair) !== ':root' && !scopes[scopeOf(pair)]) {
+    console.error(`contrast matrix: pair "${pair.use}" names surface "${pair.surface}", which no token file defines.`);
+    process.exit(2);
+  }
+  for (const end of [pair.fg, pair.bg]) for (const name of reach(scopes, end, scopeOf(pair))) used.add(name);
 }
-const blocking = conflicts.filter((line) => used.has(line.split(':')[0]));
+const blocking = conflicts.filter((line) => used.has(line.split(' in ')[0]));
 if (blocking.length) {
   console.error('contrast matrix: a token in the matrix is declared more than once with different values:');
   for (const line of blocking) console.error(`  ${line}`);
   process.exit(2);
-}
-
-function resolve(name, depth = 0) {
-  if (depth > 8) throw new Error(`token cycle at ${name}`);
-  const raw = name.startsWith('--') ? tokens[name] : name;
-  if (raw === undefined) throw new Error(`token ${name} is not defined in ${spec.sources.join(', ')}`);
-  const reference = raw.match(/^var\(\s*(--[a-zA-Z0-9_-]+)\s*\)$/);
-  if (reference) return resolve(reference[1], depth + 1);
-  const hex = raw.match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
-  if (hex) {
-    const h = hex[1].length === 3 ? [...hex[1]].map((c) => c + c).join('') : hex[1];
-    return { rgb: [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)), alpha: 1 };
-  }
-  const rgb = raw.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)(?:\s*[/,]\s*([\d.]+%?))?\s*\)$/);
-  if (rgb) {
-    const alpha = rgb[4] === undefined ? 1 : rgb[4].endsWith('%') ? parseFloat(rgb[4]) / 100 : parseFloat(rgb[4]);
-    return { rgb: [1, 2, 3].map((i) => parseInt(rgb[i], 10)), alpha };
-  }
-  throw new Error(`cannot read a colour from ${name}: ${raw}`);
 }
 
 const luminance = ([r, g, b]) => {
@@ -82,21 +53,30 @@ const luminance = ([r, g, b]) => {
   return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
 };
 const over = (top, bottom) => top.rgb.map((value, i) => Math.round(value * top.alpha + bottom.rgb[i] * (1 - top.alpha)));
+const colour = (name, scope) => {
+  const literal = resolve(scopes, name, scope);
+  if (literal === undefined) throw new Error(`token ${name} is not defined in ${spec.sources.join(', ')}`);
+  const parsed = parseColour(literal);
+  if (!parsed) throw new Error(`cannot read a colour from ${name}: ${literal}`);
+  return parsed;
+};
 
 let failed = false;
 const rows = [];
 for (const pair of spec.pairs) {
-  const background = resolve(pair.bg);
+  const scope = scopeOf(pair);
+  const background = colour(pair.bg, scope);
   if (background.alpha !== 1) throw new Error(`${pair.bg}: a surface must be opaque`);
-  const foreground = over(resolve(pair.fg), background);
+  const foreground = over(colour(pair.fg, scope), background);
   const [light, dark] = [luminance(foreground), luminance(background.rgb)].sort((a, b) => b - a);
   const ratio = (light + 0.05) / (dark + 0.05);
   // Truncate, never round up: 4.495 is not 4.5.
   const shown = Math.floor(ratio * 100) / 100;
   const ok = ratio >= pair.min;
   if (!ok) failed = true;
-  rows.push(`${ok ? 'ok  ' : 'FAIL'} ${shown.toFixed(2).padStart(5)} (min ${pair.min})  ${pair.fg} on ${pair.bg}  - ${pair.use}`);
+  rows.push(`${ok ? 'ok  ' : 'FAIL'} ${shown.toFixed(2).padStart(5)} (min ${pair.min})  [${pair.surface ?? 'default'}] ${pair.fg} on ${pair.bg}  - ${pair.use}`);
 }
 console.log(`contrast matrix: ${spec.pairs.length} pairs from ${spec.sources.join(', ')}`);
 console.log(rows.join('\n'));
+if (unknown.length) console.log(`note: ${unknown.length} block(s) declare custom properties under selectors this script does not model; none is reached by a pair.`);
 process.exit(failed ? 1 : 0);

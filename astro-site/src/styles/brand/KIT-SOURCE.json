@@ -1,0 +1,9 @@
+{
+  "source": "intent-os brand/ (the private master copy of the brand kit)",
+  "commit": "1cea7068",
+  "copied": "2026-12-02",
+  "note": "Hashes are the lines for these files in the kit's own manifest.sha256. Do not edit the copies; re-copy from the kit and update this file.",
+  "files": {
+    "colors.json": "dcb7e3c9a660ff65d9d8095789199e563bd78b0311810d32b4f7ffaa1e1febba"
+  }
+}

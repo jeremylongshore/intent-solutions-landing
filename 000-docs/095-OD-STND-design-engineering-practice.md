@@ -17,6 +17,7 @@ direction is right, whether a keyboard user can get through the page, and whethe
 | Subject | Record |
 |---|---|
 | Brand rules: palette roles, the gold rule, logo, type, what other properties may do | `000-docs/084-AT-DSGN-brand-family-contract.md` |
+| Where colour comes from, and the few rules an implementer must hold | `DESIGN.md` (repository root); its token table is generated from `astro-site/src/styles/tokens.css` |
 | The shared estate bar | `000-docs/088-AT-DSGN-estate-bar-amendment.md` and `estate-bar/` |
 | Thresholds, the route and width matrix, how to run every check, how to change a baseline | `astro-site/tests/TESTING.md` |
 | Who authorised each screenshot baseline change | `astro-site/tests/visual/BASELINE-LOG.md` |
