@@ -175,8 +175,10 @@
 .bbb-chain__result[data-tone="bad"] { border-color: var(--bbb-bad); }
 .bbb-chain__result[data-tone="ok"] { border-color: var(--bbb-ok); }
 .bbb-chain__nojs { color: var(--bbb-ink-2); max-width: 68ch; }
-@keyframes bbb-caught { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-.is-caught { animation: bbb-caught 320ms var(--bbb-ease-out) 2; }
+/* Caught: a pulsing outline in the failure colour, never a sideways shake, so the row and its
+   field stay aligned with the intact rows while the feedback plays. */
+@keyframes bbb-caught { 0%, 100% { outline-width: 0; } 50% { outline-width: 3px; } }
+.is-caught { outline: 0 solid var(--bbb-bad); outline-offset: 2px; animation: bbb-caught 320ms var(--bbb-ease-out) 2; }
 .js .bbb-chain__nojs { display: none; }
 .bbb-chain__live { display: none; }
 .js .bbb-chain__live { display: grid; gap: var(--bbb-space-lg); }

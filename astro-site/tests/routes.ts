@@ -50,6 +50,10 @@ export const ROUTES: Route[] = [
 
 export const KEY_ROUTES = ROUTES.filter((route) => route.key);
 
+// Routes outside the key set whose first screen carries a gold primary action, so the gold
+// budget must hold there too.
+const GOLD_EXTRA_SLUGS = ['estate', 'bbb'];
+
 export const HEIGHT_FOR: Record<number, number> = {
   320: 568,
   375: 667,
@@ -90,7 +94,8 @@ export const MEASURED: Record<string, Cell[]> = {
   'tap-targets': cells(ROUTES, [375]),
   // A short phone screen, where sticky and fixed chrome take the most room
   'focus-obscured': cells(ROUTES.filter((route) => FOCUS_SLUGS.includes(route.slug)), [375]),
-  'gold-area': cells(KEY_ROUTES, [390, 1440]),
+  // Key routes plus every other route that puts a gold primary action on its first screen.
+  'gold-area': cells(ROUTES.filter((route) => route.key || GOLD_EXTRA_SLUGS.includes(route.slug)), [390, 1440]),
 };
 
 // ---------------------------------------------------------------------------

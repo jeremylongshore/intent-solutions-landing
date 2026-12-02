@@ -66,7 +66,7 @@ not-found page; five of them are key routes.
 | Overflow | Chromium | 15 | 320, 375, 768, 1440 |
 | Tap targets | Chromium | 15 | 375 |
 | Focus not obscured | Chromium | home, contact, economics chapter, Big Brain | 375 by 667 |
-| Gold area | Chromium | 5 key | 390, 1440 |
+| Gold area | Chromium | 5 key, plus estate and Big Brain (gold primary in the first screen) | 390, 1440 |
 | Detector self-tests | Chromium | planted defects | 375 |
 | Lighthouse | container Chromium | home, about, contact, financial atlas | Lighthouse mobile profile |
 
@@ -127,7 +127,7 @@ it and why, and `check:baselines` fails without one.
 
 Gold area has two limits. The ratchet holds each key route at what was last measured, so gold
 cannot creep back. The budget of record is the ceiling no logged rise may cross: **5% of a first
-screen** on each of the five key routes at 390 and 1440 (`000-docs/096`, confirmed against the
+screen** on each measured route (the five key routes, the estate page and Big Brain) at 390 and 1440 (`000-docs/096`, confirmed against the
 three measured direction builds in `097`, which ran from 0.3% to 2.4%). The gold-area test fails
 above 5% whatever the ratchet baseline says. The measurement counts the whole yellow-gold hue
 family on the first screen, including the estate bar's current-site accent and the mark.

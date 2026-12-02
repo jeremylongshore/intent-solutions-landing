@@ -62,10 +62,9 @@ const jsonLd = {
           </a>
           <div class="flex flex-wrap items-center gap-3 text-sm text-[var(--text-muted)] mb-4">
             <time datetime={post.data.date}>{formattedDate}</time>
-            {/* The separator belongs to the tags, so it wraps with them and never ends a line alone. */}
+            {/* No separator glyph: the gap parts the date from the tag pills, so nothing can wrap alone at a line start. */}
             {post.data.tags && post.data.tags.length > 0 && (
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[var(--text-primary)] mr-1" aria-hidden="true">&middot;</span>
                 {post.data.tags.map((tag: string) => (
                   <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--surface-raised)] text-[var(--text-muted)] border border-[var(--border)]">
                     {tag}

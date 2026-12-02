@@ -125,9 +125,7 @@ export default function Footer() {
           width: fit-content;
           max-width: 100%;
           overflow-wrap: anywhere;
-          color: var(--text-muted);
           font-size: 0.875rem;
-          text-underline-offset: 0.2em;
         }
         .footer-mobile-links { display: none; }
         .footer-grid h2 {
@@ -145,16 +143,28 @@ export default function Footer() {
           max-width: 100%;
           overflow-wrap: anywhere;
           margin-bottom: 0.2rem;
-          color: var(--text-muted);
           font-size: 0.86rem;
-          text-decoration: none;
         }
-        .footer-grid a:hover,
-        .footer-grid a:focus-visible,
+        /* Links are underlined on every surface (DESIGN.md): the column, mobile, legal and email
+           links read --link with an underline at rest; hover and focus brighten the colour and
+           thicken the underline. The brand link above is the home mark, not a text link. */
+        .footer-grid > div:not(.footer-brand) a,
+        .footer-brand .footer-email,
+        .footer-bottom a {
+          color: var(--link);
+          text-decoration: underline;
+          text-decoration-thickness: 1px;
+          text-underline-offset: 0.2em;
+        }
+        .footer-grid > div:not(.footer-brand) a:hover,
+        .footer-grid > div:not(.footer-brand) a:focus-visible,
+        .footer-brand .footer-email:hover,
+        .footer-brand .footer-email:focus-visible,
         .footer-bottom a:hover,
-        .footer-bottom a:focus-visible { color: var(--text-primary); }
-        .footer-grid a:active,
-        .footer-bottom a:active { color: var(--text-secondary); }
+        .footer-bottom a:focus-visible {
+          color: var(--link-hover);
+          text-decoration-thickness: 2px;
+        }
         .footer-bottom {
           display: flex;
           align-items: center;
@@ -167,7 +177,7 @@ export default function Footer() {
         }
         .footer-bottom p { margin: 0; color: var(--text-muted); font-size: 0.73rem; }
         .footer-bottom div { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-        .footer-bottom a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--text-muted); font-size: 0.73rem; text-decoration: none; }
+        .footer-bottom a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: 0.73rem; }
         @media (max-width: 960px) {
           .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .footer-brand { grid-column: 1 / -1; }
@@ -183,7 +193,7 @@ export default function Footer() {
           .footer-mobile-links details { border-top: 1px solid var(--divider); }
           .footer-mobile-links summary { cursor: pointer; min-height: 48px; padding-block: 0.75rem; color: var(--text-primary); font-size: 0.9375rem; }
           .footer-mobile-links nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; padding-bottom: 0.75rem; }
-          .footer-mobile-links nav a { display: flex; align-items: center; min-height: 44px; color: var(--text-muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+          .footer-mobile-links nav a { display: flex; align-items: center; min-height: 44px; font-size: 0.875rem; overflow-wrap: anywhere; }
           .footer-bottom { padding-top: 1rem; gap: 0.5rem; }
           .footer-bottom div { column-gap: 1rem; row-gap: 0; }
         }
