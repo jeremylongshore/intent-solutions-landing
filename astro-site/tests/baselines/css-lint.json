@@ -1,0 +1,9 @@
+{
+  "src/diagrams/operating-atlas.css::property-no-deprecated": 1,
+  "src/pages/projects.astro::property-no-deprecated": 1,
+  "src/styles/bbb.css::declaration-block-no-shorthand-property-overrides": 1,
+  "src/styles/bbb.css::no-duplicate-selectors": 3,
+  "src/styles/contact.css::declaration-block-no-duplicate-properties": 2,
+  "src/styles/economics.css::declaration-block-no-duplicate-properties": 1,
+  "src/styles/economics.css::no-duplicate-selectors": 1
+}

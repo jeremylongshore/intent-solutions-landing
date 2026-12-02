@@ -1,0 +1,21 @@
+# Files the audit harness pins in addition to its defaults (workflows and
+# tests/TESTING.md patterns). One glob per line, relative to the repository
+# root. After a reviewed change to any of these, run `scripts/audit-harness init`
+# and commit `.harness-hash` in the same pull request.
+
+# Thresholds of record for the design QA gates
+astro-site/tests/TESTING.md
+astro-site/tests/routes.ts
+astro-site/tests/contrast/pairs.json
+astro-site/playwright.config.ts
+astro-site/lighthouserc.json
+astro-site/.stylelintrc.json
+
+# Ratchet baselines: existing debt, which may only fall
+astro-site/tests/baselines/*.json
+
+# Screenshot baselines (the committed CI matrix)
+astro-site/tests/visual/__screenshots__/ci/**/*.png
+
+# The recorded font responses the screenshots render with
+astro-site/tests/fixtures/fonts.har

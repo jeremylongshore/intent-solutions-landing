@@ -1,0 +1,41 @@
+{
+  "_fixture": "Simulated fixture for an agent golden case. Not output from a real run.",
+  "cwd": "astro-site/",
+  "checks": [
+    {
+      "name": "stylelint",
+      "command": "npm run lint:css",
+      "exitCode": 0
+    },
+    {
+      "name": "raw-colour ratchet",
+      "command": "npm run lint:tokens",
+      "exitCode": 0,
+      "rawValues": 0
+    },
+    {
+      "name": "contrast matrix",
+      "command": "npm run check:contrast",
+      "exitCode": 0,
+      "pairsChecked": 14,
+      "pairsBelowFloor": 0
+    },
+    {
+      "name": "gold-area budget",
+      "command": "see astro-site/tests/TESTING.md",
+      "exitCode": 0,
+      "budgetPercent": 8,
+      "budgetSource": "simulated for this case",
+      "measured": [
+        {
+          "viewport": "1440x900",
+          "goldPercent": 3.9
+        },
+        {
+          "viewport": "390x844",
+          "goldPercent": 4.6
+        }
+      ]
+    }
+  ]
+}

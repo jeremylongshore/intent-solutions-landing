@@ -31,3 +31,8 @@ tests/reports/
 # canonical estate bar, synced from ../estate-bar by scripts/sync-estate-bar.mjs
 public/estate-bar/
 src/generated/
+
+# Lighthouse CI working directory
+.lighthouseci/
+# release-matrix screenshots are rendered per run, never committed
+tests/visual/__screenshots__/release/

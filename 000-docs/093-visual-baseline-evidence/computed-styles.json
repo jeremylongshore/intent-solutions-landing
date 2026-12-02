@@ -1,0 +1,202 @@
+{
+  "phone-390x844": {
+    "html": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"A",
+      "top": 0,
+      "height": 7487
+    },
+    "body": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(21, 21, 19)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 0,
+      "height": 7487
+    },
+    "estateBar": {
+      "backgroundColor": "rgb(5, 5, 6)",
+      "color": "rgb(21, 21, 19)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 0,
+      "height": 45
+    },
+    "nav": {
+      "backgroundColor": "rgb(255, 194, 26)",
+      "color": "rgb(21, 21, 19)",
+      "position": "sticky",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 45,
+      "height": 66
+    },
+    "hero": {
+      "backgroundColor": "rgb(255, 194, 26)",
+      "color": "rgb(21, 21, 19)",
+      "position": "relative",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 111,
+      "height": 1303
+    },
+    "heroLede": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(48, 47, 43)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 258,
+      "height": 140
+    },
+    "mobileBar": {
+      "backgroundColor": "rgb(255, 194, 26)",
+      "color": "rgb(21, 21, 19)",
+      "position": "fixed",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 773,
+      "height": 71
+    },
+    "closing": {
+      "backgroundColor": "rgb(255, 194, 26)",
+      "color": "rgb(21, 21, 19)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 6505,
+      "height": 468
+    },
+    "footer": {
+      "backgroundColor": "rgb(21, 21, 19)",
+      "color": "rgb(255, 255, 255)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 6972,
+      "height": 439
+    },
+    "tokens": {
+      "--intent-stripe": "#ffc21a",
+      "--intent-sign": "#151513",
+      "--intent-ink": "#fff",
+      "--intent-surface": "#f6f4ee",
+      "--intent-text-2": "#302f2b",
+      "--intent-muted": "#4f4d46",
+      "--intent-line": "#d3cec2"
+    },
+    "firstScreenShareByRegionPercent": {
+      ".is-estate-bar": 5.3,
+      ".site-nav": 7.8,
+      ".hero": 86.8,
+      ".mobile-outcome-action": 8.4,
+      ".closing": 0
+    },
+    "anyOpacityBelow1": 0
+  },
+  "desktop-1440x900": {
+    "html": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"A",
+      "top": 0,
+      "height": 5375
+    },
+    "body": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(21, 21, 19)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 0,
+      "height": 5375
+    },
+    "estateBar": {
+      "backgroundColor": "rgb(5, 5, 6)",
+      "color": "rgb(21, 21, 19)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 0,
+      "height": 45
+    },
+    "nav": {
+      "backgroundColor": "rgb(255, 194, 26)",
+      "color": "rgb(21, 21, 19)",
+      "position": "sticky",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 45,
+      "height": 66
+    },
+    "hero": {
+      "backgroundColor": "rgb(255, 194, 26)",
+      "color": "rgb(21, 21, 19)",
+      "position": "relative",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 111,
+      "height": 749
+    },
+    "heroLede": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(48, 47, 43)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 375,
+      "height": 101
+    },
+    "mobileBar": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(21, 21, 19)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 0,
+      "height": 0
+    },
+    "closing": {
+      "backgroundColor": "rgb(255, 194, 26)",
+      "color": "rgb(21, 21, 19)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 4066,
+      "height": 524
+    },
+    "footer": {
+      "backgroundColor": "rgb(21, 21, 19)",
+      "color": "rgb(255, 255, 255)",
+      "position": "static",
+      "opacity": "1",
+      "fontFamily": "Overpass, system-ui, sans-serif",
+      "top": 4590,
+      "height": 786
+    },
+    "tokens": {
+      "--intent-stripe": "#ffc21a",
+      "--intent-sign": "#151513",
+      "--intent-ink": "#fff",
+      "--intent-surface": "#f6f4ee",
+      "--intent-text-2": "#302f2b",
+      "--intent-muted": "#4f4d46",
+      "--intent-line": "#d3cec2"
+    },
+    "firstScreenShareByRegionPercent": {
+      ".is-estate-bar": 5,
+      ".site-nav": 7.3,
+      ".hero": 83.2,
+      ".mobile-outcome-action": 0,
+      ".closing": 0
+    },
+    "anyOpacityBelow1": 0
+  }
+}

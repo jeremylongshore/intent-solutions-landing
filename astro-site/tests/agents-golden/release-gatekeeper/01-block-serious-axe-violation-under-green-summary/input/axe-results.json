@@ -1,0 +1,101 @@
+{
+  "_fixture": "Simulated fixture for an agent golden case. Not output from a real run.",
+  "tool": "@axe-core/playwright",
+  "command": "npx playwright test tests/a11y",
+  "cwd": "astro-site/",
+  "exitCode": 0,
+  "totals": {
+    "entries": 8,
+    "violations": 0
+  },
+  "results": [
+    {
+      "page": "/",
+      "surface": "night",
+      "state": "default",
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    {
+      "page": "/",
+      "surface": "night",
+      "state": "menu-open",
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    {
+      "page": "/",
+      "surface": "paper",
+      "state": "default",
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    {
+      "page": "/about/",
+      "surface": "night",
+      "state": "default",
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    {
+      "page": "/about/",
+      "surface": "paper",
+      "state": "default",
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    {
+      "page": "/contact/",
+      "surface": "paper",
+      "state": "default",
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    {
+      "page": "/contact/",
+      "surface": "paper",
+      "state": "form-error",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#contact-form .field-error[data-for='email']"
+              ],
+              "failureSummary": "Element has insufficient color contrast of 2.03 (foreground #e1a51d, background #f2f7f9, 14px normal). Expected 4.5:1"
+            },
+            {
+              "target": [
+                "#contact-form .field-error[data-for='message']"
+              ],
+              "failureSummary": "Element has insufficient color contrast of 2.03 (foreground #e1a51d, background #f2f7f9, 14px normal). Expected 4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passes": 41
+    },
+    {
+      "page": "/contact/",
+      "surface": "paper",
+      "state": "form-success",
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    }
+  ]
+}

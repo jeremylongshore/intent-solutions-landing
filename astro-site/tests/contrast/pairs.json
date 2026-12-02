@@ -1,0 +1,24 @@
+{
+  "$comment": "Every text-on-surface pair the design allows. min 4.5 = body text (WCAG 1.4.3), 3 = large text, focus rings and control boundaries (1.4.11). scripts/check-contrast.mjs computes each ratio from the token file.",
+  "sources": ["src/styles/global.css"],
+  "pairs": [
+    { "fg": "--intent-text", "bg": "--intent-ink", "min": 4.5, "use": "body text on the page ground" },
+    { "fg": "--intent-text-2", "bg": "--intent-ink", "min": 4.5, "use": "secondary text on the page ground" },
+    { "fg": "--intent-muted", "bg": "--intent-ink", "min": 4.5, "use": "supporting text on the page ground" },
+    { "fg": "--intent-faint", "bg": "--intent-ink", "min": 4.5, "use": "captions on the page ground" },
+    { "fg": "--intent-text", "bg": "--intent-surface", "min": 4.5, "use": "body text on a panel" },
+    { "fg": "--intent-muted", "bg": "--intent-surface", "min": 4.5, "use": "supporting text on a panel" },
+    { "fg": "--intent-faint", "bg": "--intent-surface", "min": 4.5, "use": "captions on a panel" },
+    { "fg": "--intent-muted", "bg": "--intent-surface-2", "min": 4.5, "use": "supporting text on a raised panel" },
+    { "fg": "--intent-muted", "bg": "--intent-surface-3", "min": 4.5, "use": "supporting text on an inset panel" },
+    { "fg": "--intent-sign", "bg": "--intent-stripe", "min": 4.5, "use": "nav and hero text on the signage ground" },
+    { "fg": "--intent-text-2", "bg": "--intent-stripe", "min": 4.5, "use": "hero lede on the signage ground" },
+    { "fg": "--intent-muted", "bg": "--intent-stripe", "min": 4.5, "use": "supporting text on the signage ground" },
+    { "fg": "--intent-stripe", "bg": "--intent-accent", "min": 4.5, "use": "primary button label" },
+    { "fg": "--intent-stripe", "bg": "--intent-accent-lo", "min": 4.5, "use": "primary button label, pressed" },
+    { "fg": "--intent-ink", "bg": "--intent-sign", "min": 4.5, "use": "footer text" },
+    { "fg": "--intent-stripe", "bg": "--intent-sign", "min": 4.5, "use": "footer headings and links" },
+    { "fg": "--intent-accent-hi", "bg": "--intent-ink", "min": 3, "use": "focus ring on the page ground" },
+    { "fg": "--intent-accent-hi", "bg": "--intent-stripe", "min": 3, "use": "focus ring on the signage ground" }
+  ]
+}

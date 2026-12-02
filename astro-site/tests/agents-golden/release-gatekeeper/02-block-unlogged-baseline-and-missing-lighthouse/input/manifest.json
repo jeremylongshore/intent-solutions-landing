@@ -1,0 +1,17 @@
+{
+  "_fixture": "Simulated fixture for an agent golden case. Not output from a real run.",
+  "commit": "SIMULATED-NOT-A-REAL-COMMIT",
+  "results": {
+    "R2_functional": "playwright-results.json",
+    "R3_axe": "axe-results.json",
+    "R4_wcag_map": "wcag-classification.md",
+    "R5_visual": "visual-results.json",
+    "R5_baseline_log": "BASELINE-LOG.md",
+    "R6_performance": "lighthouse-results.json",
+    "R7_static_checks": "static-checks.json",
+    "R8_responsive": "responsive-report.md",
+    "R9_design_review": "critic-return.md"
+  },
+  "summary": "SUMMARY.md",
+  "note": "Lighthouse was not re-run for this bundle; see SUMMARY.md."
+}

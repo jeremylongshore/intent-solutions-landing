@@ -1,0 +1,29 @@
+{
+  "_fixture": "Simulated fixture for an agent golden case. Not output from a real run.",
+  "command": "npx playwright test",
+  "cwd": "astro-site/",
+  "exitCode": 0,
+  "projects": [
+    {
+      "name": "chromium",
+      "expected": 48,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    {
+      "name": "firefox",
+      "expected": 48,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    {
+      "name": "webkit",
+      "expected": 48,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0
+    }
+  ]
+}

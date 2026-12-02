@@ -1,97 +1,75 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const testPort = process.env.PLAYWRIGHT_PORT || '4382';
+// One runner for every browser check on intentsolutions.io: journeys, console
+// errors, overflow, tap targets, focus, axe and screenshots. Thresholds and the
+// rules for changing them are in tests/TESTING.md.
+//
+// Screenshots only compare cleanly when the renderer is identical, so the suite
+// is run inside the pinned Playwright container (scripts/design-qa.sh), locally
+// and in CI. Running `npx playwright test` on a bare host works for everything
+// except tests/visual.
 
-/**
- * Playwright Configuration for HUSTLE Survey Testing
- *
- * Comprehensive E2E testing for 76-question survey
- * Tests form validation, navigation, data persistence, mobile UX
- */
+const port = process.env.PLAYWRIGHT_PORT || '4382';
+const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}`;
+
+// ci      = the committed baseline (tests/routes.ts, CI_WIDTHS)
+// release = every width in every engine, compared against a baseline rendered
+//           from a named commit and kept out of git (see TESTING.md)
+const matrix = process.env.VISUAL_MATRIX === 'release' ? 'release' : 'ci';
+
+// VISUAL_STRICT=1 allows no differing pixel at all. It is the proof used for a
+// refactor that claims to change nothing.
+const strict = process.env.VISUAL_STRICT === '1';
+
 export default defineConfig({
-  testDir: './tests/e2e',
-
-  // Maximum time one test can run for 76-question survey
-  timeout: 60 * 1000, // 60 seconds for full survey completion
-
+  testDir: './tests',
+  testMatch: '**/*.spec.ts',
+  outputDir: 'test-results',
+  timeout: 120_000,
   expect: {
-    timeout: 10000 // 10 seconds for assertions
+    timeout: 10_000,
+    toHaveScreenshot: {
+      animations: 'disabled',
+      caret: 'hide',
+      scale: 'css',
+      ...(strict ? { maxDiffPixels: 0, threshold: 0 } : { maxDiffPixelRatio: 0.001 }),
+    },
   },
-
-  // Run tests in files in parallel
   fullyParallel: true,
-
-  // Fail the build on CI if you accidentally left test.only
   forbidOnly: !!process.env.CI,
-
-  // Retry on CI only
-  retries: process.env.CI ? 2 : 0,
-
-  // Opt out of parallel tests on CI
-  workers: process.env.CI ? 1 : undefined,
-
-  // Reporter to use
+  // No retries: a gate that passes on the second try is hiding a flake.
+  retries: 0,
+  // Two workers: enough for a four-core CI runner, and polite on a shared box.
+  workers: 2,
   reporter: [
-    ['html', { outputFolder: 'tests/reports/playwright-html' }],
+    ['list'],
+    ['html', { outputFolder: 'tests/reports/playwright-html', open: 'never' }],
     ['json', { outputFile: 'tests/reports/results.json' }],
-    ['list']
   ],
-
+  snapshotPathTemplate: `{testDir}/visual/__screenshots__/${matrix}/{projectName}/{arg}{ext}`,
   use: {
-    // Base URL - dev server
-    baseURL: `http://127.0.0.1:${testPort}`,
-
-    // Collect trace when retrying the failed test
-    trace: 'on-first-retry',
-
-    // Screenshot on failure
+    baseURL,
+    trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-
-    // Video on failure
-    video: 'retain-on-failure',
-
-    // Viewport size for desktop tests
-    viewport: { width: 1280, height: 720 },
+    // Set per test from tests/routes.ts. One device pixel per CSS pixel keeps
+    // baselines small and identical across engines.
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 1,
   },
-
-  // Configure projects for major browsers and mobile devices
   projects: [
-    {
-      name: 'Desktop Chrome',
-      use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'Desktop Firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
-      name: 'Desktop Safari',
-      use: { ...devices['Desktop Safari'] },
-    },
-    // Mobile browsers (critical for 80%+ mobile users)
-    {
-      name: 'iPhone 12',
-      use: { ...devices['iPhone 12'] },
-    },
-    {
-      name: 'iPhone 12 Pro',
-      use: { ...devices['iPhone 12 Pro'] },
-    },
-    {
-      name: 'Pixel 5',
-      use: { ...devices['Pixel 5'] },
-    },
-    {
-      name: 'iPad Pro',
-      use: { ...devices['iPad Pro'] },
-    },
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'firefox', use: { browserName: 'firefox' } },
+    { name: 'webkit', use: { browserName: 'webkit' } },
+    // WebKit with an iPhone profile. This is emulation, not Safari on a phone:
+    // no real address bar, safe areas or touch keyboard. Reports must say so.
+    { name: 'iphone-emulated', use: { ...devices['iPhone 13'] } },
   ],
-
-  // Run dev server before starting tests
-  webServer: {
-    command: `npm run preview -- --host 127.0.0.1 --port ${testPort}`,
-    url: `http://127.0.0.1:${testPort}`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000,
-  },
+  webServer: process.env.BASE_URL
+    ? undefined
+    : {
+        command: `npm run preview -- --host 127.0.0.1 --port ${port}`,
+        url: baseURL,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
 });

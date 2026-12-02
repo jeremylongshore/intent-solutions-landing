@@ -1,5 +1,12 @@
 # Document Inventory - intent-solutions-landing
 
+## December 2026 visual identity and design QA
+
+- [093: Visual system audit and baseline](093-RA-AUDT-visual-system-audit-and-baseline.md) (2026-12-02 record of the site before the Night & Gold redesign; root cause of the yellow first screen, with measurements)
+- [094: Design QA tool evaluation](094-RA-ANLY-design-qa-tool-evaluation.md) (tools adopted and declined, checked live 2026-12-02)
+- [095: Design engineering practice](095-OD-STND-design-engineering-practice.md) (how a visual change is proposed, checked and released; the agent registry)
+- [096: Night & Gold design research](096-RA-ANLY-night-and-gold-design-research.md) (principles to take and refuse, brand findings, accessibility inputs for the palette)
+
 ## October 2026 rendering and indexing repairs
 
 - [092: Public estate discovery and reachability audit](092-AA-AUDT-public-estate-discovery.md) (2026-10-16 record; its four repairs have shipped)
@@ -217,4 +224,4 @@ is linked above; inspect the directory for subsequent dated records.
 
 ---
 
-**Last Updated:** October 24, 2026
+**Last Updated:** December 2, 2026
