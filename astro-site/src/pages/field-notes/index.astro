@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import Footer from '../../components/Footer';
 import { getCollection } from 'astro:content';
+import { surface } from '../../data/direction';
 
 const posts = (await getCollection('field-notes'))
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
@@ -31,25 +32,27 @@ const jsonLd = {
 <Layout title={title} description={description}>
   <SiteNav />
 
-  <main class="min-h-screen bg-[var(--intent-ink)]">
-    <section class="py-20 sm:py-28">
+  <main id="main" class="min-h-screen">
+    <section class="pb-20 sm:pb-28" data-surface={surface('section')}>
       <div class="container mx-auto px-6 sm:px-8 max-w-4xl">
-        <p class="text-xs font-semibold tracking-[0.2em] text-[var(--intent-faint)] uppercase mb-4">Field Notes</p>
-        <h1 class="text-h1 font-bold text-[var(--intent-text)] mb-4">From the field</h1>
-        <p class="text-body-lg text-[var(--intent-muted)] max-w-2xl mb-16">
-          Architecture decisions, production systems, and technical leadership — notes from actually shipping AI infrastructure.
-        </p>
+        <header class="surface-bleed pt-12 pb-10 mb-12" data-surface={surface('page-header')}>
+          <p class="text-xs font-semibold tracking-[0.2em] text-[var(--text-muted)] uppercase mb-4">Field Notes</p>
+          <h1 class="text-h1 font-bold text-[var(--text-primary)] mb-4">From the field</h1>
+          <p class="text-body-lg text-[var(--text-secondary)] max-w-2xl">
+            Architecture decisions, production systems, and technical leadership — notes from actually shipping AI infrastructure.
+          </p>
+        </header>
 
         <div class="space-y-6">
           {posts.map((post) => (
             <a href={`/field-notes/${post.id.replace(/\.md$/, '')}/`} class="card-slate block group">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
-                <h2 class="text-lg font-semibold text-[var(--intent-text)] group-hover:text-[var(--intent-text)] transition-smooth">
+                <h2 class="text-lg font-semibold text-[var(--text-primary)] group-hover:underline transition-smooth">
                   {post.data.title}
                 </h2>
                 <time
                   datetime={post.data.date}
-                  class="text-sm text-[var(--intent-faint)] shrink-0"
+                  class="text-sm text-[var(--text-muted)] shrink-0"
                 >
                   {new Date(post.data.date).toLocaleDateString('en-US', {
                     year: 'numeric',
@@ -58,11 +61,11 @@ const jsonLd = {
                   })}
                 </time>
               </div>
-              <p class="text-sm text-[var(--intent-muted)] mb-3 line-clamp-2">{post.data.description}</p>
+              <p class="text-sm text-[var(--text-muted)] mb-3 line-clamp-2">{post.data.description}</p>
               {post.data.tags && post.data.tags.length > 0 && (
                 <div class="flex flex-wrap gap-2">
                   {post.data.tags.slice(0, 4).map((tag: string) => (
-                    <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--intent-surface)] text-[var(--intent-faint)] border border-[var(--intent-line)]">
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--surface-inset)] text-[var(--text-muted)] border border-[var(--border)]">
                       {tag}
                     </span>
                   ))}
@@ -72,10 +75,10 @@ const jsonLd = {
           ))}
         </div>
 
-        <div class="mt-12 pt-8 border-t border-[var(--intent-line)] text-center">
+        <div class="mt-12 pt-8 border-t border-[var(--divider)] text-center">
           <a
             href="/field-notes/rss.xml"
-            class="text-sm text-[var(--intent-faint)] hover:text-[var(--intent-muted)] transition-smooth"
+            class="text-sm text-[var(--link)] underline underline-offset-[0.2em] hover:text-[var(--link-hover)] transition-smooth"
           >
             RSS Feed
           </a>

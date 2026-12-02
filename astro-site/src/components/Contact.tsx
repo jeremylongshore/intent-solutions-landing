@@ -12,14 +12,14 @@ declare global {
 
 const contactSchema = z.object({
   name: z.string().min(1, 'name is required'),
-  email: z.string().email('invalid email address'),
+  email: z.string().email({ error: 'enter an email address in the form name@example.com' }),
   company: z.string().optional(),
   phone: z.string().optional(),
-  interest: z.enum(['consulting', 'learn', 'colab', 'other'], {
-    required_error: 'please select a request type',
-  }),
-  message: z.string().min(10, 'please describe the outcome you need'),
-  website: z.string().max(0).optional(),
+  // zod 4: a plain message for every enum failure, including the empty "Select a request..." option.
+  interest: z.enum(['consulting', 'learn', 'colab', 'other'], { error: 'Choose the kind of request' }),
+  message: z.string().min(10, 'describe the outcome you need in at least 10 characters'),
+  // Honeypot. Never blocks validation; a filled value is handled at submit (see onSubmit).
+  website: z.string().optional(),
 });
 
 type ContactForm = z.infer<typeof contactSchema>;
@@ -53,7 +53,7 @@ function Field({ id, label, required, optional, error, children }: {
         {optional && <span className="contact-optional"> (optional)</span>}
       </label>
       {children}
-      {error && <p id={`${id}-error`} role="alert" className="contact-error">{error}</p>}
+      {error && <p id={`${id}-error`} role="alert" className="contact-error">Error: {error}</p>}
     </div>
   );
 }
@@ -63,6 +63,8 @@ export default function Contact() {
   const confirmationRef = useRef<HTMLDivElement>(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const focusFirstField = useRef(false);
 
   const {
     register,
@@ -80,10 +82,22 @@ export default function Contact() {
   }, [setValue]);
 
   useEffect(() => {
-    if (submitted) confirmationRef.current?.focus();
+    if (submitted) {
+      confirmationRef.current?.focus();
+    } else if (focusFirstField.current) {
+      focusFirstField.current = false;
+      formRef.current?.querySelector<HTMLElement>('input:not([hidden]), select, textarea')?.focus();
+    }
   }, [submitted]);
 
   const onSubmit = async (data: ContactForm) => {
+    // A filled honeypot is treated as spam: show the success state without posting, so a browser
+    // that autofills the hidden field never leaves a person stuck with no message.
+    if (data.website) {
+      setSubmitted(true);
+      reset({ name: '', email: '', company: '', phone: '', message: '', website: '', interest: data.interest });
+      return;
+    }
     try {
       setSubmitError(null);
 
@@ -126,12 +140,12 @@ export default function Contact() {
           <div className="contact-confirmation" role="status" tabIndex={-1} ref={confirmationRef}>
             <h2>Request received.</h2>
             <p>We will answer whether it is a fit.</p>
-            <button type="button" className="contact-secondary" onClick={() => setSubmitted(false)}>
+            <button type="button" className="contact-secondary" onClick={() => { focusFirstField.current = true; setSubmitted(false); }}>
               Send another request
             </button>
           </div>
         ) : (
-          <form method="post" onSubmit={handleSubmit(onSubmit)} className="contact-form">
+          <form method="post" noValidate ref={formRef} onSubmit={handleSubmit(onSubmit)} className="contact-form">
             <p className="contact-form-note">We read every request and answer whether it is a fit. Fields marked * are required.</p>
             {/* Name & Email */}
             <div className="contact-field-pair">
@@ -221,7 +235,8 @@ export default function Contact() {
             {/* Honeypot */}
             <input {...register('website')} type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
 
-            {submitError && <p role="alert" className="contact-error">{submitError}</p>}
+            {submitError && <p role="alert" className="contact-error">Error: {submitError}</p>}
+            <p className="contact-status" role="status" aria-live="polite">{isSubmitting ? 'Sending your request' : ''}</p>
             <button type="submit" disabled={!ready || isSubmitting} className="contact-submit">
               {!ready ? 'Loading form...' : isSubmitting ? 'Sending...' : 'Send request'}
             </button>

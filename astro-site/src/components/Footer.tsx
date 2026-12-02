@@ -1,4 +1,5 @@
 import estateLinks from '../generated/estate-bar/links.json';
+import { markFor, surface } from '../data/direction';
 // Labels and hrefs come from the canonical estate bar (/estate-bar/links.json),
 // so the footer can never name a property differently from the top strip.
 // The company's own ways in for engineers and firms, and the two atlases, follow the
@@ -34,11 +35,11 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-surface={surface('footer')}>
       <div className="footer-grid">
         <div className="footer-brand">
           <a href="/" aria-label="Intent Solutions home">
-            <img src="/images/logo-mark-yellow.png" alt="" width="30" height="30" />
+            <img src={markFor('footer')} alt="" width="30" height="30" />
             <span>Intent <strong>Solutions</strong></span>
           </a>
           <p>Applied AI engineering with a defined outcome, inspectable evidence, and knowledge your team can carry forward.</p>
@@ -79,16 +80,9 @@ export default function Footer() {
 
       <style>{`
         .site-footer {
-          /* The footer is the one black sign on the page: its tokens are re-pointed here only. */
-          --intent-text: var(--stripe-white);
-          --intent-muted: var(--sign-muted-on-black);
-          --intent-brand: var(--stripe-white);
-          --intent-accent-hi: var(--intent-stripe);
-          --intent-line-soft: var(--stripe-white-16);
+          /* The footer's surface (data-surface) paints its ground and resolves its tokens. */
           padding: 4.5rem 1.25rem 2rem;
-          background: var(--intent-sign);
-          color: var(--intent-text);
-          border-top: 2px solid var(--intent-sign);
+          border-top: 2px solid var(--border-strong);
         }
         .footer-grid {
           display: grid;
@@ -102,22 +96,22 @@ export default function Footer() {
           align-items: center;
           gap: 0.6rem;
           margin-bottom: 1rem;
-          color: var(--intent-text);
+          color: var(--text-primary);
           font-family: var(--font-display);
           font-weight: 900;
           text-decoration: none;
         }
-        .footer-brand strong { color: var(--intent-brand); }
+        .footer-brand strong { color: var(--text-primary); }
         .footer-brand p {
           max-width: 31rem;
           margin: 0 0 1.2rem;
-          color: var(--intent-muted);
+          color: var(--text-muted);
           font-size: 0.9rem;
           line-height: 1.7;
         }
         .footer-brand small {
           display: block;
-          color: var(--intent-muted);
+          color: var(--text-muted);
           font-size: 0.82rem;
         }
         .footer-brand .footer-email {
@@ -127,14 +121,14 @@ export default function Footer() {
           width: fit-content;
           max-width: 100%;
           overflow-wrap: anywhere;
-          color: var(--intent-muted);
+          color: var(--text-muted);
           font-size: 0.875rem;
           text-underline-offset: 0.2em;
         }
         .footer-mobile-links { display: none; }
         .footer-grid h2 {
           margin: 0 0 1rem;
-          color: var(--intent-accent-hi);
+          color: var(--text-primary);
           font-family: var(--font-body);
           font-size: 0.82rem;
           font-weight: 700;
@@ -147,16 +141,16 @@ export default function Footer() {
           max-width: 100%;
           overflow-wrap: anywhere;
           margin-bottom: 0.2rem;
-          color: var(--intent-muted);
+          color: var(--text-muted);
           font-size: 0.86rem;
           text-decoration: none;
         }
         .footer-grid a:hover,
         .footer-grid a:focus-visible,
         .footer-bottom a:hover,
-        .footer-bottom a:focus-visible { color: var(--intent-text); }
+        .footer-bottom a:focus-visible { color: var(--text-primary); }
         .footer-grid a:active,
-        .footer-bottom a:active { color: var(--intent-accent-hi); }
+        .footer-bottom a:active { color: var(--text-secondary); }
         .footer-bottom {
           display: flex;
           align-items: center;
@@ -165,12 +159,11 @@ export default function Footer() {
           max-width: 72rem;
           margin: 0 auto;
           padding-top: 1.5rem;
-          border-top: 1px solid var(--intent-line-soft);
+          border-top: 1px solid var(--divider);
         }
-        .footer-bottom p { margin: 0; color: var(--intent-muted); font-size: 0.73rem; }
+        .footer-bottom p { margin: 0; color: var(--text-muted); font-size: 0.73rem; }
         .footer-bottom div { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-        .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; color: var(--intent-muted); font-size: 0.73rem; text-decoration: none; }
-        a:focus-visible { outline: 2px solid var(--intent-accent-hi); outline-offset: 3px; }
+        .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); font-size: 0.73rem; text-decoration: none; }
         @media (max-width: 960px) {
           .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .footer-brand { grid-column: 1 / -1; }
@@ -183,11 +176,10 @@ export default function Footer() {
           .footer-brand p { margin-bottom: 0.5rem; font-size: 0.875rem; line-height: 1.5; }
           .footer-desktop-links { display: none; }
           .footer-mobile-links { display: block; min-width: 0; }
-          .footer-mobile-links details { border-top: 1px solid var(--intent-line-soft); }
-          .footer-mobile-links summary { cursor: pointer; min-height: 48px; padding-block: 0.75rem; color: var(--intent-text); font-size: 0.9375rem; }
-          .footer-mobile-links summary:focus-visible { outline: 2px solid var(--intent-accent-hi); outline-offset: 3px; }
+          .footer-mobile-links details { border-top: 1px solid var(--divider); }
+          .footer-mobile-links summary { cursor: pointer; min-height: 48px; padding-block: 0.75rem; color: var(--text-primary); font-size: 0.9375rem; }
           .footer-mobile-links nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; padding-bottom: 0.75rem; }
-          .footer-mobile-links nav a { display: flex; align-items: center; min-height: 44px; color: var(--intent-muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+          .footer-mobile-links nav a { display: flex; align-items: center; min-height: 44px; color: var(--text-muted); font-size: 0.875rem; overflow-wrap: anywhere; }
           .footer-bottom { padding-top: 1rem; gap: 0.5rem; }
           .footer-bottom div { column-gap: 1rem; row-gap: 0; }
         }

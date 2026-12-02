@@ -1,5 +1,6 @@
 ---
 import BbbFrame from '../../components/bbb/BbbFrame.astro';
+import { surface } from '../../data/direction';
 import CopyBlock from '../../components/bbb/CopyBlock.astro';
 import { requirements, localInstallPrompt, manualCommands, firstSave, firstSearch, standingOrder, marketplace } from '../../data/bbb.mjs';
 
@@ -18,14 +19,14 @@ const fixes = [
   description="Install Bob’s Big Brain local mode in Claude Code or Cowork: requirements, a copy-ready install prompt, your first save and search, and fixes. Beta."
   current="install"
 >
-  <section class="bbb-pagehead" aria-labelledby="in-title">
+  <section class="bbb-pagehead" aria-labelledby="in-title" data-surface={surface('page-header')}>
     <div class="bbb-container bbb-head">
       <h1 id="in-title">Install it in one prompt</h1>
       <p class="bbb-lead">One prompt and one restart. Your brain stays local.</p>
     </div>
   </section>
 
-  <section class="bbb-section" aria-labelledby="steps-title">
+  <section class="bbb-section" aria-labelledby="steps-title" data-surface={surface('section')}>
     <div class="bbb-container">
       <div class="bbb-head"><h2 id="steps-title">Four steps</h2></div>
       <ol class="bbb-steps">
@@ -65,7 +66,7 @@ const fixes = [
     </div>
   </section>
 
-  <section class="bbb-section bbb-section--band" aria-labelledby="fix-title">
+  <section class="bbb-section bbb-section--band" aria-labelledby="fix-title" data-surface={surface('section-alt')}>
     <div class="bbb-container">
       <div class="bbb-head">
         <h2 id="fix-title">If something is off</h2>
@@ -76,7 +77,7 @@ const fixes = [
     </div>
   </section>
 
-  <section class="bbb-section" aria-labelledby="team-title">
+  <section class="bbb-section" aria-labelledby="team-title" data-surface={surface('closing')}>
     <div class="bbb-container bbb-close">
       <div class="bbb-head bbb-head--flush">
         <h2 id="team-title">Want one brain for the team?</h2>

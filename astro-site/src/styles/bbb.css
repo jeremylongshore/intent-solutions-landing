@@ -8,6 +8,27 @@
 /* Impeccable · finish-review: degraded inline reviewer · fix · 8 material fixes · verdict pass 7 resolved 1 partial, then resolved (team-mode qualifier added on overview and install) */
 /* Hallmark · dismissed 58 · every window carries about 35 words of the estate bar, master nav and product bar that brand contract 084 keeps on each page; the page's own copy stays near 60 words a screen on all five routes */
 
+/* Colour roles. Declared on every surface element (not :root) so each var() resolves against that
+   surface's Tier 2 values; a declaration on :root or on the non-surface .bbb wrapper would freeze
+   the default values. */
+[data-surface] {
+  --bbb-paper: var(--surface-page);
+  --bbb-paper-2: var(--surface-raised);
+  --bbb-paper-3: var(--surface-inset);
+  --bbb-ink: var(--text-primary);
+  --bbb-ink-2: var(--text-secondary);
+  --bbb-muted: var(--text-muted);
+  --bbb-rule-color: var(--divider);
+  --bbb-rule-soft: var(--divider);
+  --bbb-accent: var(--action-primary-bg);
+  --bbb-accent-hi: var(--action-primary-bg-hover);
+  --bbb-accent-lo: var(--action-primary-bg-active);
+  --bbb-accent-ink: var(--action-primary-fg);
+  --bbb-focus: var(--focus-ring);
+  --bbb-ok: var(--status-success);
+  --bbb-bad: var(--status-error);
+}
+
 :root {
   --bbb-space-3xs: 2px; --bbb-space-2xs: 4px; --bbb-space-xs: 8px; --bbb-space-sm: 12px; --bbb-space-md: 16px;
   --bbb-space-lg: 24px; --bbb-space-xl: 40px; --bbb-space-2xl: 64px; --bbb-space-3xl: 96px; --bbb-space-4xl: 144px;
@@ -19,28 +40,12 @@
   --bbb-section: 128px; --bbb-section-l: 160px;
   --bbb-radius: 8px; --bbb-radius-sm: 6px; --bbb-rule: 1px;
   --bbb-ease-out: cubic-bezier(0.16, 1, 0.3, 1); --bbb-dur-micro: 120ms; --bbb-dur-short: 220ms;
-  --bbb-paper: var(--intent-ink);
-  --bbb-paper-2: var(--intent-surface);
-  --bbb-paper-3: var(--intent-surface-2);
-  --bbb-ink: var(--intent-text);
-  --bbb-ink-2: var(--intent-text-2);
-  --bbb-muted: var(--intent-muted);
-  --bbb-rule-color: var(--intent-line);
-  --bbb-rule-soft: var(--intent-surface-3);
-  --bbb-accent: var(--intent-accent);
-  --bbb-accent-hi: var(--intent-accent-hi);
-  --bbb-accent-lo: var(--intent-accent-lo);
-  --bbb-accent-ink: var(--intent-ink);
-  --bbb-focus: var(--intent-accent-hi);
-  --bbb-ok: oklch(78% 0.13 160);
-  --bbb-bad: oklch(72% 0.16 25);
   --bbb-font-display: var(--font-display);
   --bbb-font-body: var(--font-body);
   --bbb-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 
-.bbb { background: var(--bbb-paper); color: var(--bbb-ink); font-family: var(--bbb-font-body); font-size: var(--bbb-text-md); line-height: 1.6; }
-.bbb :focus-visible { outline: 3px solid var(--bbb-focus); outline-offset: 3px; }
+.bbb { color: var(--bbb-ink); font-family: var(--bbb-font-body); font-size: var(--bbb-text-md); line-height: 1.6; }
 .bbb h1, .bbb h2, .bbb h3 { font-family: var(--bbb-font-display); font-weight: 700; color: var(--bbb-ink); margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-synthesis: none; }
 .bbb h1 { font-size: var(--bbb-text-display); line-height: 1.02; letter-spacing: -0.03em; max-width: 14ch; }
 .bbb h2 { font-size: var(--bbb-text-section); line-height: 1.06; letter-spacing: -0.025em; max-width: 20ch; }
@@ -64,8 +69,10 @@
 /* Closed content keeps a layout box in some engines; hide it explicitly. */
 .bbb-details:not([open]) > :not(summary) { display: none; }
 /* :where keeps the base link rule at zero extra specificity so component rules always win. */
-.bbb :where(a:not(.bbb-btn):not(.bbb-beta)) { color: var(--bbb-accent-hi); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.bbb :where(a:not(.bbb-btn):not(.bbb-beta)):hover { color: var(--bbb-ink); }
+.bbb :where(a:not(.bbb-btn):not(.bbb-beta)) { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.bbb :where(a:not(.bbb-btn):not(.bbb-beta)):hover { color: var(--link-hover); }
+/* Standalone small links get a 44px hit area without changing their text size. */
+.bbb .bbb-caption a, .bbb-table td a, .bbb li > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
 .bbb code, .bbb pre, .bbb .mono { font-family: var(--bbb-font-mono); }
 .bbb code { font-size: 0.9em; color: var(--bbb-ink-2); }
 .bbb .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -74,20 +81,20 @@
 .bbb-container { width: min(var(--bbb-container), calc(100% - 2 * var(--bbb-gutter))); margin-inline: auto; box-sizing: border-box; }
 .bbb-section { padding-block: var(--bbb-section); }
 .bbb-section--tight { padding-block: var(--bbb-space-3xl); }
-.bbb-section--band { background: var(--bbb-paper-2); border-block: var(--bbb-rule) solid var(--bbb-rule-soft); padding-block: var(--bbb-section-l); }
+.bbb-section--band { border-block: var(--bbb-rule) solid var(--bbb-rule-soft); padding-block: var(--bbb-section-l); }
 .bbb-head { display: grid; gap: var(--bbb-space-md); margin-bottom: var(--bbb-space-2xl); }
 .bbb-head p { color: var(--bbb-muted); font-size: var(--bbb-text-lead); max-width: 52ch; }
 .bbb-lead { font-size: var(--bbb-text-lead); color: var(--bbb-ink-2); max-width: 44ch; }
 .bbb-prose { max-width: 68ch; display: grid; gap: var(--bbb-space-md); color: var(--bbb-ink-2); }
 
 /* Product bar: the product beside the master nav, never sticky (the master nav already is). */
-.bbb-bar { border-bottom: var(--bbb-rule) solid var(--bbb-rule-soft); background: var(--bbb-paper); }
+.bbb-bar { border-bottom: var(--bbb-rule) solid var(--bbb-rule-soft); }
 .bbb-bar__inner { display: flex; align-items: center; gap: var(--bbb-space-lg); min-height: 56px; }
 .bbb-bar__name { font-family: var(--bbb-font-display); font-weight: 700; font-size: var(--bbb-text-md); color: var(--bbb-ink); text-decoration: none; white-space: nowrap; }
 .bbb .bbb-bar__name { color: var(--bbb-ink); }
 .bbb-beta { display: inline-flex; align-items: center; min-height: 28px; padding-inline: var(--bbb-space-xs); border: var(--bbb-rule) solid var(--bbb-accent); border-radius: var(--bbb-radius-sm); font-size: var(--bbb-text-sm); color: var(--bbb-accent-hi); text-decoration: none; white-space: nowrap; }
 .bbb .bbb-beta { color: var(--bbb-accent-hi); text-decoration: none; }
-.bbb .bbb-beta:hover { background: var(--intent-accent-ghost); color: var(--bbb-ink); }
+.bbb .bbb-beta:hover { background: var(--bbb-paper-2); color: var(--bbb-ink); }
 .bbb-beta__more { display: none; }
 @media (min-width: 48rem) { .bbb-beta__more { display: inline; } }
 .bbb-bar__links { display: flex; gap: var(--bbb-space-2xs); margin-left: auto; overflow-x: auto; scrollbar-width: none; }
@@ -151,7 +158,7 @@
 .bbb-receipt__action { font-weight: 700; }
 .bbb-receipt__field { display: grid; min-width: 0; }
 .bbb-receipt__field textarea { width: 100%; min-width: 0; min-height: 44px; padding: var(--bbb-space-xs) var(--bbb-space-sm); resize: none; field-sizing: content; line-height: 1.5; background: var(--bbb-paper-2); color: var(--bbb-ink); border: var(--bbb-rule) solid var(--bbb-muted); border-radius: var(--bbb-radius-sm); font: inherit; }
-.bbb-receipt__field textarea:focus-visible { outline: 3px solid var(--bbb-focus); outline-offset: 1px; }
+.bbb-receipt__field textarea:focus-visible { outline-offset: 1px; }
 .bbb-receipt__hash { font-family: var(--bbb-font-mono); font-size: var(--bbb-text-sm); color: var(--bbb-ink-2); font-variant-numeric: tabular-nums; }
 .bbb-receipt__status { font-size: var(--bbb-text-sm); color: var(--bbb-muted); }
 .bbb-receipt[data-state="broken"] .bbb-receipt__status { color: var(--bbb-bad); font-weight: 700; }

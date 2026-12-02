@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import Footer from '../../components/Footer';
 import { getCollection, render } from 'astro:content';
+import { surface } from '../../data/direction';
 
 export async function getStaticPaths() {
   const posts = await getCollection('field-notes');
@@ -47,25 +48,24 @@ const jsonLd = {
 >
   <SiteNav />
 
-  <main class="min-h-screen bg-[var(--intent-ink)]">
-    <article class="py-16 sm:py-24">
+  <main id="main" class="min-h-screen">
+    <article class="pb-16 sm:pb-24" data-surface={surface('section')}>
       <div class="container mx-auto px-6 sm:px-8 max-w-3xl">
-        <a
-          href="/field-notes/"
-          class="inline-flex items-center gap-1.5 text-sm text-[var(--intent-faint)] hover:text-[var(--intent-muted)] transition-smooth mb-10"
-        >
-          &larr; Field Notes
-        </a>
-
-        <header class="mb-12">
-          <div class="flex flex-wrap items-center gap-3 text-sm text-[var(--intent-faint)] mb-4">
+        <header class="surface-bleed pt-6 pb-10 mb-12" data-surface={surface('page-header')}>
+          <a
+            href="/field-notes/"
+            class="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[var(--link)] underline underline-offset-[0.2em] hover:text-[var(--link-hover)] transition-smooth mb-6"
+          >
+            &larr; Field Notes
+          </a>
+          <div class="flex flex-wrap items-center gap-3 text-sm text-[var(--text-muted)] mb-4">
             <time datetime={post.data.date}>{formattedDate}</time>
             {post.data.tags && post.data.tags.length > 0 && (
               <>
-                <span class="text-[var(--intent-text)]">&middot;</span>
+                <span class="text-[var(--text-primary)]">&middot;</span>
                 <div class="flex flex-wrap gap-2">
                   {post.data.tags.map((tag: string) => (
-                    <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--intent-surface)] text-[var(--intent-faint)] border border-[var(--intent-line)]">
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--surface-raised)] text-[var(--text-muted)] border border-[var(--border)]">
                       {tag}
                     </span>
                   ))}
@@ -73,8 +73,8 @@ const jsonLd = {
               </>
             )}
           </div>
-          <h1 class="text-h1 font-bold text-[var(--intent-text)] mb-4">{post.data.title}</h1>
-          <p class="text-body-lg text-[var(--intent-muted)]">{post.data.description}</p>
+          <h1 class="text-h1 font-bold text-[var(--text-primary)] mb-4">{post.data.title}</h1>
+          <p class="text-body-lg text-[var(--text-secondary)]">{post.data.description}</p>
         </header>
 
         <div class="prose-field-notes">

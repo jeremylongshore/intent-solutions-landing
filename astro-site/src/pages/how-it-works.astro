@@ -3,6 +3,7 @@
 // statement as true of the live onboarding on that date. Keep every disclaimer; when the
 // decline/hold note ships, step 2 changes to "You hear back either way" (056 publishing notes).
 import ExplainerLayout from '../layouts/ExplainerLayout.astro';
+import { surface } from '../data/direction';
 
 const requestAccess = 'https://learn.intentsolutions.io/request-access';
 
@@ -57,7 +58,7 @@ const boundaries = [
   standfirst="Intent Solutions runs a selective practitioner community for engineers who want to deliver dependable AI work and, if they choose, earn Claude Certified Architect (CCA): Foundations. Applying is free. This page is the whole process, in order, with what to expect at each step."
   status="Current process as of November 7, 2026"
 >
-  <section class="section" aria-labelledby="short-title">
+  <section class="section" aria-labelledby="short-title" data-surface={surface('section')}>
     <div class="wrap section-layout">
       <div class="section-head">
         <h2 id="short-title">In one paragraph</h2>
@@ -69,7 +70,7 @@ const boundaries = [
     </div>
   </section>
 
-  <section class="section surface" aria-labelledby="steps-title">
+  <section class="section surface" aria-labelledby="steps-title" data-surface={surface('section-alt')}>
     <div class="wrap section-layout">
       <div class="section-head">
         <h2 id="steps-title">The five steps</h2>
@@ -89,7 +90,7 @@ const boundaries = [
     </div>
   </section>
 
-  <section class="section" aria-labelledby="after-title">
+  <section class="section" aria-labelledby="after-title" data-surface={surface('section')}>
     <div class="wrap section-layout">
       <div class="section-head">
         <h2 id="after-title">After that: certification, on your schedule</h2>
@@ -103,7 +104,7 @@ const boundaries = [
     </div>
   </section>
 
-  <section class="section surface" aria-labelledby="boundaries-title">
+  <section class="section surface" aria-labelledby="boundaries-title" data-surface={surface('section-alt')}>
     <div class="wrap section-layout">
       <div class="section-head">
         <h2 id="boundaries-title">What this is and is not</h2>
@@ -114,7 +115,7 @@ const boundaries = [
     </div>
   </section>
 
-  <section class="section" aria-labelledby="standing-title">
+  <section class="section" aria-labelledby="standing-title" data-surface={surface('section')}>
     <div class="wrap section-layout">
       <div class="section-head">
         <h2 id="standing-title">Where we stand</h2>
@@ -127,7 +128,7 @@ const boundaries = [
     </div>
   </section>
 
-  <section class="section surface" aria-labelledby="next-title">
+  <section class="section surface" aria-labelledby="next-title" data-surface={surface('closing')}>
     <div class="wrap">
       <h2 id="next-title">Next step</h2>
       <div class="doors-grid">

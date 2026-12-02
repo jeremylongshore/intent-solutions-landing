@@ -1,0 +1,14 @@
+/* Direction overrides (preview/directions only).
+ *
+ * Direction C is the default: the surface blocks in tokens.css already resolve every Tier 2
+ * token for night and paper, so C needs nothing here.
+ *
+ * Directions A and B change what the Tier 2 tokens resolve to on a surface, scoped by the
+ * direction attribute that Layout.astro sets on <html>, for example:
+ *
+ *   html[data-direction="a"] [data-surface="night"] { --surface-page: ...; }
+ *   html[data-direction="b"] [data-surface="paper"] { ... }
+ *
+ * Which surface each region of a page gets is decided in src/data/direction.ts, not here.
+ * Override Tier 2 tokens only, pointing at Tier 1 primitives in tokens.css; no literals.
+ */

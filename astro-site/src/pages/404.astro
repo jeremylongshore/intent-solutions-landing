@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer';
+import { surface } from '../data/direction';
 ---
 
 <Layout
@@ -11,20 +12,20 @@ import Footer from '../components/Footer';
 >
   <SiteNav />
 
-  <main class="min-h-[60vh] bg-[var(--intent-ink)] flex items-center justify-center px-6">
-    <div class="max-w-xl w-full text-center py-24">
-      <p class="text-sm font-semibold tracking-[0.28em] uppercase text-[var(--intent-faint)] mb-4">
+  <main id="main" class="min-h-[60vh] px-6">
+    <header class="surface-bleed max-w-xl mx-auto w-full text-center pt-16 pb-12" data-surface={surface('page-header')}>
+      <p class="text-sm font-semibold tracking-[0.28em] uppercase text-[var(--text-muted)] mb-4">
         Error 404
       </p>
-      <h1 class="text-hero font-bold text-[var(--intent-text)] mb-4">Page not found</h1>
-      <p class="text-[var(--intent-muted)] mb-10">
+      <h1 class="text-hero font-bold text-[var(--text-primary)] mb-4">Page not found</h1>
+      <p class="text-[var(--text-secondary)]">
         The page you're looking for doesn't exist or has moved. Let's get you back on track.
       </p>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="/" class="btn-primary btn-sm">Back to Home</a>
-        <a href="/site-map/" class="btn-secondary btn-sm">Site map</a>
-        <a href="/contact/" class="btn-secondary btn-sm">Contact</a>
-      </div>
+    </header>
+    <div class="max-w-xl mx-auto w-full flex flex-wrap items-center justify-center gap-3 py-12">
+      <a href="/" class="btn-primary btn-sm">Back to Home</a>
+      <a href="/site-map/" class="btn-secondary btn-sm">Site map</a>
+      <a href="/contact/" class="btn-secondary btn-sm">Contact</a>
     </div>
   </main>
 
