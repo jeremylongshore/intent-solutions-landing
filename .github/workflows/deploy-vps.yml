@@ -47,9 +47,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          # Two commits, so the baseline-log check can diff this change against
-          # its parent (the base branch tip on a pull request).
+          # Two commits: on a pull request HEAD is the merge commit and HEAD^1
+          # is the base branch tip, which is what the baseline guard compares
+          # against.
           fetch-depth: 2
+
+      - name: Thresholds and baselines are the pinned ones
+        # First, before any time is spent: .harness-hash pins the thresholds,
+        # ratchet baselines, screenshots, specs, gate scripts and workflows.
+        # Exit 2 means one changed without a reviewed re-pin.
+        working-directory: .
+        run: scripts/audit-harness verify
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -104,8 +112,22 @@ jobs:
         # ratchets in tests/baselines/: a count may fall, never rise.
         run: npm run qa:static
 
-      - name: Screenshot baselines change only with a log entry
-        run: npm run check:baseline-log -- HEAD^1
+      - name: Baselines changed only as the rules allow
+        # Screenshots and browser version need a BASELINE-LOG row; a ratchet
+        # count may fall freely and needs a RATCHET-LOG row to rise. Compared
+        # against the base: the pull request's base branch tip, or on a push
+        # the commit main pointed at before it (which a multi-commit push
+        # leaves more than one commit back, so it is fetched by name).
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base="HEAD^1"
+          if [ "$EVENT" = "push" ] && [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+            base="$BEFORE"
+          fi
+          npm run check:baselines -- "$base"
 
       - name: Browser checks in the pinned container
         # Journeys, console errors, overflow, tap targets, focus, axe and
@@ -118,23 +140,6 @@ jobs:
 
       - name: Lighthouse budgets (three runs per page, median)
         run: npm run perf
-
-      - name: Thresholds and baselines are the pinned ones
-        # .harness-hash pins the thresholds, ratchet baselines, screenshots and
-        # workflows. Exit 2 means one changed without a reviewed re-pin.
-        working-directory: .
-        run: scripts/audit-harness verify
-
-      - name: Keep the browser reports when a check fails
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: design-qa-reports
-          path: |
-            astro-site/tests/reports/
-            astro-site/test-results/
-          retention-days: 14
-          if-no-files-found: ignore
 
       - uses: actions/setup-python@v6
         with:
@@ -166,6 +171,17 @@ jobs:
           # the figure-expand check uses the Fullscreen API. The container
           # shares the host network, so it reaches the preview started above.
           bash scripts/qa-container.sh bash -c 'ECONOMICS_CHROME="$(node -e "console.log(require(\"@playwright/test\").chromium.executablePath())")" node scripts/test-economics-browser.mjs http://127.0.0.1:49731'
+
+      - name: Keep the browser reports when a check fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: design-qa-reports
+          path: |
+            astro-site/tests/reports/
+            astro-site/test-results/
+          retention-days: 14
+          if-no-files-found: ignore
 
   deploy:
     if: github.event_name != 'pull_request'

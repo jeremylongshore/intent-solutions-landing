@@ -42,7 +42,19 @@ test('overflow detector ignores content inside its own scroll container', async 
   expect(await overflowingElements(page)).toEqual([]);
 });
 
-test('tap-target detector reports a 20px button and exempts a link in a sentence', async ({ page, trap }) => {
+test('overflow detector reports a fixed control pushed off the right edge', async ({ page, trap }) => {
+  await settle(page, '/contact/', phone);
+  await page.evaluate(() => {
+    const bar = document.createElement('div');
+    bar.id = 'planted-fixed';
+    bar.style.cssText = 'position: fixed; bottom: 0; left: 300px; width: 300px; height: 40px; background: red;';
+    document.body.append(bar);
+  });
+  const found = await overflowingElements(page);
+  expect(found.some((line) => line.includes('#planted-fixed'))).toBe(true);
+});
+
+test('tap-target detector reports a 20px button, and counts a sentence link against 44 only', async ({ page, trap }) => {
   await settle(page, '/contact/', phone);
   const before = await smallTapTargets(page);
   await page.evaluate(() => {
@@ -58,8 +70,23 @@ test('tap-target detector reports a 20px button and exempts a link in a sentence
   const after = await smallTapTargets(page);
   expect(after.small24.length).toBe(before.small24.length + 1);
   expect(after.small24.some((line) => line.includes('"planted" 20x20'))).toBe(true);
-  expect(after.small44.length).toBe(before.small44.length + 1);
+  // The sentence link is exempt from the 24px count and still short of 44.
   expect(after.small24.some((line) => line.includes('"a link"'))).toBe(false);
+  expect(after.small44.some((line) => line.includes('"a link"'))).toBe(true);
+  expect(after.small44.length).toBe(before.small44.length + 2);
+});
+
+test('tap-target detector does not treat a row of sibling links as a sentence', async ({ page, trap }) => {
+  await settle(page, '/contact/', phone);
+  const before = await smallTapTargets(page);
+  await page.evaluate(() => {
+    const row = document.createElement('p');
+    row.innerHTML = '<a href="/a/">one</a> <a href="/b/">two</a> <a href="/c/">three</a>';
+    row.style.fontSize = '10px';
+    document.querySelector('main')!.prepend(row);
+  });
+  const after = await smallTapTargets(page);
+  expect(after.small24.length).toBe(before.small24.length + 3);
 });
 
 test('focus detector reports a stop covered by fixed chrome', async ({ page, trap }) => {
@@ -76,6 +103,19 @@ test('focus detector reports a stop covered by fixed chrome', async ({ page, tra
   expect(covered.stops).toBe(clean.stops);
   expect(covered.obscured.length).toBe(covered.stops);
   expect(covered.obscured.length).toBeGreaterThan(clean.obscured.length);
+});
+
+test('focus detector reports a stop left outside the viewport sideways', async ({ page, trap }) => {
+  await settle(page, '/privacy/', phone);
+  await page.evaluate(() => {
+    const link = document.createElement('a');
+    link.href = '/';
+    link.textContent = 'planted off screen';
+    link.style.cssText = 'position: fixed; top: 100px; left: 2000px;';
+    document.body.prepend(link);
+  });
+  const result = await obscuredFocusStops(page, 3);
+  expect(result.obscured.some((line) => line.includes('planted off screen') && line.includes('off screen'))).toBe(true);
 });
 
 test('gold-area detector separates a gold screen from a night one', async ({ page, trap }) => {

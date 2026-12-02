@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { test, settle } from '../support/fixtures';
+import { test, expect, settle } from '../support/fixtures';
 import { ratchet } from '../support/ratchet';
-import { measuredCells } from '../routes';
+import { MEASURED, cellName } from '../routes';
 
 // Skipped in a hook, before any browser context is created, so the other
 // projects pass over these tests at no cost.
@@ -18,21 +18,49 @@ test.beforeEach(({}, testInfo) => {
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-for (const { route, width, height } of measuredCells([375, 1440])) {
+// A11Y_RELEASE=1 is the bar for a release that changes how pages look: no
+// violation of impact serious or critical on any route in the matrix. The one
+// exception is a node inside the shared estate bar, whose source belongs to
+// the estate and is not changed from this repository; those are listed in the
+// test output and tracked there.
+const release = process.env.A11Y_RELEASE === '1';
+const ESTATE_BAR = '.is-estate-bar';
+
+for (const measured of MEASURED.axe) {
+  const { route, width, height } = measured;
   test(`axe ${route.slug} @${width}`, async ({ page, trap }, testInfo) => {
     await settle(page, route.path, { width, height });
     const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-    const cell = `${route.slug}@${width}`;
-    const measured: Record<string, number> = {};
+    const cell = cellName(measured);
+    const counts: Record<string, number> = {};
     const detail: string[] = [];
     for (const violation of result.violations) {
-      measured[`${cell}::${violation.id}`] = violation.nodes.length;
+      counts[`${cell}::${violation.id}`] = violation.nodes.length;
       for (const node of violation.nodes) {
         detail.push(`${violation.id} [${violation.impact}] ${node.target.join(' ')} :: ${node.failureSummary?.split('\n').slice(1, 2).join(' ').trim()}`);
       }
     }
     await testInfo.attach('axe-violations.json', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
     await testInfo.attach('axe-incomplete.json', { body: JSON.stringify(result.incomplete, null, 2), contentType: 'application/json' });
-    ratchet('axe', cell, measured, detail);
+    ratchet('axe', cell, counts, detail);
+
+    if (release) {
+      const blocking: string[] = [];
+      const estate: string[] = [];
+      for (const violation of result.violations) {
+        if (violation.impact !== 'serious' && violation.impact !== 'critical') continue;
+        for (const node of violation.nodes) {
+          const selector = node.target.join(' ');
+          const inBar = await page
+            .locator(String(node.target[node.target.length - 1]))
+            .first()
+            .evaluate((element, bar) => Boolean(element.closest(bar)), ESTATE_BAR)
+            .catch(() => false);
+          (inBar ? estate : blocking).push(`${violation.id} [${violation.impact}] ${selector}`);
+        }
+      }
+      if (estate.length) await testInfo.attach('estate-bar-violations.txt', { body: estate.join('\n'), contentType: 'text/plain' });
+      expect(blocking, `serious or critical axe violations on ${cell}`).toEqual([]);
+    }
   });
 }

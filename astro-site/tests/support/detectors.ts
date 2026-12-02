@@ -30,9 +30,11 @@ export async function overflowingElements(page: Page): Promise<string[]> {
       const box = element.getBoundingClientRect();
       if (box.width === 0 || box.height === 0) continue;
       const style = getComputedStyle(element);
-      if (style.visibility === 'hidden' || style.display === 'none' || style.position === 'fixed') continue;
+      if (style.visibility === 'hidden' || style.display === 'none') continue;
       if (box.right <= viewport + 1 && box.left >= -1) continue;
-      if (contained(element)) continue;
+      // A fixed element is positioned against the viewport, so no ancestor's
+      // scroll or clip container excuses it.
+      if (style.position !== 'fixed' && contained(element)) continue;
       out.add(element);
     }
     // Report the outermost offender only; its children overflow because it does.
@@ -46,18 +48,25 @@ export async function overflowingElements(page: Page): Promise<string[]> {
 }
 
 /**
- * Tap targets smaller than 24 by 24 CSS px (the WCAG 2.5.8 AA minimum; links
- * inside a sentence are exempt, as the criterion allows) and smaller than 44
- * by 44 (the house target for anything a thumb must hit).
+ * Tap targets smaller than 24 by 24 CSS px (the WCAG 2.5.8 AA minimum) and
+ * smaller than 44 by 44 (the house target for anything a thumb must hit).
+ * A link inside a sentence is exempt from the 24px count only, as the
+ * criterion allows; it still counts against the 44px target.
  */
 export async function smallTapTargets(page: Page): Promise<{ small24: string[]; small44: string[] }> {
   return page.evaluate(() => {
+    // "In a sentence" means running prose: an inline link whose parent is a
+    // text element carrying words of its own, not a row of sibling links.
+    const PROSE = new Set(['P', 'LI', 'TD', 'DD', 'BLOCKQUOTE', 'FIGCAPTION', 'SPAN', 'EM', 'STRONG', 'SMALL']);
     const inSentence = (element: Element) => {
       if (element.tagName !== 'A' || getComputedStyle(element).display !== 'inline') return false;
       const parent = element.parentElement;
-      if (!parent) return false;
-      const own = (element.textContent ?? '').trim().length;
-      return (parent.textContent ?? '').trim().length > own + 8;
+      if (!parent || !PROSE.has(parent.tagName)) return false;
+      const ownWords = [...parent.childNodes]
+        .filter((node) => node.nodeType === Node.TEXT_NODE)
+        .map((node) => (node.textContent ?? '').trim())
+        .join(' ');
+      return ownWords.replace(/[^\p{L}\p{N}]/gu, '').length >= 8;
     };
     const small24: string[] = [];
     const small44: string[] = [];
@@ -69,9 +78,8 @@ export async function smallTapTargets(page: Page): Promise<{ small24: string[]; 
       const style = getComputedStyle(element);
       if (box.width === 0 || box.height === 0 || style.visibility === 'hidden' || (element as HTMLElement).hidden) continue;
       if (element.closest('details:not([open])') && element.tagName !== 'SUMMARY') continue;
-      if (inSentence(element)) continue;
       const label = `${element.tagName.toLowerCase()} "${(element.textContent ?? '').trim().slice(0, 40)}" ${Math.round(box.width)}x${Math.round(box.height)}`;
-      if (box.width < 24 || box.height < 24) small24.push(label);
+      if ((box.width < 24 || box.height < 24) && !inSentence(element)) small24.push(label);
       if (box.width < 44 || box.height < 44) small44.push(label);
     }
     return { small24, small44 };
@@ -80,9 +88,10 @@ export async function smallTapTargets(page: Page): Promise<{ small24: string[]; 
 
 /**
  * Tab through the page and list the stops where something else (sticky or
- * fixed chrome, usually) sits on top of the focused element's centre, or the
- * element is left outside the viewport. WCAG 2.4.11, AA. A centre-point test:
- * a person still has to confirm whether a stop is entirely hidden.
+ * fixed chrome, usually) sits on top of the focused element, or the element is
+ * left outside the viewport. WCAG 2.4.11, AA. It tests one point, the centre
+ * of the element's first line box, so a person still has to confirm whether a
+ * stop is entirely hidden.
  */
 export async function obscuredFocusStops(page: Page, limit = 150): Promise<{ stops: number; obscured: string[] }> {
   const obscured: string[] = [];
@@ -99,15 +108,21 @@ export async function obscuredFocusStops(page: Page, limit = 150): Promise<{ sto
         still = window.scrollY === last ? still + 1 : 0;
         last = window.scrollY;
       }
-      const box = element.getBoundingClientRect();
-      if (box.width === 0 || box.height === 0) return { done: false };
-      const x = Math.min(Math.max(box.left + box.width / 2, 1), window.innerWidth - 2);
+      // The first line box, not the bounding box: the centre of a link that
+      // wraps over two lines can fall in the gap between them.
+      const box = element.getClientRects()[0];
+      if (!box || box.width === 0 || box.height === 0) return { done: false };
+      const x = box.left + box.width / 2;
       const y = box.top + box.height / 2;
-      const label = `${element.tagName.toLowerCase()} "${(element.textContent ?? '').trim().slice(0, 40)}" y=${Math.round(y)}`;
-      if (y < 0 || y > window.innerHeight) return { done: false, covered: true, label: `${label} (off screen)` };
+      const label = `${element.tagName.toLowerCase()} "${(element.textContent ?? '').trim().slice(0, 40)}" x=${Math.round(x)} y=${Math.round(y)}`;
+      if (x < 0 || x >= window.innerWidth || y < 0 || y >= window.innerHeight) {
+        return { done: false, covered: true, label: `${label} (off screen)` };
+      }
+      // The element itself or something inside it must be on top. An ancestor
+      // on top means the point is not on the element at all.
       const top = document.elementFromPoint(x, y);
-      const covered = !(top && (top === element || element.contains(top) || top.contains(element)));
-      return { done: false, covered, label };
+      const covered = !(top && (top === element || element.contains(top)));
+      return { done: false, covered, label: covered ? `${label} (under ${top ? top.tagName.toLowerCase() : 'nothing'})` : label };
     });
     if (state.done) break;
     stops += 1;

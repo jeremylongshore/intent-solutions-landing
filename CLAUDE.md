@@ -73,7 +73,7 @@ bash scripts/design-qa.sh tests/journeys/site.spec.ts   # Single spec
 ```
 
 Never regenerate a screenshot baseline to make a failure pass. A baseline change needs a
-`tests/visual/BASELINE-LOG.md` entry and a harness re-pin (`scripts/audit-harness init` from
+`tests/visual/BASELINE-LOG.md` row and a harness re-pin (`scripts/audit-harness init` from
 the repository root); the steps are in `astro-site/tests/TESTING.md`.
 
 ## Architecture
@@ -125,7 +125,8 @@ The legacy `astro-site/functions/` Cloud Functions directory was removed on 2026
 - One Playwright config (`astro-site/playwright.config.ts`), four projects: `chromium`, `firefox`, `webkit`, `iphone-emulated` (WebKit with an iPhone profile; emulation, not a device). Routes and widths live in `tests/routes.ts`.
 - Specs: `tests/journeys/`, `tests/a11y/` (axe), `tests/responsive/` (overflow, tap targets, focus not obscured), `tests/visual/` (screenshots, gold-area budget).
 - Browser checks run in the pinned Playwright container (`scripts/qa-container.sh`), which is what makes screenshots comparable. The suite makes no network calls: fonts replay from `tests/fixtures/fonts.har`.
-- Existing debt is held by ratchets in `tests/baselines/` (a count may fall, never rise). Do not add `|| true` to a gate.
+- Existing debt is held by ratchets in `tests/baselines/` (a count may fall freely; a rise needs a `RATCHET-LOG.md` row). Do not add `|| true` to a gate.
+- `npm run ratchet` also fails a run in which any expected check or screenshot did not run. A single-spec run wipes the last measurements on purpose; use `npm run ratchet -- --only <name>` after a partial run.
 - Thresholds, baselines and workflows are hash-pinned: `scripts/audit-harness verify` (repository root). Editing any pinned file, including a workflow, needs `scripts/audit-harness init` in the same pull request.
 - Reports: `tests/reports/` and `test-results/` (both ignored).
 - Project subagents for design work are in `.claude/agents/`; each file states what it may write.
@@ -134,7 +135,7 @@ The legacy `astro-site/functions/` Cloud Functions directory was removed on 2026
 
 **Deploy VPS** (`.github/workflows/deploy-vps.yml`):
 - Triggers on push to main (paths `astro-site/**` or the workflow itself) and manual dispatch.
-- Pre-deploy gate runs `npm ci` + `npm run build` + the indexability, site-map, discovery and estate-bar audits + the design QA gates (`qa:static`, baseline-log check, browser checks in the pinned container, ratchets, Lighthouse, harness verify) + the Python browser journeys.
+- Pre-deploy gate runs `npm ci` + `npm run build` + the indexability, site-map, discovery and estate-bar audits + the design QA gates (harness verify, `qa:static`, the baseline guard, browser checks in the pinned container, ratchets and run completeness, Lighthouse) + the Python browser journeys.
 - Deploy job uses the reusable `jeremylongshore/.github` `vps-deploy.yml` — Tailscale OIDC → force-command SSH on the VPS → `/usr/local/sbin/deploy-intentsolutions` does `git fetch + npm ci + astro build + atomic rsync` to `/srv/intentsolutions/dist`. Health check at `https://intentsolutions.io/healthz`.
 - Smoke validation: `.ok == true` on the healthz response.
 - **Known issue**: when the Tailscale OIDC trust credential at `login.tailscale.com/admin/settings/trust-credentials` is broken, automated deploy fails at the "Connect Tailscale" step (HTTP 403). Manual fallback: `ssh intentsolutions '/usr/local/sbin/deploy-intentsolutions'`, run as the `intentsolutions` user exactly as the CI force-command does. **Never with sudo**: a root run leaves root-owned files in `/srv/intentsolutions/` that the next unprivileged CI deploy cannot overwrite (cleaned up 2026-10-17). The same rule applies to every `/usr/local/sbin/deploy-*` script. Tracked as bead `OPS-b78`; the Tailscale trial expiry that blocks CI deploys is intent-os bead "Tailscale trial expired".

@@ -7,10 +7,11 @@ import { expect } from '@playwright/test';
 // only fall. A check with existing debt joins CI as a ratchet, never as a
 // warning: new debt fails at once, and old debt is visible in a committed file.
 //
-// Baselines: tests/baselines/<name>.json, one integer per key, missing key = 0.
-// Each test also writes what it measured to tests/reports/ratchet/, and
-// scripts/ratchet.mjs compares the two after the run: it fails when a baseline
-// is looser than reality and, with --update, lowers baselines (never raises).
+// Baselines: tests/baselines/<name>.json, one whole number per key, missing
+// key = 0. Each test also writes what it measured to tests/reports/ratchet/,
+// and scripts/ratchet.mjs checks the run afterwards: every expected cell was
+// measured, no baseline is looser than reality, and, with --update, baselines
+// are lowered (never raised).
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const BASELINES = path.join(here, '..', 'baselines');
@@ -19,6 +20,15 @@ const MEASURED = path.join(here, '..', 'reports', 'ratchet');
 export function ratchet(name: string, cell: string, measured: Record<string, number>, detail: string[] = []) {
   const file = path.join(BASELINES, `${name}.json`);
   const baseline: Record<string, number> = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  // A baseline or measurement that is not a whole, non-negative number would
+  // make every comparison below false, and the test would pass on nonsense.
+  const isCount = (value: unknown) => Number.isInteger(value) && (value as number) >= 0;
+  for (const [key, value] of [...Object.entries(baseline), ...Object.entries(measured)]) {
+    expect(isCount(value), `${name}: ${key} is ${JSON.stringify(value)}, not a count`).toBe(true);
+  }
+  for (const key of Object.keys(measured)) {
+    expect(key.startsWith(`${cell}::`), `${name}: key ${key} does not belong to cell ${cell}`).toBe(true);
+  }
   fs.mkdirSync(path.join(MEASURED, name), { recursive: true });
   fs.writeFileSync(
     path.join(MEASURED, name, `${cell.replace(/[^a-z0-9@._-]+/gi, '_')}.json`),

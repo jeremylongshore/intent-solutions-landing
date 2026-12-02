@@ -72,20 +72,20 @@ middle one.
 
 ## Colour discipline
 
-`npm run lint:tokens -- --report`. Raw colour literals outside the token file:
+`npm run lint:tokens -- --report`. Raw colour literals (a `#hex`, or `rgb()` or `hsl()` with
+literal channels; `rgb(var(--token))` is token usage and is not counted):
 
 | File | Literals |
 |---|---|
 | `src/diagrams/operating-atlas.css` | 54 |
 | `src/pages/estate.astro` | 35 |
 | `src/styles/economics.css` | 20 |
-| `src/styles/contact.css` | 17 |
 | `scripts/build-financial-diagrams.mjs` | 15 |
 | `src/diagrams/atlas-render.mjs` | 8 |
 | `src/diagrams/economics-charts.mjs` | 7 |
 | `src/components/Footer.tsx` | 4 |
 | `src/pages/about.astro` | 1 |
-| **Total, 9 files of 80 scanned** | **161** |
+| **Total, 8 files of 80 scanned** | **144** |
 
 Every `var(--token)` read without a fallback is defined somewhere; there are no dangling
 tokens.
@@ -115,8 +115,8 @@ palette does not approve.
 
 ## Accessibility, automated part only
 
-`npm run test:a11y`: axe with the WCAG 2.0, 2.1 and 2.2 A and AA tags, 14 routes at 375 and
-1440. 85 failing nodes across 28 route-and-width cells. This is what a tool can decide. It is
+`npm run test:a11y`: axe with the WCAG 2.0, 2.1 and 2.2 A and AA tags, 15 routes at 375 and
+1440. 86 failing nodes across 30 route-and-width cells. This is what a tool can decide. It is
 not a statement about conformance; keyboard order, focus visibility, screen-reader output and
 zoom were not checked in this audit.
 
@@ -124,7 +124,7 @@ zoom were not checked in this audit.
 |---|---|---|---|
 | `link-in-text-block` | 35 | About, How it works, Alliance | Links inside sentences are told apart from the text by colour alone |
 | `color-contrast` | 30 | A field note (code highlighting), Big Brain (numbered list), Home (the yellow "IS" monogram on white) | Rendered text below 4.5:1 |
-| `label-content-name-mismatch` | 13 | Every route at phone width | The menu toggle shows "Menu" and is named "Open navigation" |
+| `label-content-name-mismatch` | 14 | 14 of the 15 routes at phone width | The menu toggle shows "Menu" and is named "Open navigation" |
 | `target-size` | 4 | The estate page | Targets under 24 by 24 |
 | `scrollable-region-focusable` | 3 | A financial atlas chapter | Scrolling tables a keyboard cannot reach |
 
@@ -137,18 +137,24 @@ bans it; the page still does it.
 
 - **Overflow: none.** The layout sets `overflow-x: clip` on the page, so the usual test
   (`scrollWidth > clientWidth`) cannot fail. The check here measures every visible element's
-  box instead. At 320, 375, 768 and 1440 on all 14 routes, no element extends past the viewport
-  outside its own scroll or clip container.
-- **Tap targets at 375:** 35 are smaller than 24 by 24 (the WCAG 2.2 AA minimum, with links
-  inside sentences exempt) and 153 are smaller than 44 by 44. The small ones are on About (11),
-  the estate page (11), Big Brain (5), the two financial atlas pages (3 each) and the two
-  field-notes pages (1 each).
-- **Focus not obscured:** tabbing through four routes on a 375 by 667 screen, 4 of 160 stops
-  have their centre covered or off screen. Three are on Home, where the fixed phone action bar
-  sits over the focused link (Home has 41 stops). One is the tall message field on Contact,
-  whose centre falls below the screen while its top is visible. Big Brain (51 stops) and a
-  financial atlas chapter (40) have none. This is a centre-point test; nobody has yet
-  confirmed by eye whether those stops are entirely hidden.
+  box instead. At 320, 375, 768 and 1440 on all 15 routes, no element extends past the viewport
+  outside its own scroll or clip container. The check is proven to fire: a self-test pushes
+  an element past the edge and requires it to be reported.
+- **Tap targets at 375:** 47 are smaller than 24 by 24 (the WCAG 2.2 AA minimum, with links
+  inside a sentence exempt) and 207 are smaller than 44 by 44 (sentence links included). The
+  ones under 24 are on About (21), the estate page (11), Big Brain (5), the two financial atlas
+  pages (3 each), and one each on the field-notes index, a field note, the projects page and a
+  legacy page.
+- **Focus not obscured:** tabbing through four routes on a 375 by 667 screen, 8 of 160 stops
+  are covered or left off screen at the point tested (the centre of the focused element's
+  first line).
+  - Three are on Home, where the fixed phone action bar sits over the focused link.
+  - One is on every route tested: in the shared estate bar, the "Demos" link takes focus with
+    its centre at the right edge of the screen, half cut off by the bar's sideways scroll. It
+    belongs to the estate bar, not this site, and is recorded with the estate bar findings.
+  - One is the tall message field on Contact, whose centre falls below the screen while its top
+    is visible.
+  Nobody has yet confirmed by eye whether any of these stops is entirely hidden.
 - **`viewport-fit=cover` is absent.** The page uses `env(safe-area-inset-*)`, which resolves to
   zero on iOS without it. Not measurable in emulation; recorded from the source.
 
@@ -188,15 +194,16 @@ Home, colour-only links on About).
 - Three test documents and a helper about the same retired survey.
 - No accessibility, performance, CSS or screenshot gate. No Firefox build installed.
 - The audit harness vendored since September and never initialised, so nothing was pinned.
-- `npm audit`: 27 advisories in the lockfile (2 critical, 16 high). Not caused by this work and
-  not fixed by it; tracked separately.
+- `npm audit`: 27 advisories in the lockfile (2 critical, 16 high). Not caused by this work.
+  The change that carries this record brings it to 21 by upgrading Playwright and removing two
+  unused packages; the rest are tracked separately.
 
 All of the above except the last line is addressed in the change that carries this record.
 
 ## The baseline
 
-62 screenshots of the site as it is, rendered in the pinned Playwright container: 42 full
-pages (14 routes at 375, 768 and 1440 in Chromium) and 20 first screens (5 key routes at 390
+65 screenshots of the site as it is, rendered in the pinned Playwright container: 45 full
+pages (15 routes at 375, 768 and 1440 in Chromium) and 20 first screens (5 key routes at 390
 and 1440 in Firefox and WebKit). They are in `astro-site/tests/visual/__screenshots__/ci/`, logged in
 `tests/visual/BASELINE-LOG.md` and hash-pinned.
 

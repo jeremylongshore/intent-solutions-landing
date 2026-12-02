@@ -17,13 +17,12 @@ const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}`;
 //           from a named commit and kept out of git (see TESTING.md)
 const matrix = process.env.VISUAL_MATRIX === 'release' ? 'release' : 'ci';
 
-// VISUAL_STRICT=1 allows no differing pixel at all. It is the proof used for a
-// refactor that claims to change nothing.
-const strict = process.env.VISUAL_STRICT === '1';
 
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
+  // Clears the last run's measurements and records what this run must produce.
+  globalSetup: './tests/support/global-setup.ts',
   outputDir: 'test-results',
   timeout: 120_000,
   expect: {
@@ -32,7 +31,9 @@ export default defineConfig({
       animations: 'disabled',
       caret: 'hide',
       scale: 'css',
-      ...(strict ? { maxDiffPixels: 0, threshold: 0 } : { maxDiffPixelRatio: 0.001 }),
+      // The everyday tolerance. VISUAL_STRICT=1 adds an exact comparison on
+      // top of this one, in tests/visual/pages.spec.ts.
+      maxDiffPixelRatio: 0.001,
     },
   },
   fullyParallel: true,
@@ -55,6 +56,9 @@ export default defineConfig({
     // baselines small and identical across engines.
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 1,
+    // A service worker could answer requests outside the network policy in
+    // tests/support/fixtures.ts. The site registers none; keep it that way here.
+    serviceWorkers: 'block',
   },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },

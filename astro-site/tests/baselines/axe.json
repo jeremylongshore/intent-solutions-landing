@@ -26,5 +26,6 @@
   "how-it-works@375::label-content-name-mismatch": 1,
   "how-it-works@375::link-in-text-block": 5,
   "legacy@375::label-content-name-mismatch": 1,
+  "not-found@375::label-content-name-mismatch": 1,
   "projects@375::label-content-name-mismatch": 1
 }

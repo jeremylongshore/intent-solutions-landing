@@ -30,7 +30,9 @@ export const test = base.extend<{ trap: Trap }>({
   // Network policy. The suite must not depend on the internet or send analytics:
   //  - the two Google Fonts hosts are replayed from a recorded archive, so the
   //    real Overpass files render without a network call;
-  //  - every other external request is answered with an empty 204 and recorded.
+  //  - every other external request is answered with an empty 204 and recorded;
+  //  - service workers are blocked in playwright.config.ts, so nothing can
+  //    answer a request behind this policy's back.
   context: async ({ context }, use) => {
     const externalHosts = new Set<string>();
     (context as unknown as { __externalHosts: Set<string> }).__externalHosts = externalHosts;
@@ -40,6 +42,17 @@ export const test = base.extend<{ trap: Trap }>({
       externalHosts.add(url.hostname);
       if (FONT_HOSTS.test(url.href)) return route.fallback();
       return route.fulfill({ status: 204, body: '' });
+    });
+    // WebSockets do not pass through route(), so they get their own rule: a
+    // socket to another host is recorded and closed.
+    await context.routeWebSocket(/.*/, (socket) => {
+      const url = new URL(socket.url());
+      if (isLocal(url)) {
+        socket.connectToServer();
+        return;
+      }
+      externalHosts.add(url.hostname);
+      socket.close();
     });
     await context.routeFromHAR(FONTS_HAR, {
       url: FONT_HOSTS,
@@ -92,12 +105,16 @@ export async function settle(page: Page, pathname: string, size: { width: number
     // Lazy images only start loading near the viewport, and a fast scroll past
     // them is not a reliable trigger. Ask for all of them now.
     for (const image of document.images) image.loading = 'eager';
+    // Walk the page once so anything that waits to be scrolled into view runs.
+    // The site sets `scroll-behavior: smooth`; an instant scroll is asked for
+    // by name, because a smooth scroll still running when this returns can
+    // swallow the test's next click or blur a screenshot.
     const step = Math.max(200, Math.floor(window.innerHeight * 0.8));
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-      window.scrollTo(0, y);
+      window.scrollTo({ top: y, left: 0, behavior: 'instant' });
       await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     // Wait for images that are going to load. One that is hidden at this width
     // (no layout box) or simply broken must not hang the test, so each wait is
     // capped; a broken image still fails the test through the request trap.
@@ -122,5 +139,7 @@ export async function settle(page: Page, pathname: string, size: { width: number
     }
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(null))));
   });
+  // Back at the top and holding still before the caller acts.
+  await page.waitForFunction(() => window.scrollY === 0);
   return response;
 }

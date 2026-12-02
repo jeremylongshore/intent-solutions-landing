@@ -28,9 +28,10 @@
     "lint:css": "node scripts/lint-css.mjs",
     "lint:tokens": "node scripts/lint-tokens.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "check:baseline-log": "node scripts/check-baseline-log.mjs",
-    "qa:static": "npm run lint:css && npm run lint:tokens && npm run check:contrast",
-    "perf": "bash scripts/perf.sh"
+    "check:baselines": "node scripts/check-baselines.mjs",
+    "qa:static": "npm run lint:css && npm run lint:tokens && npm run check:contrast && npm run selftest:baselines",
+    "perf": "bash scripts/perf.sh",
+    "selftest:baselines": "bash scripts/selftest-check-baselines.sh"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.0",

@@ -15,12 +15,33 @@ import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const spec = JSON.parse(fs.readFileSync(path.join(root, 'tests', 'contrast', 'pairs.json'), 'utf8'));
 
+if (!Array.isArray(spec.pairs) || spec.pairs.length === 0) {
+  console.error('contrast matrix: tests/contrast/pairs.json lists no pairs. An empty matrix proves nothing.');
+  process.exit(2);
+}
+
+// One value per token. If a token is declared twice with different values
+// (a second :root block, a media query, a surface override), which one a page
+// gets depends on the cascade, and this script would be computing a ratio for
+// a colour the visitor may never see. That is an error here, not a guess. A
+// token that legitimately varies by surface is listed in the matrix under a
+// surface-qualified name instead (see "surfaces" in pairs.json).
 const tokens = {};
+const conflicts = [];
 for (const source of spec.sources) {
   const text = fs.readFileSync(path.join(root, source), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  for (const match of text.matchAll(/(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);/g)) {
-    if (!(match[1] in tokens)) tokens[match[1]] = match[2].trim();
+  for (const match of text.matchAll(/(--[a-zA-Z0-9_-]+)\s*:\s*([^;{}]+);/g)) {
+    const value = match[2].trim();
+    if (match[1] in tokens && tokens[match[1]] !== value) conflicts.push(`${match[1]}: "${tokens[match[1]]}" and "${value}" in ${source}`);
+    else tokens[match[1]] = value;
   }
+}
+const used = new Set(spec.pairs.flatMap((pair) => [pair.fg, pair.bg]));
+const blocking = conflicts.filter((line) => used.has(line.split(':')[0]));
+if (blocking.length) {
+  console.error('contrast matrix: a token in the matrix is declared more than once with different values:');
+  for (const line of blocking) console.error(`  ${line}`);
+  process.exit(2);
 }
 
 function resolve(name, depth = 0) {

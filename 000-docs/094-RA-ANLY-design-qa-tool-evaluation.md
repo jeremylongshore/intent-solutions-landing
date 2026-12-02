@@ -23,7 +23,8 @@ repository does not have.
 | `@axe-core/playwright` | 4.14.1 | Automated WCAG rules inside the same runner |
 | `@lhci/cli` | 0.16.1 (bundles Lighthouse 13.6.0) | Performance and best-practice budgets, three-run median |
 | `stylelint` + `stylelint-config-recommended` + `stylelint-config-html` + `postcss-html` | 18.1.0, 19.1.0, 2.0.0, 2.0.1 | CSS validity in stylesheets and Astro `<style>` blocks |
-| Three small repository scripts | n/a | Raw-colour ratchet, contrast matrix, baseline-log gate |
+| `pngjs` | 7.0.0 | Decodes two screenshots so strict mode can compare every pixel; Playwright's own comparison skips antialiased ones |
+| Small repository scripts | n/a | Raw-colour ratchet, contrast matrix, run-completeness check, baseline guard |
 
 Three choices differ from the plan this work started from, each for a reason found during the
 evaluation:
@@ -43,8 +44,8 @@ evaluation:
    `npm ci --prefix tests/perf`.
 
 Adding the tools introduced no new advisories: `npm audit` reported 27 on the lockfile before
-and 24 after (the Playwright upgrade removed three). The 24 that remain pre-date this work and
-are tracked separately.
+and 21 after (the Playwright upgrade and the removal of two unused packages took six away).
+The 21 that remain pre-date this work and are tracked separately.
 
 ## Evaluation
 
@@ -60,7 +61,8 @@ Licence is the SPDX identifier from the package or repository. "Maintenance" is 
 | `@lhci/cli` | Repeated Lighthouse runs with asserted budgets | Apache-2.0 | 0.16.1 (2026-11-11) | Dormant for 15 months, then about 60 commits and two releases in October and November 2026, nearly all by one maintainer | No advisories; 0.16 fixed a prototype-pollution bug and token comparison | 341 packages; needs an installed Chrome | `lhci autorun`; no service needed for assertions | axe (accessibility category) | **Adopt**, isolated; revisit if it goes dormant again |
 | `stylelint` | CSS linter | MIT | 18.1.0 (2026-11-20) | Stylelint organisation; active | Clean | 41 packages with its configs | Node only | Design-skill detectors | **Adopt** |
 | `stylelint-config-html` + `postcss-html` | Parse `<style>` blocks in Astro files | MIT | 2.0.0, 2.0.1 | One primary maintainer; active | Clean | 3 dependencies | Node only | `stylelint-config-astro`, which still needs `postcss-html` 1.x | **Adopt** |
-| `pixelmatch` | Pixel diff | ISC | 8.0.0 (2026-10-06) | Mapbox; active | None | 1 dependency | Node only | Playwright vendors its own copy | **Not a dependency**: it is already inside `toHaveScreenshot`, and pinning the npm package would not change what Playwright runs |
+| `pngjs` | PNG decoder | MIT | 7.0.0 (2023-02) | Stable; no dependencies | None | 1 package | Node only | none | **Adopt**, for the strict zero-pixel comparison only |
+| `pixelmatch` | Pixel diff | ISC | 8.0.0 (2026-10-06) | Mapbox; active | None | 1 dependency | Node only | Playwright vendors its own copy | **Not a dependency**: it is already inside `toHaveScreenshot`, and pinning the npm package would not change what Playwright runs. It leaves out pixels it classes as antialiasing even at threshold 0, which is why a refactor's zero-pixel proof decodes the images itself |
 | `pa11y`, `pa11y-ci` | Accessibility CLI over a URL list | LGPL-3.0-only | 10.0.0, 5.0.0 | Volunteers; active | Brings its own Puppeteer with an install script | 100 packages and a second browser | Headless | axe in Playwright; Lighthouse | **Not now.** A second engine over the same pages. Revisit if axe misses a class of defect that matters here |
 | `backstopjs` | Screenshot regression with an HTML report | MIT | 6.3.25 (2024-09-07) | README asks for a new owner; one commit since the release | `npm audit`: 11 high through its pinned Puppeteer | 228 packages; installs Puppeteer and Playwright | Headless | Playwright screenshots | **No.** Unmaintained and duplicative |
 | `storybook` | Component workshop | MIT | 11.0.0 (2026-12-01) | Active | Four advisories on older lines | Core 78 packages plus a framework package; no official Astro framework | Static build | Astro's own pages | **Not now.** Thirteen page-scoped components and no shared library. Revisit when a shared component package exists |

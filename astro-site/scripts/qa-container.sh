@@ -15,16 +15,33 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-version="$(node -p "require('./node_modules/@playwright/test/package.json').version")"
-image="mcr.microsoft.com/playwright:v${version}-noble"
+# The image is pinned twice: by the tag, which must equal the installed
+# @playwright/test version, and by digest, so the tag cannot be re-pointed at
+# different browsers. Upgrading Playwright means changing both lines below and
+# package.json together, and it is a screenshot baseline change (TESTING.md).
+pinned_version="1.65.1"
+pinned_digest="sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579"
 
-exec docker run --rm --init --ipc=host --network host \
+version="$(node -p "require('./node_modules/@playwright/test/package.json').version")"
+if [ "$version" != "$pinned_version" ]; then
+  echo "qa-container: @playwright/test is $version but the pinned image is for $pinned_version." >&2
+  echo "Update pinned_version and pinned_digest in scripts/qa-container.sh with the upgrade." >&2
+  exit 2
+fi
+image="mcr.microsoft.com/playwright:v${pinned_version}-noble@${pinned_digest}"
+
+# linux/amd64 only: baselines rendered on another architecture are not
+# comparable, and node_modules installed on macOS or Windows holds native
+# packages this container cannot run. On those hosts, install inside it first:
+#   scripts/qa-container.sh npm ci
+exec docker run --rm --init --ipc=host --network host --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
   -e HOME=/tmp \
   -e CI="${CI:-}" \
   -e BASE_URL="${BASE_URL:-}" \
   -e VISUAL_MATRIX="${VISUAL_MATRIX:-}" \
   -e VISUAL_STRICT="${VISUAL_STRICT:-}" \
+  -e A11Y_RELEASE="${A11Y_RELEASE:-}" \
   -e RECORD_FONTS="${RECORD_FONTS:-}" \
   -e PLAYWRIGHT_PORT="${PLAYWRIGHT_PORT:-4382}" \
   -v "$PWD/..":/repo \

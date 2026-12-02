@@ -1,6 +1,6 @@
-import { test, settle } from '../support/fixtures';
+import { test, expect, settle } from '../support/fixtures';
 import { ratchet } from '../support/ratchet';
-import { measuredCells, ROUTES } from '../routes';
+import { MEASURED, cellName } from '../routes';
 import { overflowingElements, smallTapTargets, obscuredFocusStops } from '../support/detectors';
 
 // Skipped in a hook, before any browser context is created, so the other
@@ -17,25 +17,27 @@ test.beforeEach(({}, testInfo) => {
 // extends past the viewport and is not inside its own scroll or clip container
 // is a defect a visitor would see as cropped content.
 
-// 320 CSS px is the WCAG 1.4.10 reflow width.
-for (const { route, width, height } of measuredCells([320, 375, 768, 1440])) {
+for (const measured of MEASURED.overflow) {
+  const { route, width, height } = measured;
   test(`overflow ${route.slug} @${width}`, async ({ page, trap }, testInfo) => {
     await settle(page, route.path, { width, height });
     const offenders = await overflowingElements(page);
-    const cell = `${route.slug}@${width}`;
+    const cell = cellName(measured);
     ratchet('overflow', cell, { [`${cell}::overflowing`]: offenders.length }, offenders);
   });
 }
 
 // Tap targets at phone width.
 //  lt24: smaller than 24 by 24 CSS px, the WCAG 2.5.8 (AA) minimum. Links inside
-//        a sentence are exempt, as the criterion allows.
+//        a sentence are exempt from this count, as the criterion allows.
 //  lt44: smaller than 44 by 44, the house target for anything a thumb must hit.
-for (const { route, width, height } of measuredCells([375])) {
+//        Sentence links are counted here.
+for (const measured of MEASURED['tap-targets']) {
+  const { route, width, height } = measured;
   test(`tap targets ${route.slug} @${width}`, async ({ page, trap }, testInfo) => {
     await settle(page, route.path, { width, height });
     const result = await smallTapTargets(page);
-    const cell = `${route.slug}@${width}`;
+    const cell = cellName(measured);
     ratchet(
       'tap-targets',
       cell,
@@ -47,13 +49,15 @@ for (const { route, width, height } of measuredCells([375])) {
 
 // Focus not obscured (WCAG 2.4.11, AA): tab through the page on a short phone
 // screen and count the stops where sticky or fixed chrome sits on top of the
-// focused element.
-const FOCUS_ROUTES = ROUTES.filter((route) => ['home', 'economics-chapter', 'bbb', 'contact'].includes(route.slug));
-for (const route of FOCUS_ROUTES) {
-  test(`focus not obscured ${route.slug} @375`, async ({ page, trap }, testInfo) => {
-    await settle(page, route.path, { width: 375, height: 667 });
+// focused element, or the element is left outside the viewport.
+for (const measured of MEASURED['focus-obscured']) {
+  const { route, width, height } = measured;
+  test(`focus not obscured ${route.slug} @${width}`, async ({ page, trap }) => {
+    await settle(page, route.path, { width, height });
     const { stops, obscured } = await obscuredFocusStops(page);
-    const cell = `${route.slug}@375`;
+    // No stops would mean the walk never started, which is not the same as nothing being covered.
+    expect(stops, 'tab stops reached').toBeGreaterThan(5);
+    const cell = cellName(measured);
     ratchet('focus-obscured', cell, { [`${cell}::obscured`]: obscured.length }, [`${stops} tab stops`, ...obscured]);
   });
 }

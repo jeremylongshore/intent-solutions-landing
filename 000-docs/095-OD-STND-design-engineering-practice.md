@@ -27,8 +27,8 @@ direction is right, whether a keyboard user can get through the page, and whethe
 ## Tools
 
 Adopted, with versions pinned in `astro-site/package.json` and `astro-site/tests/perf/package.json`:
-Playwright in its pinned container, axe, Lighthouse CI, Stylelint, and three repository scripts
-(raw-colour ratchet, contrast matrix, baseline-log gate). Reasons, licences and the list of
+Playwright in its pinned container, axe, Lighthouse CI, Stylelint, and a few repository scripts
+(raw-colour ratchet, contrast matrix, run-completeness check, baseline guard). Reasons, licences and the list of
 tools declined are in `094`. A new tool is added by amending `094` first.
 
 ## Agents
@@ -61,6 +61,10 @@ How they are used:
 - **No worktree per agent.**
 - **The directing session assigns work, resolves disagreements and records them.** It does not
   certify its own output; that is what the critic and the gatekeeper are for.
+- **Checks are reviewed by a different model.** The harness that carries this practice was
+  reviewed by a second model family before its first commit, with one question: which of these
+  gates can pass when it should fail. It found gates that could, and they were fixed first. A
+  new gate gets the same review.
 - **Reviewers are tested, not trusted.** `astro-site/tests/agents-golden/` holds planted-defect
   cases: a bundle with a green summary over a failing accessibility result must be blocked; a
   rationale that contradicts its own measurements must be contradicted. Results are recorded in
@@ -76,8 +80,9 @@ How they are used:
    `npm run perf`. Existing debt is held by ratchets and may only fall.
 3. **Independent critique.** For a change that alters how a page looks, the critic reviews the
    screenshots and numbers first and the rationale second. Disagreements are recorded verbatim.
-4. **Baselines.** If screenshots changed on purpose, regenerate them in the container, add a
-   `BASELINE-LOG.md` entry naming who authorised it and why, and re-pin the harness.
+4. **Baselines.** If screenshots changed on purpose, regenerate them in the container, append a
+   `BASELINE-LOG.md` row naming who authorised it and why, and re-pin the harness. A ratchet
+   count may fall freely; one that rises needs a `RATCHET-LOG.md` row.
 5. **Manual checks**, logged as manual: keyboard walk, focus visibility, a screen-reader spot
    check, zoom to 200% and 400%, status without colour. An axe pass is never reported as
    conformance.

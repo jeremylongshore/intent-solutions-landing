@@ -4,13 +4,18 @@ import { ROUTES } from '../routes';
 // What a visitor does: arrive, move around, ask for something, hit a dead link.
 // Runs in every engine, including the emulated iPhone.
 
-const desktop = { width: 1440, height: 900 };
-const phone = { width: 390, height: 844 };
+import type { TestInfo } from '@playwright/test';
 
-test('every representative route loads cleanly and names itself', async ({ page, trap }) => {
+const phone = { width: 390, height: 844 };
+// The emulated iPhone keeps its own screen: a journey run there is a phone
+// journey, and resizing it to a desktop width would make it a third desktop run.
+const wide = (testInfo: TestInfo) => (testInfo.project.name === 'iphone-emulated' ? phone : { width: 1440, height: 900 });
+const desktop = { width: 1440, height: 900 };
+
+test('every representative route loads cleanly and names itself', async ({ page, trap }, testInfo) => {
   test.setTimeout(ROUTES.length * 30_000);
   for (const route of ROUTES) {
-    const response = await settle(page, route.path, desktop);
+    const response = await settle(page, route.path, wide(testInfo));
     expect(response?.status(), route.path).toBe(200);
     await expect(page, route.path).toHaveTitle(/\S+/);
     await expect(page.locator('meta[name="description"]'), route.path).toHaveAttribute('content', /\S+/);
@@ -33,10 +38,15 @@ test('desktop navigation reaches each primary destination', async ({ page, trap 
     await settle(page, '/', desktop);
     await nav.getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${target}$`));
+    // Arrive before leaving. Navigating away while the destination is still
+    // loading its scripts cancels them, and WebKit reports a cancelled module
+    // import as a hydration error that no visitor would ever cause.
+    await page.waitForLoadState('networkidle');
   }
   await settle(page, '/', desktop);
   await nav.getByRole('link', { name: 'Request an outcome' }).click();
   await expect(page).toHaveURL(/\/contact\/\?door=outcome$/);
+  await page.waitForLoadState('networkidle');
   expect(trap.problems).toEqual([]);
 });
 
@@ -53,6 +63,7 @@ test('phone menu opens, closes on Escape and navigates', async ({ page, trap }) 
   await toggle.click();
   await menu.getByRole('link', { name: 'About', exact: true }).click();
   await expect(page).toHaveURL(/\/about\/$/);
+  await page.waitForLoadState('networkidle');
   expect(trap.problems).toEqual([]);
 });
 
@@ -64,8 +75,8 @@ test('phone quick action points at the request form', async ({ page, trap }) => 
   expect(trap.problems).toEqual([]);
 });
 
-test('contact form refuses an empty request and says why', async ({ page, trap }) => {
-  await settle(page, '/contact/?door=outcome', desktop);
+test('contact form refuses an empty request and says why', async ({ page, trap }, testInfo) => {
+  await settle(page, '/contact/?door=outcome', wide(testInfo));
   let posted = false;
   await page.route('**/api/forms/contact', (route) => {
     posted = true;
@@ -76,27 +87,44 @@ test('contact form refuses an empty request and says why', async ({ page, trap }
   await submit.click();
   await expect(page.locator('#name-error')).toBeVisible();
   await expect(page.locator('#email-error')).toBeVisible();
+  await expect(page.locator('#message-error')).toBeVisible();
   await expect(page.locator('#name')).toHaveAttribute('aria-invalid', 'true');
   expect(posted, 'an invalid form must not be posted').toBe(false);
   expect(trap.problems).toEqual([]);
 });
 
-test('contact form confirms a valid request without a real submission', async ({ page, trap }) => {
-  await settle(page, '/contact/?door=outcome', desktop);
-  let body: Record<string, unknown> | undefined;
-  await page.route('**/api/forms/contact', (route) => {
-    body = route.request().postDataJSON();
-    return route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+test('contact form sends a valid request once, as the form service expects it', async ({ page, trap }, testInfo) => {
+  await settle(page, '/contact/?door=outcome', wide(testInfo));
+  // The outcome door preselects the request type; the test does not choose it.
+  await expect(page.locator('#interest')).toHaveValue('consulting');
+  const message = 'We need invoices matched to purchase orders, checked against last quarter.';
+  const requests: { method: string; type: string | undefined; body: Record<string, unknown> }[] = [];
+  await page.route('**/api/forms/contact', async (route) => {
+    const request = route.request();
+    requests.push({ method: request.method(), type: (await request.allHeaders())['content-type'], body: request.postDataJSON() ?? {} });
+    // Answer the way the real service does: success only for the request it accepts.
+    const body = request.postDataJSON() ?? {};
+    const ok = request.method() === 'POST' && Boolean(body.name && body.email && body.message && body.interest);
+    return route.fulfill({ status: ok ? 200 : 400, contentType: 'application/json', body: JSON.stringify({ ok }) });
   });
   await page.locator('#name').fill('Test Visitor');
   await page.locator('#email').fill('visitor@example.com');
-  await page.locator('#message').fill('We need invoices matched to purchase orders, checked against last quarter.');
-  const interest = page.locator('#interest');
-  if ((await interest.inputValue()) === '') await interest.selectOption({ index: 1 });
+  await page.locator('#message').fill(message);
   await page.locator('button.contact-submit').click();
   await expect(page.locator('.contact-confirmation')).toBeVisible();
   await expect(page.locator('.contact-confirmation')).toBeFocused();
-  expect(body?.email).toBe('visitor@example.com');
+  expect(requests.length, 'exactly one submission').toBe(1);
+  expect(requests[0].method).toBe('POST');
+  expect(requests[0].type).toContain('application/json');
+  expect(requests[0].body).toMatchObject({
+    name: 'Test Visitor',
+    email: 'visitor@example.com',
+    message,
+    interest: 'consulting',
+  });
+  // The honeypot must not be sent with a value.
+  expect(requests[0].body.website ?? '').toBe('');
+  expect(new URL(page.url()).origin).toBe(new URL(testInfo.project.use.baseURL!).origin);
   expect(trap.problems).toEqual([]);
 });
 

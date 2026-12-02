@@ -132,8 +132,3 @@ export function expectedRun() {
     screenshots: Object.fromEntries(ENGINES.map((project) => [project, visualCells(project).map(cellName)])),
   };
 }
-
-/** Kept while the specs move to MEASURED: cells for a measured check at the given widths. */
-export function measuredCells(widths: number[], routes: Route[] = ROUTES): Cell[] {
-  return cells(routes, widths);
-}
