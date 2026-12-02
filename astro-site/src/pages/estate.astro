@@ -31,7 +31,7 @@ const questions = {
       <div class="estate-wide">
         <div class="estate-section-heading"><div><p class="estate-eyebrow">01 / THE COMPANY IN CONTEXT</p><h2 id="estate-map-title">Each part has a job.<br />The value travels between them.</h2></div><p>Six connected functions and an emerging seventh arm. This is an operating view of the business; teams and products can contribute to more than one function.</p></div>
         <div class="operating-atlas">
-          <figure class="atlas-figure"><div class="atlas-toolbar"><span>THE CONNECTED COMPANY</span><div><button type="button" data-reset>Reset focus</button><button type="button" data-fullscreen>Expand view</button></div></div><Fragment set:html={renderDiagram(atlasPages[0])} /><figcaption>{atlasPages[0].takeaway}</figcaption></figure>
+          <figure class="atlas-figure"><div class="atlas-toolbar"><span>THE CONNECTED COMPANY</span><div><button type="button" data-reset>Reset focus</button><button type="button" data-fullscreen>Expand view</button></div></div><Fragment set:html={renderDiagram(atlasPages[0])} /><figcaption>{atlasPages[0].takeaway}<span class="atlas-scroll-hint"> The drawing is wider than this panel: scroll it sideways, or use Expand view.</span></figcaption></figure>
         </div>
         <p class="estate-map-note">Solid connections show roles within the practice. The dashed network boundary marks a proposed model. Select a node to follow its connections; scroll the drawing on smaller screens. <a href="/estate-blueprint.html">Open the full explanation →</a></p>
       </div>
@@ -61,16 +61,19 @@ const questions = {
 </Layout>
 <script is:inline set:html={interactionScript} />
 <script is:inline>
-  /* Fit the connected-company drawing to its panel when it is only slightly wider (down to 90%),
-     so no node is cut at common desktop widths; below that it keeps its size and scrolls. */
+  /* Fit the connected-company drawing to its panel when it needs a scale of 0.8 or more, so no
+     node is cut at desktop widths; below that it keeps its size, scrolls in its labelled region,
+     and the caption says so. */
   (() => {
     const fit = () => document.querySelectorAll('.estate-page .diagram-scroll').forEach((box) => {
       const stage = box.querySelector('.diagram-stage');
       if (!stage) return;
       const ratio = box.clientWidth / stage.offsetWidth;
-      const zoom = ratio >= 1 || ratio < 0.9 ? 1 : Math.floor(ratio * 1000) / 1000;
+      const zoom = ratio >= 1 || ratio < 0.8 ? 1 : Math.floor(ratio * 1000) / 1000;
       stage.style.zoom = zoom === 1 ? '' : String(zoom);
       stage.toggleAttribute('data-fitted', zoom !== 1);
+      const hint = box.closest('figure')?.querySelector('.atlas-scroll-hint');
+      if (hint) hint.hidden = box.scrollWidth <= box.clientWidth + 1;
     });
     fit();
     if ('ResizeObserver' in window) {
@@ -88,12 +91,10 @@ const questions = {
   .estate-page .estate-wrap[data-region="section"]{position:relative;border-top:0}.estate-page .estate-wrap[data-region="section"]::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--border);box-shadow:0 0 0 100vmax var(--border);clip-path:inset(0 -100vmax)}
   /* Links inside the diagram nodes: 24px-tall targets on a 24px pitch (sizes only; the diagram keeps its colours). */
   .estate-page :global(.atlas-node h3 a){padding-block:2px}.estate-page :global(.node-items li+li){margin-top:8px}.estate-page :global(.node-items a){padding-block:4px}
-  /* The atlas panel starts on the content edge and may run past the 72rem column, up to the
-     drawing's own width and never past the page's right gutter. When script fits a slightly wider
-     drawing (data-fitted), the inline link padding grows so the zoomed targets stay 24px tall;
-     inline padding does not move the text. */
-  @media(min-width:1200px){.estate-page .operating-atlas{width:min(1322px,calc(50vw + 36rem - 1.25rem));max-width:none}}
-  .estate-page :global(.diagram-stage[data-fitted] .atlas-node h3 a){padding-block:4px}.estate-page :global(.diagram-stage[data-fitted] .node-items a){padding-block:6px}
+  /* The atlas panel keeps the shared content column (same edges as the navigation). When script
+     fits a wider drawing (data-fitted, scale 0.8 or more), the inline link padding grows so the
+     zoomed targets stay 24px tall, and the item pitch grows with it so no target overlaps the next. */
+  .estate-page :global(.diagram-stage[data-fitted] .atlas-node h3 a){padding-block:5px}.estate-page :global(.diagram-stage[data-fitted] .node-items li+li){margin-top:13px}.estate-page :global(.diagram-stage[data-fitted] .node-items a){padding-block:6.5px}
   @media(max-width:1050px){.estate-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.estate-section-heading,.estate-reading{gap:32px}.estate-hero{padding-top:60px}}
   @media(max-width:640px){.estate-hero{padding-top:44px;padding-bottom:48px}.estate-section-heading,.estate-reading{grid-template-columns:1fr;gap:24px}.estate-chapters{grid-template-columns:1fr}.chapter-preview{height:155px}.estate-chapter{padding:22px}.estate-actions{gap:20px}.estate-page :global(.atlas-toolbar){flex-wrap:wrap}.estate-reading{padding-top:36px;padding-bottom:36px}}
   @media(prefers-reduced-motion:reduce){.estate-chapter{transition:none}}

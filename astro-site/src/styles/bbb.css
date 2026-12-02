@@ -129,6 +129,21 @@
 .bbb .bbb-layers__proof { color: var(--bbb-muted); }
 /* Citations are the one orange thing in the index, as everywhere on these pages. */
 .bbb .bbb-layers__proof--cite { color: var(--bbb-accent-hi); }
+/* Below the width where the hero index column reaches its full 72rem-container share (about
+   1192px), the side-by-side row squeezes the copy to a word a line and scatters the receipt.
+   There each row restacks: label, description and receipt each take the full row width, the
+   chevron sits beside the label, and the receipt keeps its tokens whole on one line where it
+   fits (breaking anywhere only as a last resort on the narrowest phones). The selector outranks
+   `.bbb li > a:only-child`, which otherwise makes the row an inline flex line. */
+@media (max-width: 74.4375rem) {
+  .bbb ol.bbb-layers > li > a:only-child { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--bbb-space-xs); padding-right: 0; }
+  .bbb ol.bbb-layers > li > a::after { top: calc(var(--bbb-space-lg) + 0.75rem); }
+  .bbb-layers__name, .bbb-layers__line { padding-left: var(--bbb-space-sm); padding-right: var(--bbb-space-xl); }
+  .bbb-layers__proof { grid-column: 1; padding-left: var(--bbb-space-sm); padding-right: 0; font-size: 0.8125rem; }
+}
+@media (max-width: 40rem) {
+  .bbb ol.bbb-layers > li > a::after { top: calc(var(--bbb-space-md) + 0.75rem); }
+}
 
 /* Code panels: the material is code, so mono is honest here. */
 .bbb-panel { background: var(--bbb-paper-2); border: var(--bbb-rule) solid var(--bbb-rule-soft); border-radius: var(--bbb-radius); padding: var(--bbb-space-xl); }

@@ -11,7 +11,8 @@ const primary = [
 ];
 
 // The link for the section the page belongs to carries aria-current="page", matched by path
-// prefix. The homepage belongs to no section.
+// prefix. The homepage belongs to no section. On /contact/ the call to action is the current page
+// and takes the same underline cue inside its outline.
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (section: string[]) => (section.some((prefix) => path.startsWith(prefix)) ? 'page' : undefined);
 ---
@@ -25,7 +26,7 @@ const current = (section: string[]) => (section.some((prefix) => path.startsWith
 
     <div class="desktop-links">
       {primary.map(({ href, label, section }) => <a href={href} aria-current={current(section)}>{label}</a>)}
-      <a class="nav-cta" href="/contact/?door=outcome">Request an outcome</a>
+      <a class="nav-cta" href="/contact/?door=outcome" aria-current={current(['/contact/'])}>Request an outcome</a>
     </div>
 
     {/* A native disclosure, so it opens without JavaScript and its state (collapsed or expanded)
@@ -36,7 +37,7 @@ const current = (section: string[]) => (section.some((prefix) => path.startsWith
       <summary><span class="menu-label when-closed">Menu</span><span class="menu-label when-open">Close</span></summary>
       <div class="mobile-panel">
         {primary.map(({ href, label, section }) => <a href={href} aria-current={current(section)}>{label}</a>)}
-        <a class="nav-cta" href="/contact/?door=outcome">Request an outcome</a>
+        <a class="nav-cta" href="/contact/?door=outcome" aria-current={current(['/contact/'])}>Request an outcome</a>
       </div>
     </details>
   </div>
