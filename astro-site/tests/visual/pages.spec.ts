@@ -39,6 +39,11 @@ for (const { route, width, height } of allVisualCells()) {
       fullPage: own(testInfo.project.name, testInfo.title)!.fullPage,
       mask: (route.mask ?? []).map((selector) => page.locator(selector)),
     };
+    // In strict mode the baseline must already exist. Checked first, because
+    // the matcher below would otherwise write this render as the missing
+    // baseline, and a second run would compare the page with itself.
+    const baselineFile = testInfo.snapshotPath(name);
+    if (strict) expect(fs.existsSync(baselineFile), `strict mode needs a baseline at ${baselineFile}`).toBe(true);
     await settle(page, route.path, { width, height });
     if (route.prepare) await page.evaluate(route.prepare);
     // A long page takes seconds to capture twice, which the stability check needs.
@@ -50,7 +55,10 @@ for (const { route, width, height } of allVisualCells()) {
     // pass it. Here the two images are decoded and compared channel by channel.
     //
     // Every pixel must be identical, with two measured exceptions, each
-    // confined to the boxes of the elements that cause it:
+    // confined to the box of the element that causes it. The allowance covers
+    // everything drawn inside that box, the element's own text included, so
+    // a change of one level confined to a blurred card would pass. That limit
+    // is stated in TESTING.md, not hidden.
     //  - a raster image the browser has resampled (a photograph drawn smaller
     //    than its file): that downscale is not bit-stable between runs;
     //  - an element with a backdrop filter: its blur composites one level
@@ -58,8 +66,6 @@ for (const { route, width, height } of allVisualCells()) {
     // Everything else (text, colour, borders, layout, vector art) gets no
     // allowance at all.
     if (strict) {
-      const baselineFile = testInfo.snapshotPath(name);
-      expect(fs.existsSync(baselineFile), `no baseline at ${baselineFile}`).toBe(true);
       const baseline = PNG.sync.read(fs.readFileSync(baselineFile));
       const actual = PNG.sync.read(await page.screenshot({ ...options, animations: 'disabled', caret: 'hide', scale: 'css' }));
       expect([actual.width, actual.height], 'image size').toEqual([baseline.width, baseline.height]);
@@ -69,7 +75,8 @@ for (const { route, width, height } of allVisualCells()) {
           .filter((image) => {
             const box = image.getBoundingClientRect();
             const vector = /\.svg(\?|#|$)/i.test(image.currentSrc) || image.currentSrc.startsWith('data:image/svg');
-            return box.width > 0 && box.height > 0 && !vector && image.naturalWidth > 0 && Math.round(box.width) !== image.naturalWidth;
+            // Drawn smaller than its file: the case that was measured to vary.
+            return box.width > 0 && box.height > 0 && !vector && image.naturalWidth > Math.ceil(box.width);
           })
           .map((image) => {
             const box = image.getBoundingClientRect();

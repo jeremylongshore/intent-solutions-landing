@@ -57,13 +57,32 @@ const atHead = (file) => tryGit('-C', top, 'show', `HEAD:${file}`);
 
 // A log row: | 2026-12-02 | where | what | who | why |, every cell filled.
 const ROW = /^\|\s*\d{4}-\d{2}-\d{2}\s*\|(?:\s*[^|\s][^|]*\|){4}\s*$/;
+const DATED = /^\|\s*\d{4}-\d{2}-\d{2}\s*\|/;
+// The dated rows of a log, in order, ignoring anything inside a fenced code
+// block (a row quoted as an example authorises nothing).
+function rows(text) {
+  const out = [];
+  let fenced = false;
+  for (const line of (text ?? '').split('\n')) {
+    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+    else if (!fenced && DATED.test(line)) out.push(line.trimEnd());
+  }
+  return out;
+}
+// Append-only, at the end: the rows the base had must still be there, unchanged
+// and in the same order, before anything new. That rules out removing a row,
+// rewriting one, and slipping a new one in above the history.
 function logDelta(file) {
-  const diff = tryGit('-C', top, 'diff', '--unified=0', base, 'HEAD', '--', file) ?? '';
-  const lines = diff.split('\n').filter((line) => /^[+-]\|/.test(line));
+  const before = rows(atBase(file));
+  const head = atHead(file);
+  const after = rows(head);
+  const intact = before.every((row, index) => after[index] === row);
+  const added = intact ? after.slice(before.length) : [];
   return {
-    exists: atHead(file) !== null,
-    added: lines.filter((line) => line.startsWith('+') && ROW.test(line.slice(1))).length,
-    removed: lines.filter((line) => line.startsWith('-') && /^\|\s*\d{4}-\d{2}-\d{2}\s*\|/.test(line.slice(1))),
+    exists: head !== null,
+    intact,
+    added: added.filter((row) => ROW.test(row)).length,
+    malformed: added.filter((row) => !ROW.test(row)).length,
   };
 }
 
@@ -82,7 +101,8 @@ const version = (text) => {
 const [versionBase, versionHead] = [version(atBase(PACKAGE) ?? ''), version(atHead(PACKAGE) ?? '')];
 const browsersChanged = versionBase !== versionHead;
 const shotLog = logDelta(SHOT_LOG);
-if (shotLog.removed.length) problems.push(`${SHOT_LOG} is append-only; this change removes or rewrites ${shotLog.removed.length} row(s).`);
+if (!shotLog.intact) problems.push(`${SHOT_LOG} is append-only: an existing row was removed, rewritten or pushed down by a row inserted above it. New rows go at the end.`);
+if (shotLog.malformed) problems.push(`${SHOT_LOG}: ${shotLog.malformed} new row(s) do not have all five cells filled (date, pull request, what, who, why).`);
 if (shots.length || browsersChanged) {
   const reason = [
     shots.length ? `${shots.length} screenshot baseline(s) changed` : null,
@@ -109,6 +129,8 @@ for (const file of ratchetFiles) {
   try {
     head = JSON.parse(headText);
     was = atBase(file) === null ? null : JSON.parse(atBase(file));
+    const isMap = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+    if (!isMap(head) || (was !== null && !isMap(was))) throw new Error('not a JSON object of counts');
   } catch (error) {
     problems.push(`${file} is not valid JSON: ${error.message}`);
     continue;
@@ -126,7 +148,8 @@ for (const file of ratchetFiles) {
   }
 }
 const ratchetLog = logDelta(RATCHET_LOG);
-if (ratchetLog.removed.length) problems.push(`${RATCHET_LOG} is append-only; this change removes or rewrites ${ratchetLog.removed.length} row(s).`);
+if (!ratchetLog.intact) problems.push(`${RATCHET_LOG} is append-only: an existing row was removed, rewritten or pushed down by a row inserted above it. New rows go at the end.`);
+if (ratchetLog.malformed) problems.push(`${RATCHET_LOG}: ${ratchetLog.malformed} new row(s) do not have all five cells filled (date, pull request, what, who, why).`);
 if (raised.length) {
   if (!ratchetLog.exists) problems.push(`debt was recorded or raised, and ${RATCHET_LOG} does not exist.`);
   else if (ratchetLog.added === 0) problems.push(`debt was recorded or raised, and ${RATCHET_LOG} has no new dated row saying who authorised it and why.`);

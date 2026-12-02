@@ -30,13 +30,24 @@ const tokens = {};
 const conflicts = [];
 for (const source of spec.sources) {
   const text = fs.readFileSync(path.join(root, source), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  for (const match of text.matchAll(/(--[a-zA-Z0-9_-]+)\s*:\s*([^;{}]+);/g)) {
+  // A declaration ends at a semicolon or, when it is the last in its block, at the brace.
+  for (const match of text.matchAll(/(--[a-zA-Z0-9_-]+)\s*:\s*([^;{}]+)(?=[;}])/g)) {
     const value = match[2].trim();
     if (match[1] in tokens && tokens[match[1]] !== value) conflicts.push(`${match[1]}: "${tokens[match[1]]}" and "${value}" in ${source}`);
     else tokens[match[1]] = value;
   }
 }
-const used = new Set(spec.pairs.flatMap((pair) => [pair.fg, pair.bg]));
+// Every token a pair reaches, directly or through var() aliases.
+const used = new Set();
+const reach = (name) => {
+  if (!name.startsWith('--') || used.has(name)) return;
+  used.add(name);
+  for (const match of (tokens[name] ?? '').matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)) reach(match[1]);
+};
+for (const pair of spec.pairs) {
+  reach(pair.fg);
+  reach(pair.bg);
+}
 const blocking = conflicts.filter((line) => used.has(line.split(':')[0]));
 if (blocking.length) {
   console.error('contrast matrix: a token in the matrix is declared more than once with different values:');

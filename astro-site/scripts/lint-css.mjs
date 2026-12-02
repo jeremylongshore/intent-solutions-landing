@@ -46,6 +46,10 @@ for (const result of results) {
 
 const first = !fs.existsSync(baselineFile);
 const baseline = first ? {} : JSON.parse(fs.readFileSync(baselineFile, 'utf8'));
+if (baseline === null || typeof baseline !== 'object' || Array.isArray(baseline)) {
+  console.error('tests/baselines/css-lint.json is not a JSON object of counts');
+  process.exit(2);
+}
 for (const [key, value] of Object.entries(baseline)) {
   if (!Number.isInteger(value) || value < 0) {
     console.error(`tests/baselines/css-lint.json: ${key} is ${JSON.stringify(value)}, not a count`);

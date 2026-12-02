@@ -21,9 +21,9 @@ for (const measured of MEASURED['gold-area']) {
   const { route, width, height } = measured;
   test(`gold area ${route.slug} @${width}`, async ({ page, trap }) => {
     await settle(page, route.path, { width, height });
-    const share = await goldShare(page);
+    const { share, pixels } = await goldShare(page);
     const cell = cellName(measured);
     const tenths = Math.ceil(share * 1000);
-    ratchet('gold-area', cell, { [`${cell}::gold-per-mille`]: tenths }, [`${(share * 100).toFixed(1)}% of the first screen is gold`]);
+    ratchet('gold-area', cell, { [`${cell}::gold-per-mille`]: tenths }, [`${(share * 100).toFixed(1)}% of the first screen is gold`], pixels);
   });
 }

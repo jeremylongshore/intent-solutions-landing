@@ -33,9 +33,10 @@ const SCAN = [
 // Generated output is checked at its generator, not here.
 const SKIP = [/^src\/generated\//, /^src\/content\//];
 
-// A function form counts only when its first argument is a number: rgb(21 21 19),
-// not rgb(var(--color-text-primary)) or rgb(from var(--x) r g b).
-const LITERAL = /(?<![&\w])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|\b(?:rgba?|hsla?)\(\s*[\d.]/g;
+// A colour function counts unless it is built from a token: rgb(21 21 19) and
+// hsl(-120 100% 50%) count; rgb(var(--color-text-primary)) and
+// rgb(from var(--x) r g b) do not.
+const LITERAL = /(?<![&\w])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(\s*(?!var\(|from\s)/g;
 // A custom-property declaration, value included: the one place a token file may hold a literal.
 const DECLARATION = /--[a-zA-Z0-9_-]+\s*:[^;{}]*;/g;
 
@@ -93,6 +94,10 @@ for (const extra of EXTRA_DEFINITIONS) {
 
 const baseline = fs.existsSync(baselineFile) ? JSON.parse(fs.readFileSync(baselineFile, 'utf8')) : null;
 // A value that is not a whole, non-negative number would make every comparison false.
+if (baseline !== null && (typeof baseline !== 'object' || Array.isArray(baseline))) {
+  console.error('tests/baselines/raw-colours.json is not a JSON object of counts');
+  process.exit(2);
+}
 for (const [file, value] of Object.entries(baseline ?? {})) {
   if (!Number.isInteger(value) || value < 0) {
     console.error(`tests/baselines/raw-colours.json: ${file} is ${JSON.stringify(value)}, not a count`);

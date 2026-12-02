@@ -19,7 +19,7 @@ Commands run from `astro-site/` unless a line says otherwise. Build first: `npm 
 | `npm run qa:static` | CSS validity, raw-colour ratchet, contrast matrix, and the self-test of the baseline guard | Node |
 | `npm test` | Every browser check, in the pinned container | Docker |
 | `npm run test:journeys` / `test:a11y` / `test:responsive` / `test:visual` | One folder of browser checks | Docker |
-| `npm run ratchet` | After a full `npm test`: every expected cell was measured, every screenshot was compared, no baseline is looser than reality | A finished `npm test` |
+| `npm run ratchet` | After a full `npm test`: every expected cell was measured and examined something, every screenshot was compared, no baseline is looser than reality. `--update` writes nothing unless all of that holds | A finished `npm test` |
 | `npm run ratchet -- --only axe` | The same for one ratchet, after a partial run | A finished partial run |
 | `npm run perf` | Lighthouse CI, three runs per page | Docker |
 | `npm run check:baselines -- <base-commit>` | What this change did to screenshots and ratchet values, against its base | git |
@@ -91,7 +91,7 @@ must not present it as a device test.
 
 | Gate | Passing state |
 |---|---|
-| Journeys | Every test passes in all four projects |
+| Journeys | Every journey passes in every project it applies to. The desktop navigation journey does not run on the emulated iPhone; the phone-menu and phone-action journeys run everywhere at phone width |
 | Console and network | No `console.error`, uncaught exception, failed request or 4xx/5xx on a local URL, on any page any test opens |
 | External hosts | Only `fonts.googleapis.com`, `fonts.gstatic.com`, `analytics.intentsolutions.io` |
 | Contrast matrix | Every pair in `tests/contrast/pairs.json` at or above its minimum: 4.5 for text, 3 for large text, focus rings and control boundaries. Ratios are truncated, never rounded up. A token in the matrix declared twice with different values is an error, not a guess |
@@ -117,7 +117,7 @@ A baseline looser than reality also fails, until it is lowered and committed
 | Focus not obscured | `tests/baselines/focus-obscured.json` | 8 of 160 stops | Tab stops covered by other content or left off screen, tested at the centre of the element's first line |
 | Overflow | `tests/baselines/overflow.json` | 0 | Elements extending past the viewport outside a scroll or clip container, fixed elements included. Empty, so any overflow fails |
 | Gold area | `tests/baselines/gold-area.json` | Home 73.9% and 73.6%; About 68.1% and 80.3%; other key routes 6.5% to 7.8% | Tenths of a percent of the first screen in the yellow-gold hue family, per key route at 390 and 1440 |
-| Raw colours | `tests/baselines/raw-colours.json` | 144 in 8 files | `#hex`, and `rgb()` or `hsl()` with literal channels, per file. `rgb(var(--token))` is token usage and is not counted. In a token file, only ordinary rules are counted, not the token declarations |
+| Raw colours | `tests/baselines/raw-colours.json` | 146 in 9 files | `#hex`, and a colour function (`rgb()`, `hsl()`, `oklch()` and the like) with literal channels, per file. `rgb(var(--token))` is token usage and is not counted. In a token file, only ordinary rules are counted, not the token declarations |
 | CSS defects | `tests/baselines/css-lint.json` | 10 | Stylelint recommended-rule findings, per file and rule |
 
 A count may fall without ceremony. A count that rises, or a key or file that is new, is debt
@@ -132,15 +132,16 @@ The detectors are themselves tested. `tests/support/detectors.spec.ts` plants a 
 each one (an element pushed past the viewport, a fixed control off the edge, a 20px button, a
 row of small links, a covered focus stop, a focus stop off screen, a gold screen) and requires
 it to be reported. `scripts/selftest-check-baselines.sh` does the same for the baseline guard,
-with fifteen cases.
+with seventeen cases.
 
 ### Release bar for accessibility
 
 A release that changes how pages look has a stricter bar than the ratchet. Run
-`A11Y_RELEASE=1 npm run test:a11y`: it fails on any axe violation of impact serious or
+`A11Y_RELEASE=1 npm run test:a11y && npm run ratchet -- --only axe`. The first command fails on any axe violation of impact serious or
 critical on a route in the matrix. The one exception is a node inside the shared estate bar,
 whose source is not changed from this repository; those are attached to the test output and
-tracked at the estate. This is a release procedure, not part of the per-pull-request gate,
+tracked at the estate. The second command confirms every axe cell ran: a skipped cell is not a
+clean one. This is a release procedure, not part of the per-pull-request gate,
 because today's site would fail it.
 
 ### Lighthouse
@@ -204,10 +205,15 @@ of the elements that cause it:
 | Inside a raster image the browser has resampled (a photograph drawn smaller than its file) | 8 | The downscale is not bit-stable: the same page rendered twice differed by up to 5 levels in the team photographs |
 | Inside an element with a backdrop filter | 1 | A blurred, translucent card composited one level apart between runs |
 
-Text, colour, borders, layout and vector art get no allowance. So the claim a strict run
-supports is: nothing moved and no colour changed anywhere, and photographs and blurred cards
-are the same to within what the browser itself varies by. A strict pass is not a claim that
-two renders are bit-identical.
+Text, colour, borders, layout and vector art outside those boxes get no allowance. Inside one,
+the allowance covers everything drawn there, the element's own text included: a change of one
+level confined to a blurred card, or of up to eight confined to a photograph's box, would pass.
+So the claim a strict run supports is: nothing moved and no colour changed anywhere outside
+those boxes, and inside them the page is the same to within what the browser itself varies by.
+A strict pass is not a claim that two renders are bit-identical.
+
+Strict mode never writes a baseline. If a base image is missing it fails before rendering, so a
+second run cannot end up comparing the page with itself.
 
 ## What automation does not cover
 

@@ -37,17 +37,23 @@ const fail = (message) => {
 const expectedFile = path.join(reports, 'expected.json');
 if (!fs.existsSync(expectedFile)) fail('tests/reports/expected.json is missing. Run the browser checks first (npm test).');
 const expected = JSON.parse(fs.readFileSync(expectedFile, 'utf8'));
-if (only && !(only in expected.measured)) fail(`--only ${only}: not a ratchet. Known: ${Object.keys(expected.measured).join(', ')}`);
+if (only && !Object.hasOwn(expected.measured, only)) fail(`--only ${only}: not a ratchet. Known: ${Object.keys(expected.measured).join(', ')}`);
 
 const isCount = (value) => Number.isInteger(value) && value >= 0;
+const isMap = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const safeName = (cell) => cell.replace(/[^a-z0-9@._-]+/gi, '_');
 
 let failed = false;
+// Nothing is written until every ratchet and every screenshot has been checked:
+// an update is all or nothing, so a failed run cannot leave some baselines
+// already rewritten.
+const writes = [];
 for (const name of Object.keys(expected.measured).sort()) {
   if (only && name !== only) continue;
   const file = path.join(baselineRoot, `${name}.json`);
   const first = !fs.existsSync(file);
   const baseline = first ? {} : JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (!isMap(baseline)) fail(`${path.relative(root, file)} is not a JSON object of counts`);
   const bad = Object.entries(baseline).filter(([, value]) => !isCount(value));
   if (bad.length) fail(`${path.relative(root, file)} holds values that are not whole, non-negative counts: ${bad.map(([key, value]) => `${key}=${JSON.stringify(value)}`).join(', ')}`);
 
@@ -64,6 +70,9 @@ for (const name of Object.keys(expected.measured).sort()) {
     if (!found.includes(entry)) continue;
     const report = JSON.parse(fs.readFileSync(path.join(dir, entry), 'utf8'));
     if (report.cell !== cell) fail(`${name}/${entry} reports cell ${report.cell}, expected ${cell}`);
+    if (!isMap(report.measured)) fail(`${name}/${entry} has no measurements object`);
+    // A report that examined nothing is a check that did not run, whatever it counted.
+    if (!(Number.isInteger(report.examined) && report.examined > 0)) fail(`${name}/${entry}: the check examined ${JSON.stringify(report.examined)} things; it did not run`);
     const wrong = Object.entries(report.measured).filter(([key, value]) => !isCount(value) || !key.startsWith(`${cell}::`));
     if (wrong.length) fail(`${name}/${entry} holds a measurement that is not a count for its own cell: ${JSON.stringify(wrong)}`);
     // Every baseline key for a cell that ran counts as measured, at zero if absent.
@@ -111,14 +120,10 @@ for (const name of Object.keys(expected.measured).sort()) {
     failed = true;
     console.error(`  baseline looser than reality (run: node scripts/ratchet.mjs --update, and commit):\n    ${loose.join('\n    ')}`);
   }
-  if (update && !over.length && !missing.length && !extra.length && (first || loose.length || orphans.length)) {
+  if (update && (first || loose.length || orphans.length)) {
     for (const key of orphans) delete next[key];
     const sorted = Object.fromEntries(Object.entries(next).sort(([x], [y]) => x.localeCompare(y)));
-    fs.mkdirSync(baselineRoot, { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(sorted, null, 2) + '\n');
-    console.log(`  ${first ? 'recorded' : 'lowered'} ${path.relative(root, file)}`);
-  } else if (update && (over.length || missing.length || extra.length)) {
-    console.error('  not updated: a baseline is only written from a complete run with nothing over it');
+    writes.push({ file, first, text: JSON.stringify(sorted, null, 2) + '\n' });
   }
 }
 
@@ -149,6 +154,18 @@ if (!only) {
       failed = true;
       console.error(`  INCOMPLETE: no passing screenshot for ${missing.slice(0, 8).join(', ')}${missing.length > 8 ? ', ...' : ''}`);
     }
+  }
+}
+if (update) {
+  if (failed) {
+    console.error('ratchet: nothing was written. A baseline is only updated from a complete run with nothing over it.');
+  } else {
+    fs.mkdirSync(baselineRoot, { recursive: true });
+    for (const { file, first, text } of writes) {
+      fs.writeFileSync(file, text);
+      console.log(`${first ? 'recorded' : 'lowered'} ${path.relative(root, file)}`);
+    }
+    if (writes.length === 0) console.log('ratchet: every baseline already matches what was measured.');
   }
 }
 process.exit(failed ? 1 : 0);

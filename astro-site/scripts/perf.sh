@@ -17,10 +17,12 @@ if [ ! -f dist/index.html ]; then
   echo "perf: dist/ is missing. Run: npm run build" >&2
   exit 2
 fi
-# Reinstall when the lockfile is newer than the last install, so a changed pin
-# is never measured with the old tool.
-if [ ! -x tests/perf/node_modules/.bin/lhci ] || [ tests/perf/package-lock.json -nt tests/perf/node_modules/.package-lock.json ]; then
+# Reinstall whenever the lockfile's content differs from the one last installed,
+# so a changed pin is never measured with the old tool.
+lock_hash="$(sha256sum tests/perf/package-lock.json | cut -d' ' -f1)"
+if [ ! -x tests/perf/node_modules/.bin/lhci ] || [ "$(cat tests/perf/node_modules/.lock-hash 2>/dev/null)" != "$lock_hash" ]; then
   npm ci --prefix tests/perf --no-audit --no-fund
+  echo "$lock_hash" > tests/perf/node_modules/.lock-hash
 fi
 
 exec scripts/qa-container.sh bash -c '

@@ -22,9 +22,11 @@ cd "$(dirname "$0")/.."
 pinned_version="1.65.1"
 pinned_digest="sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579"
 
-version="$(node -p "require('./node_modules/@playwright/test/package.json').version")"
+# Read from package.json, where the version is pinned exactly, so this also
+# works before node_modules exists (scripts/qa-container.sh npm ci).
+version="$(node -p "require('./package.json').devDependencies['@playwright/test']")"
 if [ "$version" != "$pinned_version" ]; then
-  echo "qa-container: @playwright/test is $version but the pinned image is for $pinned_version." >&2
+  echo "qa-container: package.json pins @playwright/test at $version but the pinned image is for $pinned_version." >&2
   echo "Update pinned_version and pinned_digest in scripts/qa-container.sh with the upgrade." >&2
   exit 2
 fi

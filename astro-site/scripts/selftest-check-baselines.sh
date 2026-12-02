@@ -49,6 +49,8 @@ echo b > $shot; git rm -q $shotlog;                                 expect 1 "a 
 echo b > $shot; echo "| 2026-12-03 | #2 | new hero | Owner | redesign |" >> $shotlog;  expect 0 "a screenshot changed with a dated row"
 echo b > $shot; echo "| 2026-12-03 | #2 | new hero |  | redesign |" >> $shotlog;       expect 1 "a row with an empty authoriser does not count"
 sed -i.bak 's/first/rewritten/' $shotlog && rm -f $shotlog.bak;     expect 1 "an existing log row was rewritten"
+echo b > $shot; sed -i.bak 's/^| 2026-12-02 /| 2026-12-01 | #0 | slipped in | Owner | above the history |\n&/' $shotlog && rm -f $shotlog.bak; expect 1 "a new row inserted above the history does not authorise"
+echo b > $shot; printf '\n```\n| 2026-12-03 | #2 | new hero | Owner | redesign |\n```\n' >> $shotlog; expect 1 "a row inside a code block does not authorise"
 echo '{"devDependencies":{"@playwright/test":"1.1.0"}}' > $site/package.json;          expect 1 "the browser version changed with no log row"
 echo '{"home@375::color-contrast": 2}' > $ratchet;                  expect 0 "a ratchet count fell"
 echo '{"home@375::color-contrast": 4}' > $ratchet;                  expect 1 "a ratchet count rose with no log row"
@@ -65,4 +67,4 @@ if [ "$failures" -gt 0 ]; then
   echo "selftest-check-baselines: $failures case(s) wrong"
   exit 1
 fi
-echo "selftest-check-baselines: 15 cases behaved as required"
+echo "selftest-check-baselines: 17 cases behaved as required"

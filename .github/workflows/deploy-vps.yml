@@ -170,7 +170,9 @@ jobs:
           # not support). It needs the full Chromium, not the headless shell:
           # the figure-expand check uses the Fullscreen API. The container
           # shares the host network, so it reaches the preview started above.
-          bash scripts/qa-container.sh bash -c 'ECONOMICS_CHROME="$(node -e "console.log(require(\"@playwright/test\").chromium.executablePath())")" node scripts/test-economics-browser.mjs http://127.0.0.1:49731'
+          # Its screenshots and receipt go under tests/reports so the artifact
+          # step below keeps them when something fails.
+          bash scripts/qa-container.sh bash -c 'ECONOMICS_SCREENSHOTS=tests/reports/economics ECONOMICS_CHROME="$(node -e "console.log(require(\"@playwright/test\").chromium.executablePath())")" node scripts/test-economics-browser.mjs http://127.0.0.1:49731'
 
       - name: Keep the browser reports when a check fails
         if: failure()

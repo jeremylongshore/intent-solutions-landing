@@ -72,8 +72,9 @@ middle one.
 
 ## Colour discipline
 
-`npm run lint:tokens -- --report`. Raw colour literals (a `#hex`, or `rgb()` or `hsl()` with
-literal channels; `rgb(var(--token))` is token usage and is not counted):
+`npm run lint:tokens -- --report`. Raw colour literals (a `#hex`, or a colour function such as
+`rgb()`, `hsl()` or `oklch()` with literal channels; `rgb(var(--token))` is token usage and is
+not counted):
 
 | File | Literals |
 |---|---|
@@ -84,8 +85,9 @@ literal channels; `rgb(var(--token))` is token usage and is not counted):
 | `src/diagrams/atlas-render.mjs` | 8 |
 | `src/diagrams/economics-charts.mjs` | 7 |
 | `src/components/Footer.tsx` | 4 |
+| `src/styles/bbb.css` | 2 |
 | `src/pages/about.astro` | 1 |
-| **Total, 8 files of 80 scanned** | **144** |
+| **Total, 9 files of 80 scanned** | **146** |
 
 Every `var(--token)` read without a fallback is defined somewhere; there are no dangling
 tokens.

@@ -9,7 +9,7 @@ import type { Page } from '@playwright/test';
  * scroll or clip container. The page sets `overflow-x: clip`, so the usual
  * check (scrollWidth > clientWidth) cannot fail; this reads element boxes.
  */
-export async function overflowingElements(page: Page): Promise<string[]> {
+export async function overflowingElements(page: Page): Promise<{ examined: number; offenders: string[] }> {
   return page.evaluate(() => {
     const viewport = document.documentElement.clientWidth;
     const describe = (element: Element) => {
@@ -26,9 +26,11 @@ export async function overflowingElements(page: Page): Promise<string[]> {
       return false;
     };
     const out = new Set<Element>();
+    let examined = 0;
     for (const element of document.body.querySelectorAll('*')) {
       const box = element.getBoundingClientRect();
       if (box.width === 0 || box.height === 0) continue;
+      examined += 1;
       const style = getComputedStyle(element);
       if (style.visibility === 'hidden' || style.display === 'none') continue;
       if (box.right <= viewport + 1 && box.left >= -1) continue;
@@ -38,12 +40,13 @@ export async function overflowingElements(page: Page): Promise<string[]> {
       out.add(element);
     }
     // Report the outermost offender only; its children overflow because it does.
-    return [...out]
+    const offenders = [...out]
       .filter((element) => !element.parentElement || !out.has(element.parentElement))
       .map((element) => {
         const box = element.getBoundingClientRect();
         return `${describe(element)} left=${Math.round(box.left)} right=${Math.round(box.right)} viewport=${viewport}`;
       });
+    return { examined, offenders };
   });
 }
 
@@ -53,7 +56,7 @@ export async function overflowingElements(page: Page): Promise<string[]> {
  * A link inside a sentence is exempt from the 24px count only, as the
  * criterion allows; it still counts against the 44px target.
  */
-export async function smallTapTargets(page: Page): Promise<{ small24: string[]; small44: string[] }> {
+export async function smallTapTargets(page: Page): Promise<{ examined: number; small24: string[]; small44: string[] }> {
   return page.evaluate(() => {
     // "In a sentence" means running prose: an inline link whose parent is a
     // text element carrying words of its own, not a row of sibling links.
@@ -70,6 +73,7 @@ export async function smallTapTargets(page: Page): Promise<{ small24: string[]; 
     };
     const small24: string[] = [];
     const small44: string[] = [];
+    let examined = 0;
     const targets = document.querySelectorAll(
       'a[href], button, summary, select, input:not([type="hidden"]), textarea, [role="button"], [tabindex]:not([tabindex="-1"])',
     );
@@ -78,11 +82,12 @@ export async function smallTapTargets(page: Page): Promise<{ small24: string[]; 
       const style = getComputedStyle(element);
       if (box.width === 0 || box.height === 0 || style.visibility === 'hidden' || (element as HTMLElement).hidden) continue;
       if (element.closest('details:not([open])') && element.tagName !== 'SUMMARY') continue;
+      examined += 1;
       const label = `${element.tagName.toLowerCase()} "${(element.textContent ?? '').trim().slice(0, 40)}" ${Math.round(box.width)}x${Math.round(box.height)}`;
       if ((box.width < 24 || box.height < 24) && !inSentence(element)) small24.push(label);
       if (box.width < 44 || box.height < 44) small44.push(label);
     }
-    return { small24, small44 };
+    return { examined, small24, small44 };
   });
 }
 
@@ -93,7 +98,19 @@ export async function smallTapTargets(page: Page): Promise<{ small24: string[]; 
  * of the element's first line box, so a person still has to confirm whether a
  * stop is entirely hidden.
  */
-export async function obscuredFocusStops(page: Page, limit = 150): Promise<{ stops: number; obscured: string[] }> {
+export async function obscuredFocusStops(page: Page, limit = 150): Promise<{ stops: number; tabbable: number; obscured: string[] }> {
+  // How many stops a complete walk should make: every control a keyboard can
+  // reach that is on the page right now.
+  const tabbable = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('a[href], button, summary, select, input:not([type="hidden"]), textarea, [tabindex]:not([tabindex="-1"])')].filter(
+      (element) =>
+        element.getClientRects().length > 0 &&
+        !element.hasAttribute('disabled') &&
+        element.tabIndex >= 0 &&
+        getComputedStyle(element).visibility !== 'hidden' &&
+        !(element.closest('details:not([open])') && element.tagName !== 'SUMMARY'),
+    ).length,
+  );
   const obscured: string[] = [];
   let stops = 0;
   for (let i = 0; i < limit; i += 1) {
@@ -128,7 +145,7 @@ export async function obscuredFocusStops(page: Page, limit = 150): Promise<{ sto
     stops += 1;
     if (state.covered && state.label) obscured.push(state.label);
   }
-  return { stops, obscured };
+  return { stops, tabbable, obscured };
 }
 
 /**
@@ -136,7 +153,7 @@ export async function obscuredFocusStops(page: Page, limit = 150): Promise<{ sto
  * from 0 to 1. The family is defined by hue, so it covers the 2026-11-28
  * stripe yellow (#FFC21A) and the Night & Gold gold (#E1A51D) alike.
  */
-export async function goldShare(page: Page): Promise<number> {
+export async function goldShare(page: Page): Promise<{ share: number; pixels: number }> {
   const shot = await page.screenshot({ animations: 'disabled', caret: 'hide', scale: 'css' });
   return page.evaluate(async (dataUrl) => {
     const image = new Image();
@@ -160,6 +177,6 @@ export async function goldShare(page: Page): Promise<number> {
       hue = (hue * 60 + 360) % 360;
       if (hue >= 32 && hue <= 54 && saturation >= 0.6 && lightness >= 0.35 && lightness <= 0.75) gold += 1;
     }
-    return gold / (data.length / 4);
+    return { share: gold / (data.length / 4), pixels: data.length / 4 };
   }, `data:image/png;base64,${shot.toString('base64')}`);
 }

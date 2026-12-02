@@ -99,7 +99,10 @@ test('contact form sends a valid request once, as the form service expects it', 
   await expect(page.locator('#interest')).toHaveValue('consulting');
   const message = 'We need invoices matched to purchase orders, checked against last quarter.';
   const requests: { method: string; type: string | undefined; body: Record<string, unknown> }[] = [];
-  await page.route('**/api/forms/contact', async (route) => {
+  // Only the site's own form endpoint is answered. A post to the same path
+  // on any other host is not mocked, so it would fail the network trap.
+  const origin = new URL(testInfo.project.use.baseURL!).origin;
+  await page.route((url) => url.origin === origin && url.pathname === '/api/forms/contact', async (route) => {
     const request = route.request();
     requests.push({ method: request.method(), type: (await request.allHeaders())['content-type'], body: request.postDataJSON() ?? {} });
     // Answer the way the real service does: success only for the request it accepts.
@@ -124,7 +127,7 @@ test('contact form sends a valid request once, as the form service expects it', 
   });
   // The honeypot must not be sent with a value.
   expect(requests[0].body.website ?? '').toBe('');
-  expect(new URL(page.url()).origin).toBe(new URL(testInfo.project.use.baseURL!).origin);
+  expect(new URL(page.url()).origin).toBe(origin);
   expect(trap.problems).toEqual([]);
 });
 

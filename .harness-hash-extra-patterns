@@ -27,11 +27,14 @@ astro-site/scripts/perf.sh
 
 # What the gate commands are, and the tool versions they run
 astro-site/package.json
+astro-site/package-lock.json
 astro-site/tests/perf/package.json
 astro-site/tests/perf/package-lock.json
 
-# This list
+# This list, and the verifier that reads it
 .harness-hash-extra-patterns
+scripts/audit-harness
+.audit-harness/scripts/harness-hash.sh
 
 # Ratchet baselines (existing debt, which may only fall) and the two logs
 astro-site/tests/baselines/*.json

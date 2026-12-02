@@ -40,6 +40,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   // No retries: a gate that passes on the second try is hiding a flake.
   retries: 0,
+  // In CI and in strict mode a missing baseline is a failure and nothing is
+  // written. Locally a missing one is created, and the test still fails once.
+  updateSnapshots: process.env.CI || process.env.VISUAL_STRICT === '1' ? 'none' : 'missing',
   // Two workers: enough for a four-core CI runner, and polite on a shared box.
   workers: 2,
   reporter: [

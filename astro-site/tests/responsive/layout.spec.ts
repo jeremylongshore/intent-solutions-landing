@@ -21,9 +21,9 @@ for (const measured of MEASURED.overflow) {
   const { route, width, height } = measured;
   test(`overflow ${route.slug} @${width}`, async ({ page, trap }, testInfo) => {
     await settle(page, route.path, { width, height });
-    const offenders = await overflowingElements(page);
+    const { examined, offenders } = await overflowingElements(page);
     const cell = cellName(measured);
-    ratchet('overflow', cell, { [`${cell}::overflowing`]: offenders.length }, offenders);
+    ratchet('overflow', cell, { [`${cell}::overflowing`]: offenders.length }, offenders, examined);
   });
 }
 
@@ -43,6 +43,7 @@ for (const measured of MEASURED['tap-targets']) {
       cell,
       { [`${cell}::lt24`]: result.small24.length, [`${cell}::lt44`]: result.small44.length },
       [...result.small24.map((line) => `lt24 ${line}`), ...result.small44.map((line) => `lt44 ${line}`)],
+      result.examined,
     );
   });
 }
@@ -54,10 +55,13 @@ for (const measured of MEASURED['focus-obscured']) {
   const { route, width, height } = measured;
   test(`focus not obscured ${route.slug} @${width}`, async ({ page, trap }) => {
     await settle(page, route.path, { width, height });
-    const { stops, obscured } = await obscuredFocusStops(page);
-    // No stops would mean the walk never started, which is not the same as nothing being covered.
-    expect(stops, 'tab stops reached').toBeGreaterThan(5);
+    const { stops, tabbable, obscured } = await obscuredFocusStops(page);
+    // The walk has to reach the page's controls, not stop after the header. It
+    // need not match the count exactly (a control can open others), but a walk
+    // that reaches under four fifths of them has been cut short.
+    expect(tabbable, 'controls a keyboard can reach').toBeGreaterThan(5);
+    expect(stops, `tab stops reached, of ${tabbable} controls`).toBeGreaterThanOrEqual(Math.floor(tabbable * 0.8));
     const cell = cellName(measured);
-    ratchet('focus-obscured', cell, { [`${cell}::obscured`]: obscured.length }, [`${stops} tab stops`, ...obscured]);
+    ratchet('focus-obscured', cell, { [`${cell}::obscured`]: obscured.length }, [`${stops} tab stops of ${tabbable} controls`, ...obscured], stops);
   });
 }

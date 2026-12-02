@@ -42,7 +42,9 @@ for (const measured of MEASURED.axe) {
     }
     await testInfo.attach('axe-violations.json', { body: JSON.stringify(result.violations, null, 2), contentType: 'application/json' });
     await testInfo.attach('axe-incomplete.json', { body: JSON.stringify(result.incomplete, null, 2), contentType: 'application/json' });
-    ratchet('axe', cell, counts, detail);
+    // A clean page has no counts, so what shows axe ran is how many rules it evaluated.
+    const rulesRun = result.passes.length + result.violations.length + result.incomplete.length + result.inapplicable.length;
+    ratchet('axe', cell, counts, detail, rulesRun);
 
     if (release) {
       const blocking: string[] = [];
@@ -51,11 +53,15 @@ for (const measured of MEASURED.axe) {
         if (violation.impact !== 'serious' && violation.impact !== 'critical') continue;
         for (const node of violation.nodes) {
           const selector = node.target.join(' ');
-          const inBar = await page
-            .locator(String(node.target[node.target.length - 1]))
-            .first()
-            .evaluate((element, bar) => Boolean(element.closest(bar)), ESTATE_BAR)
-            .catch(() => false);
+          // A target with more than one part is inside a frame or shadow root,
+          // which the estate bar never is, so it is never excused.
+          const inBar =
+            node.target.length === 1 &&
+            (await page
+              .locator(String(node.target[0]))
+              .first()
+              .evaluate((element, bar) => Boolean(element.closest(bar)), ESTATE_BAR)
+              .catch(() => false));
           (inBar ? estate : blocking).push(`${violation.id} [${violation.impact}] ${selector}`);
         }
       }

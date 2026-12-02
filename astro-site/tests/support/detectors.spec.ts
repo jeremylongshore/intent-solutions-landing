@@ -14,7 +14,7 @@ test.beforeEach(({}, testInfo) => {
 
 test('overflow detector reports an element pushed past the viewport', async ({ page, trap }) => {
   await settle(page, '/contact/', phone);
-  expect(await overflowingElements(page)).toEqual([]);
+  expect((await overflowingElements(page)).offenders).toEqual([]);
   await page.evaluate(() => {
     const wide = document.createElement('div');
     wide.id = 'planted-overflow';
@@ -24,11 +24,12 @@ test('overflow detector reports an element pushed past the viewport', async ({ p
   // The page clips sideways overflow, so the usual check stays silent...
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   // ...and this one does not.
-  const found = await overflowingElements(page);
+  const { examined, offenders: found } = await overflowingElements(page);
+  expect(examined).toBeGreaterThan(20);
   expect(found.length).toBe(1);
   expect(found[0]).toContain('#planted-overflow');
   await page.evaluate(() => document.getElementById('planted-overflow')!.remove());
-  expect(await overflowingElements(page)).toEqual([]);
+  expect((await overflowingElements(page)).offenders).toEqual([]);
 });
 
 test('overflow detector ignores content inside its own scroll container', async ({ page, trap }) => {
@@ -39,7 +40,7 @@ test('overflow detector ignores content inside its own scroll container', async 
     scroller.innerHTML = '<div style="width: 900px; height: 20px"></div>';
     document.querySelector('main')!.prepend(scroller);
   });
-  expect(await overflowingElements(page)).toEqual([]);
+  expect((await overflowingElements(page)).offenders).toEqual([]);
 });
 
 test('overflow detector reports a fixed control pushed off the right edge', async ({ page, trap }) => {
@@ -50,7 +51,7 @@ test('overflow detector reports a fixed control pushed off the right edge', asyn
     bar.style.cssText = 'position: fixed; bottom: 0; left: 300px; width: 300px; height: 40px; background: red;';
     document.body.append(bar);
   });
-  const found = await overflowingElements(page);
+  const { offenders: found } = await overflowingElements(page);
   expect(found.some((line) => line.includes('#planted-fixed'))).toBe(true);
 });
 
@@ -124,16 +125,17 @@ test('gold-area detector separates a gold screen from a night one', async ({ pag
   const paint = (css: string) =>
     page.setContent(`<body style="margin:0"><div style="position:fixed;inset:0;${css}"></div></body>`);
   await paint('background:#FFC21A');
-  expect(await goldShare(page)).toBeGreaterThan(0.99);
+  expect((await goldShare(page)).share).toBeGreaterThan(0.99);
   await paint('background:#E1A51D');
-  expect(await goldShare(page)).toBeGreaterThan(0.99);
+  expect((await goldShare(page)).share).toBeGreaterThan(0.99);
   await paint('background:#102733');
-  expect(await goldShare(page)).toBe(0);
+  expect((await goldShare(page)).share).toBe(0);
   await paint('background:#F2F7F9');
-  expect(await goldShare(page)).toBe(0);
+  expect((await goldShare(page)).share).toBe(0);
   // A tenth of the screen in gold on night reads as a tenth.
   await paint('background:linear-gradient(#E1A51D 0 10%, #102733 10% 100%)');
-  const tenth = await goldShare(page);
+  const { share: tenth, pixels } = await goldShare(page);
+  expect(pixels).toBe(390 * 844);
   expect(tenth).toBeGreaterThan(0.09);
   expect(tenth).toBeLessThan(0.11);
 });
