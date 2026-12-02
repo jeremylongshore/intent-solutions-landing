@@ -1,24 +1,651 @@
 {
-  "$comment": "Every text-on-surface pair the design allows. min 4.5 = body text (WCAG 1.4.3), 3 = large text, focus rings and control boundaries (1.4.11). scripts/check-contrast.mjs computes each ratio from the token file.",
-  "sources": ["src/styles/global.css"],
+  "$comment": "Every text-on-surface pair the design allows. 'surface' names the data-surface the pair is on; no 'surface' means the default a page gets today. min 4.5 = text (WCAG 1.4.3), 3 = large text, focus rings and control boundaries (1.4.11). scripts/check-contrast.mjs computes each ratio from the token files, resolving each token the way the cascade does: a token declared on a surface resolves there; one a surface only inherits arrives with the default's values. The '--intent-*' pairs are the aliases today's pages actually read; they stay in the matrix until no component reads them.",
+  "sources": [
+    "src/styles/tokens.css",
+    "src/styles/global.css"
+  ],
   "pairs": [
-    { "fg": "--intent-text", "bg": "--intent-ink", "min": 4.5, "use": "body text on the page ground" },
-    { "fg": "--intent-text-2", "bg": "--intent-ink", "min": 4.5, "use": "secondary text on the page ground" },
-    { "fg": "--intent-muted", "bg": "--intent-ink", "min": 4.5, "use": "supporting text on the page ground" },
-    { "fg": "--intent-faint", "bg": "--intent-ink", "min": 4.5, "use": "captions on the page ground" },
-    { "fg": "--intent-text", "bg": "--intent-surface", "min": 4.5, "use": "body text on a panel" },
-    { "fg": "--intent-muted", "bg": "--intent-surface", "min": 4.5, "use": "supporting text on a panel" },
-    { "fg": "--intent-faint", "bg": "--intent-surface", "min": 4.5, "use": "captions on a panel" },
-    { "fg": "--intent-muted", "bg": "--intent-surface-2", "min": 4.5, "use": "supporting text on a raised panel" },
-    { "fg": "--intent-muted", "bg": "--intent-surface-3", "min": 4.5, "use": "supporting text on an inset panel" },
-    { "fg": "--intent-sign", "bg": "--intent-stripe", "min": 4.5, "use": "nav and hero text on the signage ground" },
-    { "fg": "--intent-text-2", "bg": "--intent-stripe", "min": 4.5, "use": "hero lede on the signage ground" },
-    { "fg": "--intent-muted", "bg": "--intent-stripe", "min": 4.5, "use": "supporting text on the signage ground" },
-    { "fg": "--intent-stripe", "bg": "--intent-accent", "min": 4.5, "use": "primary button label" },
-    { "fg": "--intent-stripe", "bg": "--intent-accent-lo", "min": 4.5, "use": "primary button label, pressed" },
-    { "fg": "--intent-ink", "bg": "--intent-sign", "min": 4.5, "use": "footer text" },
-    { "fg": "--intent-stripe", "bg": "--intent-sign", "min": 4.5, "use": "footer headings and links" },
-    { "fg": "--intent-accent-hi", "bg": "--intent-ink", "min": 3, "use": "focus ring on the page ground" },
-    { "fg": "--intent-accent-hi", "bg": "--intent-stripe", "min": 3, "use": "focus ring on the signage ground" }
+    {
+      "fg": "--text-primary",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "body text on the page ground"
+    },
+    {
+      "fg": "--text-secondary",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "secondary text on the page ground"
+    },
+    {
+      "fg": "--text-muted",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "supporting text on the page ground"
+    },
+    {
+      "fg": "--ink-faint",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "captions on the page ground"
+    },
+    {
+      "fg": "--text-primary",
+      "bg": "--concrete",
+      "min": 4.5,
+      "use": "body text on a panel"
+    },
+    {
+      "fg": "--text-muted",
+      "bg": "--concrete",
+      "min": 4.5,
+      "use": "supporting text on a panel"
+    },
+    {
+      "fg": "--ink-faint",
+      "bg": "--concrete",
+      "min": 4.5,
+      "use": "captions on a panel"
+    },
+    {
+      "fg": "--text-muted",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "supporting text on a raised panel"
+    },
+    {
+      "fg": "--text-muted",
+      "bg": "--surface-inset",
+      "min": 4.5,
+      "use": "supporting text on an inset panel"
+    },
+    {
+      "fg": "--nav-fg",
+      "bg": "--nav-bg",
+      "min": 4.5,
+      "use": "nav and hero text on the signage ground"
+    },
+    {
+      "fg": "--text-secondary",
+      "bg": "--nav-bg",
+      "min": 4.5,
+      "use": "hero lede on the signage ground"
+    },
+    {
+      "fg": "--text-muted",
+      "bg": "--nav-bg",
+      "min": 4.5,
+      "use": "supporting text on the signage ground"
+    },
+    {
+      "fg": "--action-primary-fg",
+      "bg": "--action-primary-bg",
+      "min": 4.5,
+      "use": "primary button label"
+    },
+    {
+      "fg": "--action-primary-fg",
+      "bg": "--action-primary-bg-active",
+      "min": 4.5,
+      "use": "primary button label, pressed"
+    },
+    {
+      "fg": "--stripe-white",
+      "bg": "--sign-black",
+      "min": 4.5,
+      "use": "footer text"
+    },
+    {
+      "fg": "--stripe-yellow",
+      "bg": "--sign-black",
+      "min": 4.5,
+      "use": "footer headings and links"
+    },
+    {
+      "fg": "--focus-ring",
+      "bg": "--surface-page",
+      "min": 3,
+      "use": "focus ring on the page ground"
+    },
+    {
+      "fg": "--focus-ring",
+      "bg": "--nav-bg",
+      "min": 3,
+      "use": "focus ring on the signage ground"
+    },
+    {
+      "fg": "--intent-text",
+      "bg": "--intent-ink",
+      "min": 4.5,
+      "use": "today's pages: body text on the page ground"
+    },
+    {
+      "fg": "--intent-text-2",
+      "bg": "--intent-ink",
+      "min": 4.5,
+      "use": "today's pages: secondary text on the page ground"
+    },
+    {
+      "fg": "--intent-muted",
+      "bg": "--intent-ink",
+      "min": 4.5,
+      "use": "today's pages: supporting text on the page ground"
+    },
+    {
+      "fg": "--intent-faint",
+      "bg": "--intent-ink",
+      "min": 4.5,
+      "use": "today's pages: captions on the page ground"
+    },
+    {
+      "fg": "--intent-text",
+      "bg": "--intent-surface",
+      "min": 4.5,
+      "use": "today's pages: body text on a panel"
+    },
+    {
+      "fg": "--intent-muted",
+      "bg": "--intent-surface",
+      "min": 4.5,
+      "use": "today's pages: supporting text on a panel"
+    },
+    {
+      "fg": "--intent-faint",
+      "bg": "--intent-surface",
+      "min": 4.5,
+      "use": "today's pages: captions on a panel"
+    },
+    {
+      "fg": "--intent-muted",
+      "bg": "--intent-surface-2",
+      "min": 4.5,
+      "use": "today's pages: supporting text on a raised panel"
+    },
+    {
+      "fg": "--intent-muted",
+      "bg": "--intent-surface-3",
+      "min": 4.5,
+      "use": "today's pages: supporting text on an inset panel"
+    },
+    {
+      "fg": "--intent-sign",
+      "bg": "--intent-stripe",
+      "min": 4.5,
+      "use": "today's pages: nav and hero text on the signage ground"
+    },
+    {
+      "fg": "--intent-text-2",
+      "bg": "--intent-stripe",
+      "min": 4.5,
+      "use": "today's pages: hero lede on the signage ground"
+    },
+    {
+      "fg": "--intent-muted",
+      "bg": "--intent-stripe",
+      "min": 4.5,
+      "use": "today's pages: supporting text on the signage ground"
+    },
+    {
+      "fg": "--intent-stripe",
+      "bg": "--intent-accent",
+      "min": 4.5,
+      "use": "today's pages: primary button label"
+    },
+    {
+      "fg": "--intent-stripe",
+      "bg": "--intent-accent-lo",
+      "min": 4.5,
+      "use": "today's pages: primary button label, pressed"
+    },
+    {
+      "fg": "--intent-ink",
+      "bg": "--intent-sign",
+      "min": 4.5,
+      "use": "today's pages: footer text"
+    },
+    {
+      "fg": "--intent-stripe",
+      "bg": "--intent-sign",
+      "min": 4.5,
+      "use": "today's pages: footer headings and links"
+    },
+    {
+      "fg": "--sign-muted-on-black",
+      "bg": "--sign-black",
+      "min": 4.5,
+      "use": "today's pages: footer links at rest"
+    },
+    {
+      "fg": "--intent-accent-hi",
+      "bg": "--intent-ink",
+      "min": 3,
+      "use": "today's pages: focus ring on the page ground"
+    },
+    {
+      "fg": "--intent-accent-hi",
+      "bg": "--intent-stripe",
+      "min": 3,
+      "use": "today's pages: focus ring on the signage ground"
+    },
+    {
+      "surface": "night",
+      "fg": "--text-primary",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "body text"
+    },
+    {
+      "surface": "night",
+      "fg": "--text-primary",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "body text on raised night"
+    },
+    {
+      "surface": "night",
+      "fg": "--text-secondary",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "secondary text"
+    },
+    {
+      "surface": "night",
+      "fg": "--text-secondary",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "secondary text on raised night"
+    },
+    {
+      "surface": "night",
+      "fg": "--text-muted",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "supporting text"
+    },
+    {
+      "surface": "night",
+      "fg": "--text-muted",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "supporting text on raised night"
+    },
+    {
+      "surface": "night",
+      "fg": "--accent",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "accent text and marks"
+    },
+    {
+      "surface": "night",
+      "fg": "--accent",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "accent text and marks on raised night"
+    },
+    {
+      "surface": "night",
+      "fg": "--action-primary-fg",
+      "bg": "--action-primary-bg",
+      "min": 4.5,
+      "use": "primary button label"
+    },
+    {
+      "surface": "night",
+      "fg": "--action-primary-fg",
+      "bg": "--action-primary-bg-hover",
+      "min": 4.5,
+      "use": "primary button label, hover"
+    },
+    {
+      "surface": "night",
+      "fg": "--action-primary-fg",
+      "bg": "--action-primary-bg-active",
+      "min": 4.5,
+      "use": "primary button label, pressed"
+    },
+    {
+      "surface": "night",
+      "fg": "--action-primary-fg-disabled",
+      "bg": "--action-primary-bg-disabled",
+      "min": 4.5,
+      "use": "disabled button label, which carries a message while a form sends"
+    },
+    {
+      "surface": "night",
+      "fg": "--action-primary-bg",
+      "bg": "--surface-page",
+      "min": 3,
+      "use": "primary button against its ground"
+    },
+    {
+      "surface": "night",
+      "fg": "--action-secondary-fg",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "outlined button label"
+    },
+    {
+      "surface": "night",
+      "fg": "--action-secondary-border",
+      "bg": "--surface-page",
+      "min": 3,
+      "use": "outlined button edge"
+    },
+    {
+      "surface": "night",
+      "fg": "--action-secondary-fg-hover",
+      "bg": "--action-secondary-bg-hover",
+      "min": 4.5,
+      "use": "outlined button label, hover"
+    },
+    {
+      "surface": "night",
+      "fg": "--border",
+      "bg": "--surface-page",
+      "min": 3,
+      "use": "control boundary"
+    },
+    {
+      "surface": "night",
+      "fg": "--border",
+      "bg": "--surface-raised",
+      "min": 3,
+      "use": "control boundary on raised night"
+    },
+    {
+      "surface": "night",
+      "fg": "--link",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "link"
+    },
+    {
+      "surface": "night",
+      "fg": "--link",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "link on raised night"
+    },
+    {
+      "surface": "night",
+      "fg": "--link-hover",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "link, hover"
+    },
+    {
+      "surface": "night",
+      "fg": "--nav-fg",
+      "bg": "--nav-bg",
+      "min": 4.5,
+      "use": "navigation text"
+    },
+    {
+      "surface": "night",
+      "fg": "--focus-ring",
+      "bg": "--surface-page",
+      "min": 3,
+      "use": "focus ring"
+    },
+    {
+      "surface": "night",
+      "fg": "--focus-ring",
+      "bg": "--surface-raised",
+      "min": 3,
+      "use": "focus ring on raised night"
+    },
+    {
+      "surface": "night",
+      "fg": "--status-success",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "success message"
+    },
+    {
+      "surface": "night",
+      "fg": "--status-warning",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "warning message"
+    },
+    {
+      "surface": "night",
+      "fg": "--status-error",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "error message"
+    },
+    {
+      "surface": "night",
+      "fg": "--status-success",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "success message on raised night"
+    },
+    {
+      "surface": "night",
+      "fg": "--status-warning",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "warning message on raised night"
+    },
+    {
+      "surface": "night",
+      "fg": "--status-error",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "error message on raised night"
+    },
+    {
+      "surface": "paper",
+      "fg": "--text-primary",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "body text"
+    },
+    {
+      "surface": "paper",
+      "fg": "--text-primary",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "body text on white cards"
+    },
+    {
+      "surface": "paper",
+      "fg": "--text-secondary",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "secondary text"
+    },
+    {
+      "surface": "paper",
+      "fg": "--text-secondary",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "secondary text on white cards"
+    },
+    {
+      "surface": "paper",
+      "fg": "--text-muted",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "supporting text"
+    },
+    {
+      "surface": "paper",
+      "fg": "--text-muted",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "supporting text on white cards"
+    },
+    {
+      "surface": "paper",
+      "fg": "--accent",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "accent text and marks"
+    },
+    {
+      "surface": "paper",
+      "fg": "--accent",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "accent text and marks on white cards"
+    },
+    {
+      "surface": "paper",
+      "fg": "--action-primary-fg",
+      "bg": "--action-primary-bg",
+      "min": 4.5,
+      "use": "primary button label"
+    },
+    {
+      "surface": "paper",
+      "fg": "--action-primary-fg",
+      "bg": "--action-primary-bg-hover",
+      "min": 4.5,
+      "use": "primary button label, hover"
+    },
+    {
+      "surface": "paper",
+      "fg": "--action-primary-fg",
+      "bg": "--action-primary-bg-active",
+      "min": 4.5,
+      "use": "primary button label, pressed"
+    },
+    {
+      "surface": "paper",
+      "fg": "--action-primary-fg-disabled",
+      "bg": "--action-primary-bg-disabled",
+      "min": 4.5,
+      "use": "disabled button label, which carries a message while a form sends"
+    },
+    {
+      "surface": "paper",
+      "fg": "--action-primary-bg",
+      "bg": "--surface-page",
+      "min": 3,
+      "use": "primary button against its ground"
+    },
+    {
+      "surface": "paper",
+      "fg": "--action-secondary-fg",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "outlined button label"
+    },
+    {
+      "surface": "paper",
+      "fg": "--action-secondary-border",
+      "bg": "--surface-page",
+      "min": 3,
+      "use": "outlined button edge"
+    },
+    {
+      "surface": "paper",
+      "fg": "--action-secondary-fg-hover",
+      "bg": "--action-secondary-bg-hover",
+      "min": 4.5,
+      "use": "outlined button label, hover"
+    },
+    {
+      "surface": "paper",
+      "fg": "--border",
+      "bg": "--surface-page",
+      "min": 3,
+      "use": "control boundary"
+    },
+    {
+      "surface": "paper",
+      "fg": "--border",
+      "bg": "--surface-raised",
+      "min": 3,
+      "use": "control boundary on white cards"
+    },
+    {
+      "surface": "paper",
+      "fg": "--link",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "link"
+    },
+    {
+      "surface": "paper",
+      "fg": "--link",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "link on white cards"
+    },
+    {
+      "surface": "paper",
+      "fg": "--link-hover",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "link, hover"
+    },
+    {
+      "surface": "paper",
+      "fg": "--nav-fg",
+      "bg": "--nav-bg",
+      "min": 4.5,
+      "use": "navigation text"
+    },
+    {
+      "surface": "paper",
+      "fg": "--focus-ring",
+      "bg": "--surface-page",
+      "min": 3,
+      "use": "focus ring"
+    },
+    {
+      "surface": "paper",
+      "fg": "--focus-ring",
+      "bg": "--surface-raised",
+      "min": 3,
+      "use": "focus ring on white cards"
+    },
+    {
+      "surface": "paper",
+      "fg": "--status-success",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "success message"
+    },
+    {
+      "surface": "paper",
+      "fg": "--status-warning",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "warning message"
+    },
+    {
+      "surface": "paper",
+      "fg": "--status-error",
+      "bg": "--surface-page",
+      "min": 4.5,
+      "use": "error message"
+    },
+    {
+      "surface": "paper",
+      "fg": "--status-success",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "success message on white cards"
+    },
+    {
+      "surface": "paper",
+      "fg": "--status-warning",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "warning message on white cards"
+    },
+    {
+      "surface": "paper",
+      "fg": "--status-error",
+      "bg": "--surface-raised",
+      "min": 4.5,
+      "use": "error message on white cards"
+    }
   ]
 }

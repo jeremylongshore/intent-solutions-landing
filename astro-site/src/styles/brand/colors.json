@@ -1,0 +1,26 @@
+{
+  "schema": "intent-brand-colors.v2",
+  "name": "Night & Gold",
+  "decided": "2026-12-01, brand lead on the owner's delegation; taken from the Omarchy bluegold palette; supersedes road-stripe (2026-11-28)",
+  "colors": [
+    {"name": "Night", "hex": "#102733", "rgb": [16, 39, 51], "use": "header, hero and closing blocks, footer, main text on light grounds, logo on light grounds"},
+    {"name": "Gold", "hex": "#E1A51D", "rgb": [225, 165, 29], "use": "logo on dark grounds, primary buttons, highlights; never text on light grounds"},
+    {"name": "Blue", "hex": "#0A5F89", "rgb": [10, 95, 137], "use": "links and secondary emphasis on light grounds"},
+    {"name": "Paper", "hex": "#F2F7F9", "rgb": [242, 247, 249], "use": "page ground"},
+    {"name": "White", "hex": "#FFFFFF", "rgb": [255, 255, 255], "use": "cards"},
+    {"name": "Muted", "hex": "#36515E", "rgb": [54, 81, 94], "use": "supporting copy on light grounds"},
+    {"name": "Muted on night", "hex": "#9EB3BD", "rgb": [158, 179, 189], "use": "supporting copy on night"}
+  ],
+  "contrast": {
+    "paper_on_night": 14.3,
+    "gold_on_night": 7.1,
+    "blue_on_paper": 6.5,
+    "muted_on_paper": 7.8,
+    "muted_on_night": 7.1,
+    "gold_on_paper": 2.0
+  },
+  "rules": [
+    "Gold sits on night; never gold text or thin gold lines on paper or white.",
+    "Logo: gold on night or dark footage, night on paper, white or light footage."
+  ]
+}

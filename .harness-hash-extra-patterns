@@ -19,6 +19,9 @@ astro-site/scripts/ratchet.mjs
 astro-site/scripts/lint-tokens.mjs
 astro-site/scripts/lint-css.mjs
 astro-site/scripts/check-contrast.mjs
+astro-site/scripts/check-brand-kit.mjs
+astro-site/scripts/design-md.mjs
+astro-site/scripts/lib/*.mjs
 astro-site/scripts/check-baselines.mjs
 astro-site/scripts/selftest-check-baselines.sh
 astro-site/scripts/qa-container.sh
@@ -30,6 +33,10 @@ astro-site/package.json
 astro-site/package-lock.json
 astro-site/tests/perf/package.json
 astro-site/tests/perf/package-lock.json
+
+# The brand kit copy and the record of where it came from
+astro-site/src/styles/brand/colors.json
+astro-site/src/styles/brand/KIT-SOURCE.json
 
 # This list, and the verifier that reads it
 .harness-hash-extra-patterns

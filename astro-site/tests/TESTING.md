@@ -16,7 +16,7 @@ Commands run from `astro-site/` unless a line says otherwise. Build first: `npm 
 
 | Command | What it runs | Needs |
 |---|---|---|
-| `npm run qa:static` | CSS validity, raw-colour ratchet, contrast matrix, and the self-test of the baseline guard | Node |
+| `npm run qa:static` | CSS validity, raw-colour ratchet, contrast matrix, brand-kit check, `DESIGN.md` token-table drift check, and the self-test of the baseline guard | Node |
 | `npm test` | Every browser check, in the pinned container | Docker |
 | `npm run test:journeys` / `test:a11y` / `test:responsive` / `test:visual` | One folder of browser checks | Docker |
 | `npm run ratchet` | After a full `npm test`: every expected cell was measured and examined something, every screenshot was compared, no baseline is looser than reality. `--update` writes nothing unless all of that holds | A finished `npm test` |
@@ -94,7 +94,9 @@ must not present it as a device test.
 | Journeys | Every journey passes in every project it applies to. The desktop navigation journey does not run on the emulated iPhone; the phone-menu and phone-action journeys run everywhere at phone width |
 | Console and network | No `console.error`, uncaught exception, failed request or 4xx/5xx on a local URL, on any page any test opens |
 | External hosts | Only `fonts.googleapis.com`, `fonts.gstatic.com`, `analytics.intentsolutions.io` |
-| Contrast matrix | Every pair in `tests/contrast/pairs.json` at or above its minimum: 4.5 for text, 3 for large text, focus rings and control boundaries. Ratios are truncated, never rounded up. A token in the matrix declared twice with different values is an error, not a guess |
+| Contrast matrix | Every pair in `tests/contrast/pairs.json` at or above its minimum: 4.5 for text, 3 for large text, focus rings and control boundaries. 97 pairs in three scopes: the default a page gets today (the semantic tokens, and the legacy `--intent-*` aliases today's pages actually read), `night` and `paper`. A token is resolved the way the cascade does it: one declared on a surface resolves there, one a surface only inherits arrives with the default's values. Ratios are truncated, never rounded up. A token in the matrix that is declared twice in one scope with different values, or anywhere other than `:root` and the surfaces (a class, a media query), is an error, not a guess |
+| Brand kit | `src/styles/brand/colors.json` hashes to the value recorded from the kit's own manifest, and every colour in it is a `--kit-*` primitive in `tokens.css` with exactly that value, declared once and nowhere else (`npm run check:brand-kit`). A kit value is copied, never retyped |
+| Design constitution | The token table in `DESIGN.md` is the one generated from `tokens.css`, and every surface defines the whole semantic set (`npm run design:table`) |
 | Tokens | No `var(--token)` read without a fallback that is defined nowhere |
 | CSS | Every stylesheet under `src/` and every `<style>` block in an Astro file there parses, and the lint configuration is valid. `stylelint-disable` comments are ignored |
 | Screenshots | Each within 0.1% differing pixels of its baseline (`maxDiffPixelRatio: 0.001`). `VISUAL_STRICT=1` adds an exact comparison; see the release matrix below |
@@ -117,7 +119,7 @@ A baseline looser than reality also fails, until it is lowered and committed
 | Focus not obscured | `tests/baselines/focus-obscured.json` | 8 of 160 stops | Tab stops covered by other content or left off screen, tested at the centre of the element's first line |
 | Overflow | `tests/baselines/overflow.json` | 0 | Elements extending past the viewport outside a scroll or clip container, fixed elements included. Empty, so any overflow fails |
 | Gold area | `tests/baselines/gold-area.json` | Home 73.9% and 73.6%; About 68.1% and 80.3%; other key routes 6.5% to 7.8% | Tenths of a percent of the first screen in the yellow-gold hue family, per key route at 390 and 1440 |
-| Raw colours | `tests/baselines/raw-colours.json` | 146 in 9 files | `#hex`, and a colour function (`rgb()`, `hsl()`, `oklch()` and the like) with literal channels, per file. `rgb(var(--token))` is token usage and is not counted. In a token file, only ordinary rules are counted, not the token declarations |
+| Raw colours | `tests/baselines/raw-colours.json` | 86 in 5 files, all in the diagram generators and the Big Brain stylesheet (146 in 9 before the token file) | `#hex`, and a colour function (`rgb()`, `hsl()`, `oklch()` and the like) with literal channels, per file. `rgb(var(--token))` is token usage and is not counted. In a token file, only ordinary rules are counted, not the token declarations |
 | CSS defects | `tests/baselines/css-lint.json` | 10 | Stylelint recommended-rule findings, per file and rule |
 
 A count may fall without ceremony. A count that rises, or a key or file that is new, is debt

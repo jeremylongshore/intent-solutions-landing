@@ -80,11 +80,11 @@ export default function Footer() {
       <style>{`
         .site-footer {
           /* The footer is the one black sign on the page: its tokens are re-pointed here only. */
-          --intent-text: #FFFFFF;
-          --intent-muted: #C9C6BC;
-          --intent-brand: #FFFFFF;
+          --intent-text: var(--stripe-white);
+          --intent-muted: var(--sign-muted-on-black);
+          --intent-brand: var(--stripe-white);
           --intent-accent-hi: var(--intent-stripe);
-          --intent-line-soft: rgb(255 255 255 / 0.16);
+          --intent-line-soft: var(--stripe-white-16);
           padding: 4.5rem 1.25rem 2rem;
           background: var(--intent-sign);
           color: var(--intent-text);

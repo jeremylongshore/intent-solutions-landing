@@ -12,54 +12,55 @@
 /* Hallmark · reworded "Claude Partner Network, Select tier" to "Select Services Partner in the Claude Partner Network" and replaced the quiet practice link with two doors under the hero actions · CPN journey review 055; sloplint re-run 2026-11-07 gives the same 0 FAIL, 1 REFLEX (38iii, waived), 3 WARN as before the change */
 /* Hallmark · answered F15 · the column gaps belong to the kept layout of each homepage section; a polish prints them and a full redesign would settle them */
 @import "tailwindcss";
+@import "./tokens.css";
 
 /* Intent Solutions IO - Road-stripe theme.
-   Every colour and font on the master site goes through a token below
+   Every colour on the master site is defined in tokens.css; fonts stay here
    (brand contract 000-docs/084, 2026-11-28 amendment: Overpass, white page,
    sign black type, stripe yellow signage). Token names are historical: "ink"
    is the page ground and "text" the type, whatever their values. */
 :root {
   /* Signage */
-  --intent-stripe: #FFC21A;       /* road-stripe yellow: header, hero, closing block, highlights */
-  --intent-stripe-hi: #FFD24D;
-  --intent-sign: #151513;         /* sign black */
+  --intent-stripe: var(--stripe-yellow);       /* road-stripe yellow: header, hero, closing block, highlights */
+  --intent-stripe-hi: var(--stripe-yellow-hi);
+  --intent-sign: var(--sign-black);         /* sign black */
 
   /* Surfaces, page ground first */
-  --intent-ink-deep: #F6F4EE;
-  --intent-ink: #FFFFFF;          /* page ground */
-  --intent-surface: #F6F4EE;      /* concrete panel */
-  --intent-surface-2: #EFECE4;
-  --intent-surface-3: #E4E0D5;
-  --intent-ink-98: rgb(255 255 255 / 0.98);
-  --intent-ink-94: rgb(255 255 255 / 0.94);
-  --intent-ink-88: rgb(255 255 255 / 0.88);
-  --intent-ink-62: rgb(255 255 255 / 0.62);
-  --intent-ink-56: rgb(255 255 255 / 0.56);
+  --intent-ink-deep: var(--concrete);
+  --intent-ink: var(--surface-page);          /* page ground */
+  --intent-surface: var(--concrete);      /* concrete panel */
+  --intent-surface-2: var(--surface-raised);
+  --intent-surface-3: var(--surface-inset);
+  --intent-ink-98: var(--stripe-white-98);
+  --intent-ink-94: var(--stripe-white-94);
+  --intent-ink-88: var(--stripe-white-88);
+  --intent-ink-62: var(--stripe-white-62);
+  --intent-ink-56: var(--stripe-white-56);
 
   /* Lines */
-  --intent-line: #D3CEC2;         /* quiet divider */
-  --intent-line-strong: #151513;  /* sign rule */
-  --intent-line-soft: rgb(21 21 19 / 0.16);
-  --intent-line-faint: rgb(21 21 19 / 0.08);
-  --intent-shadow: rgb(21 21 19 / 0.08);
+  --intent-line: var(--border);         /* quiet divider */
+  --intent-line-strong: var(--border-strong);  /* sign rule */
+  --intent-line-soft: var(--divider);
+  --intent-line-faint: var(--sign-black-08);
+  --intent-shadow: var(--sign-black-08);
 
   /* Text */
-  --intent-text: #151513;
-  --intent-text-100: #1C1C1A;
-  --intent-text-200: #262624;
-  --intent-text-2: #302F2B;
-  --intent-muted: #4F4D46;        /* 8.5:1 on white, 5.2:1 on stripe yellow */
-  --intent-faint: #6B685F;        /* 5.6:1 on white */
+  --intent-text: var(--text-primary);
+  --intent-text-100: var(--ink-100);
+  --intent-text-200: var(--ink-200);
+  --intent-text-2: var(--text-secondary);
+  --intent-muted: var(--text-muted);        /* 8.5:1 on white, 5.2:1 on stripe yellow */
+  --intent-faint: var(--ink-faint);        /* 5.6:1 on white */
 
   /* Action: sign black buttons with stripe-yellow labels */
-  --intent-brand: #151513;        /* wordmark */
-  --intent-accent: #151513;       /* primary action ground */
-  --intent-accent-hi: #000000;    /* hover, focus ring */
-  --intent-accent-lo: #33322E;    /* pressed */
-  --intent-accent-soft: rgb(21 21 19 / 0.45);
-  --intent-accent-ghost: rgb(255 194 26 / 0.55);
+  --intent-brand: var(--sign-black);        /* wordmark */
+  --intent-accent: var(--action-primary-bg);       /* primary action ground */
+  --intent-accent-hi: var(--focus-ring);    /* hover, focus ring */
+  --intent-accent-lo: var(--action-primary-bg-active);    /* pressed */
+  --intent-accent-soft: var(--sign-black-45);
+  --intent-accent-ghost: var(--stripe-yellow-55);
 
-  --color-feedback-error: 179 38 30;
+  --color-feedback-error: var(--ch-signal-red);
 
   /* Faces */
   --font-body: 'Overpass', system-ui, sans-serif;
@@ -74,25 +75,25 @@ html { scroll-padding-top: 5rem; }
 
 @layer theme {
   :root {
-    /* Channel tokens, for rgb(var(--x) / alpha) */
-    --color-bg-primary: 255 255 255;
-    --color-bg-secondary: 239 236 228;
-    --color-bg-tertiary: 246 244 238;
+    /* Channel tokens, for rgb(var(--x) / alpha); the values are the --ch-* primitives in tokens.css */
+    --color-bg-primary: var(--ch-stripe-white);
+    --color-bg-secondary: var(--ch-concrete-2);
+    --color-bg-tertiary: var(--ch-concrete);
 
-    --color-text-primary: 21 21 19;
-    --color-text-secondary: 79 77 70;
-    --color-text-tertiary: 48 47 43;
+    --color-text-primary: var(--ch-sign-black);
+    --color-text-secondary: var(--ch-ink-muted);
+    --color-text-tertiary: var(--ch-ink-2);
 
-    --color-accent-primary: 21 21 19;
-    --color-accent-hover: 0 0 0;
+    --color-accent-primary: var(--ch-sign-black);
+    --color-accent-hover: var(--ch-pure-black);
 
     /* Historical names: these now carry the sign-black action colour */
-    --color-orange: 21 21 19;
-    --color-orange-hover: 0 0 0;
-    --color-orange-dim: 51 50 46;
+    --color-orange: var(--ch-sign-black);
+    --color-orange-hover: var(--ch-pure-black);
+    --color-orange-dim: var(--ch-ink-pressed);
 
-    --color-border: 211 206 194;
-    --color-border-subtle: 21 21 19 / 0.16;
+    --color-border: var(--ch-concrete-line);
+    --color-border-subtle: var(--ch-sign-black-16);
   }
 }
 

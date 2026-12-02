@@ -29,9 +29,11 @@
     "lint:tokens": "node scripts/lint-tokens.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:baselines": "node scripts/check-baselines.mjs",
-    "qa:static": "npm run lint:css && npm run lint:tokens && npm run check:contrast && npm run selftest:baselines",
+    "qa:static": "npm run lint:css && npm run lint:tokens && npm run check:contrast && npm run check:brand-kit && npm run design:table && npm run selftest:baselines",
     "perf": "bash scripts/perf.sh",
-    "selftest:baselines": "bash scripts/selftest-check-baselines.sh"
+    "selftest:baselines": "bash scripts/selftest-check-baselines.sh",
+    "check:brand-kit": "node scripts/check-brand-kit.mjs",
+    "design:table": "node scripts/design-md.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.0",

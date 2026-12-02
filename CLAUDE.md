@@ -90,7 +90,7 @@ Pages are static Astro files; interactive sections use React islands with `clien
 - **Pages**: `src/pages/*.astro` — File-based routing, static content
 - **Layout**: `src/layouts/Layout.astro` — SEO (astro-seo), Organization + WebSite JSON-LD, Umami analytics, `noindex` prop for utility pages
 - **React Islands**: `src/components/*.tsx` — the contact form and footer; no animation libraries (removed with the unreachable components on 2026-10-24)
-- **Styles**: `src/styles/global.css` — Tailwind 4 + the colour and font tokens (road-stripe values today; see Design System)
+- **Styles**: `src/styles/tokens.css` (all colour; see `DESIGN.md`) and `src/styles/global.css` (Tailwind 4, fonts, shared classes)
 
 ### SEO posture (pinned 2026-05-25, see `000-docs/079-OD-AUDT`)
 
@@ -146,7 +146,7 @@ The legacy `astro-site/functions/` Cloud Functions directory was removed on 2026
 
 ## Design System
 
-Tokens are in `src/styles/global.css`. Every colour and font goes through a token in its `:root` block (`--intent-*`, `--font-body`, `--font-display`); do not write literal hex/rgb or `font-family` values in pages or components. `npm run lint:tokens` fails a new literal. Its first lines are the Hallmark check stamp (waivers, rewordings and dismissals on the record); keep them current when the homepage changes and re-run `node ~/.claude/skills/hallmark/scripts/sloplint.mjs` with `--render` where the skill is installed.
+**Read `DESIGN.md` (repository root) before touching colour.** Every colour comes from `src/styles/tokens.css`, in three tiers: primitives (the only place a literal may appear), semantic tokens (`--surface-page`, `--text-primary`, `--action-primary-bg` and the rest), and two surface modes (`data-surface="night"` and `"paper"`). New code reads the semantic tokens. The older `--intent-*` and `--color-*` names in `global.css` are aliases onto the same values, kept until no component reads them. Fonts stay in `global.css` (`--font-body`, `--font-display`). Do not write literal hex/rgb or `font-family` values in pages or components; `npm run lint:tokens` fails a new literal, and `npm run check:contrast` must list any new text-on-surface pair. Its first lines are the Hallmark check stamp (waivers, rewordings and dismissals on the record); keep them current when the homepage changes and re-run `node ~/.claude/skills/hallmark/scripts/sloplint.mjs` with `--render` where the skill is installed.
 
 
 | Class | Purpose |
@@ -159,7 +159,7 @@ Tokens are in `src/styles/global.css`. Every colour and font goes through a toke
 | `text-h1` | Heading size with tight tracking |
 | `transition-smooth` | Cubic-bezier transitions |
 
-Identity in the code today: road-stripe (the 2026-11-28 amendment to `000-docs/084`): stripe yellow `#FFC21A` on the nav, hero and closing band, sign black type, white page, Overpass throughout. **Night & Gold (night `#102733`, gold as an accent) was decided on 2026-12-01 and is not in this repository yet**; the move is tracked in issue #110, and `000-docs/093` records the state it starts from. `084` is the brand rule of record; where it and this paragraph disagree, `084` wins. The contact form is a React island; core company and directory content is static Astro. Legacy animation libraries and components are not visual authority for current pages.
+Identity on screen today: road-stripe (the 2026-11-28 amendment to `000-docs/084`): stripe yellow `#FFC21A` on the nav, hero and closing band, sign black type, white page, Overpass throughout. **Night & Gold (night `#102733`, gold as an accent) was decided on 2026-12-01. Its values are in `tokens.css` as the two surface modes, and no element declares a surface yet**; the move is tracked in issue #110, and `000-docs/093` records the state it starts from. `084` is the brand rule of record; where it and this paragraph disagree, `084` wins. The contact form is a React island; core company and directory content is static Astro. Legacy animation libraries and components are not visual authority for current pages.
 
 ## Key Pages
 
