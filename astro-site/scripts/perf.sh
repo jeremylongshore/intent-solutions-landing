@@ -7,8 +7,8 @@
 # production build never installs it.
 #
 # Unlike the browser checks, Lighthouse loads the page as a visitor would: it
-# makes the live requests to Google Fonts and the analytics host, so page
-# weight and timings include their responses.
+# makes the live request to the analytics host, so page weight and timings
+# include its response. Fonts are served by the site itself.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

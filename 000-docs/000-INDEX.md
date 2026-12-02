@@ -6,6 +6,8 @@
 - [094: Design QA tool evaluation](094-RA-ANLY-design-qa-tool-evaluation.md) (tools adopted and declined, checked live 2026-12-02)
 - [095: Design engineering practice](095-OD-STND-design-engineering-practice.md) (how a visual change is proposed, checked and released; the agent registry)
 - [096: Night & Gold design research](096-RA-ANLY-night-and-gold-design-research.md) (principles to take and refuse, brand findings, accessibility inputs for the palette)
+- [097: Visual direction decision](097-AT-DECR-visual-direction-decision.md) (three working builds, blind review, the choice of night-led Night & Gold, the disagreements verbatim)
+- [098: Direction reviews, as recorded](098-RA-ANLY-direction-reviews-as-recorded.md) (evidence appendix to 097: each review and the author's withheld rationale)
 
 ## October 2026 rendering and indexing repairs
 

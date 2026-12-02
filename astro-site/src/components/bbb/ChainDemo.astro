@@ -29,7 +29,14 @@ const records = [
             <textarea rows="1" data-text autocomplete="off" spellcheck="false">{r.text}</textarea>
           </label>
           <span class="bbb-receipt__hash" data-hash aria-label={`Receipt ${r.seq} hash`}>computing</span>
-          <span class="bbb-receipt__status" data-status>intact</span>
+          {/* State is told by a mark and a word, not by colour alone: a check for intact, a dot
+              for edited, a cross for broken. Only the mark for the row's state shows. */}
+          <span class="bbb-receipt__status">
+            <svg class="bbb-mark bbb-mark--ok" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <svg class="bbb-mark bbb-mark--edited" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4" fill="currentColor" /></svg>
+            <svg class="bbb-mark bbb-mark--broken" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+            <span data-status>intact</span>
+          </span>
         </li>
       ))}
     </ol>
@@ -39,7 +46,14 @@ const records = [
       <button type="button" class="bbb-btn bbb-btn--quiet" data-anchor>Check the anchor</button>
       <button type="button" class="bbb-btn bbb-btn--quiet" data-reset>Reset</button>
     </div>
-    <p class="bbb-chain__result" role="status" aria-live="polite" data-result>Chain loaded. Edit any receipt, then verify.</p>
+    {/* The result carries a mark for its tone too: a check when verified, a cross when caught,
+        an "i" for information. */}
+    <p class="bbb-chain__result" role="status" aria-live="polite" data-result>
+      <svg class="bbb-mark bbb-mark--ok" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <svg class="bbb-mark bbb-mark--broken" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+      <svg class="bbb-mark bbb-mark--info" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 7.2v4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><circle cx="8" cy="4.9" r="1" fill="currentColor" /></svg>
+      <span data-result-text>Chain loaded. Edit any receipt, then verify.</span>
+    </p>
   </div>
 </div>
 
@@ -54,6 +68,7 @@ const records = [
     if (!window.crypto?.subtle) return;
     const rows = [...root.querySelectorAll<HTMLElement>('[data-receipt]')];
     const result = root.querySelector<HTMLElement>('[data-result]')!;
+    const resultText = root.querySelector<HTMLElement>('[data-result-text]')!;
     const originals = rows.map((row) => row.querySelector<HTMLTextAreaElement>('[data-text]')!.value);
     let chain: Receipt[] = [];
     let anchor = '';
@@ -67,7 +82,7 @@ const records = [
           state === 'broken' ? 'broken' : state === 'edited' ? 'edited' : 'intact';
       });
     };
-    const say = (text: string, tone: 'ok' | 'bad' | 'info') => { result.textContent = text; result.dataset.tone = tone; };
+    const say = (text: string, tone: 'ok' | 'bad' | 'info') => { resultText.textContent = text; result.dataset.tone = tone; };
 
     const build = async () => {
       chain = [];

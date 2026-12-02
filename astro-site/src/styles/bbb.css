@@ -8,6 +8,27 @@
 /* Impeccable · finish-review: degraded inline reviewer · fix · 8 material fixes · verdict pass 7 resolved 1 partial, then resolved (team-mode qualifier added on overview and install) */
 /* Hallmark · dismissed 58 · every window carries about 35 words of the estate bar, master nav and product bar that brand contract 084 keeps on each page; the page's own copy stays near 60 words a screen on all five routes */
 
+/* Colour roles. Declared on every surface element (not :root) so each var() resolves against that
+   surface's Tier 2 values; a declaration on :root or on the non-surface .bbb wrapper would freeze
+   the default values. */
+[data-surface] {
+  --bbb-paper: var(--surface-page);
+  --bbb-paper-2: var(--surface-raised);
+  --bbb-paper-3: var(--surface-inset);
+  --bbb-ink: var(--text-primary);
+  --bbb-ink-2: var(--text-secondary);
+  --bbb-muted: var(--text-muted);
+  --bbb-rule-color: var(--divider);
+  --bbb-rule-soft: var(--divider);
+  --bbb-accent: var(--action-primary-bg);
+  --bbb-accent-hi: var(--action-primary-bg-hover);
+  --bbb-accent-lo: var(--action-primary-bg-active);
+  --bbb-accent-ink: var(--action-primary-fg);
+  --bbb-focus: var(--focus-ring);
+  --bbb-ok: var(--status-success);
+  --bbb-bad: var(--status-error);
+}
+
 :root {
   --bbb-space-3xs: 2px; --bbb-space-2xs: 4px; --bbb-space-xs: 8px; --bbb-space-sm: 12px; --bbb-space-md: 16px;
   --bbb-space-lg: 24px; --bbb-space-xl: 40px; --bbb-space-2xl: 64px; --bbb-space-3xl: 96px; --bbb-space-4xl: 144px;
@@ -15,32 +36,16 @@
   --bbb-text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
   --bbb-text-section: clamp(2.25rem, 2.5vw + 1rem, 3.25rem);
   --bbb-text-display: clamp(2.75rem, 4.2vw + 1rem, 4.75rem);
-  --bbb-container: 72rem; --bbb-gutter: 1rem; --bbb-gap: 32px;
+  --bbb-container: 72rem; --bbb-gutter: 1.25rem; --bbb-gap: 32px;
   --bbb-section: 128px; --bbb-section-l: 160px;
   --bbb-radius: 8px; --bbb-radius-sm: 6px; --bbb-rule: 1px;
   --bbb-ease-out: cubic-bezier(0.16, 1, 0.3, 1); --bbb-dur-micro: 120ms; --bbb-dur-short: 220ms;
-  --bbb-paper: var(--intent-ink);
-  --bbb-paper-2: var(--intent-surface);
-  --bbb-paper-3: var(--intent-surface-2);
-  --bbb-ink: var(--intent-text);
-  --bbb-ink-2: var(--intent-text-2);
-  --bbb-muted: var(--intent-muted);
-  --bbb-rule-color: var(--intent-line);
-  --bbb-rule-soft: var(--intent-surface-3);
-  --bbb-accent: var(--intent-accent);
-  --bbb-accent-hi: var(--intent-accent-hi);
-  --bbb-accent-lo: var(--intent-accent-lo);
-  --bbb-accent-ink: var(--intent-ink);
-  --bbb-focus: var(--intent-accent-hi);
-  --bbb-ok: oklch(78% 0.13 160);
-  --bbb-bad: oklch(72% 0.16 25);
   --bbb-font-display: var(--font-display);
   --bbb-font-body: var(--font-body);
   --bbb-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 
-.bbb { background: var(--bbb-paper); color: var(--bbb-ink); font-family: var(--bbb-font-body); font-size: var(--bbb-text-md); line-height: 1.6; }
-.bbb :focus-visible { outline: 3px solid var(--bbb-focus); outline-offset: 3px; }
+.bbb { color: var(--bbb-ink); font-family: var(--bbb-font-body); font-size: var(--bbb-text-md); line-height: 1.6; }
 .bbb h1, .bbb h2, .bbb h3 { font-family: var(--bbb-font-display); font-weight: 700; color: var(--bbb-ink); margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-synthesis: none; }
 .bbb h1 { font-size: var(--bbb-text-display); line-height: 1.02; letter-spacing: -0.03em; max-width: 14ch; }
 .bbb h2 { font-size: var(--bbb-text-section); line-height: 1.06; letter-spacing: -0.025em; max-width: 20ch; }
@@ -64,8 +69,10 @@
 /* Closed content keeps a layout box in some engines; hide it explicitly. */
 .bbb-details:not([open]) > :not(summary) { display: none; }
 /* :where keeps the base link rule at zero extra specificity so component rules always win. */
-.bbb :where(a:not(.bbb-btn):not(.bbb-beta)) { color: var(--bbb-accent-hi); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.bbb :where(a:not(.bbb-btn):not(.bbb-beta)):hover { color: var(--bbb-ink); }
+.bbb :where(a:not(.bbb-btn):not(.bbb-beta)) { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.bbb :where(a:not(.bbb-btn):not(.bbb-beta)):hover { color: var(--link-hover); }
+/* Standalone small links get a 44px hit area without changing their text size. */
+.bbb .bbb-caption a, .bbb-table td a, .bbb li > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
 .bbb code, .bbb pre, .bbb .mono { font-family: var(--bbb-font-mono); }
 .bbb code { font-size: 0.9em; color: var(--bbb-ink-2); }
 .bbb .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -74,37 +81,33 @@
 .bbb-container { width: min(var(--bbb-container), calc(100% - 2 * var(--bbb-gutter))); margin-inline: auto; box-sizing: border-box; }
 .bbb-section { padding-block: var(--bbb-section); }
 .bbb-section--tight { padding-block: var(--bbb-space-3xl); }
-.bbb-section--band { background: var(--bbb-paper-2); border-block: var(--bbb-rule) solid var(--bbb-rule-soft); padding-block: var(--bbb-section-l); }
+/* Sections part by the full-width rule in global.css; a band only takes more room. */
+.bbb-section--band { padding-block: var(--bbb-section-l); }
 .bbb-head { display: grid; gap: var(--bbb-space-md); margin-bottom: var(--bbb-space-2xl); }
 .bbb-head p { color: var(--bbb-muted); font-size: var(--bbb-text-lead); max-width: 52ch; }
 .bbb-lead { font-size: var(--bbb-text-lead); color: var(--bbb-ink-2); max-width: 44ch; }
 .bbb-prose { max-width: 68ch; display: grid; gap: var(--bbb-space-md); color: var(--bbb-ink-2); }
 
 /* Product bar: the product beside the master nav, never sticky (the master nav already is). */
-.bbb-bar { border-bottom: var(--bbb-rule) solid var(--bbb-rule-soft); background: var(--bbb-paper); }
+.bbb-bar { border-bottom: var(--bbb-rule) solid var(--bbb-rule-soft); }
 .bbb-bar__inner { display: flex; align-items: center; gap: var(--bbb-space-lg); min-height: 56px; }
-.bbb-bar__name { font-family: var(--bbb-font-display); font-weight: 700; font-size: var(--bbb-text-md); color: var(--bbb-ink); text-decoration: none; white-space: nowrap; }
+.bbb-bar__name { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--bbb-font-display); font-weight: 700; font-size: var(--bbb-text-md); color: var(--bbb-ink); text-decoration: none; white-space: nowrap; }
 .bbb .bbb-bar__name { color: var(--bbb-ink); }
 .bbb-beta { display: inline-flex; align-items: center; min-height: 28px; padding-inline: var(--bbb-space-xs); border: var(--bbb-rule) solid var(--bbb-accent); border-radius: var(--bbb-radius-sm); font-size: var(--bbb-text-sm); color: var(--bbb-accent-hi); text-decoration: none; white-space: nowrap; }
 .bbb .bbb-beta { color: var(--bbb-accent-hi); text-decoration: none; }
-.bbb .bbb-beta:hover { background: var(--intent-accent-ghost); color: var(--bbb-ink); }
+.bbb .bbb-beta:hover { background: var(--bbb-paper-2); color: var(--bbb-ink); }
 .bbb-beta__more { display: none; }
 @media (min-width: 48rem) { .bbb-beta__more { display: inline; } }
-.bbb-bar__links { display: flex; gap: var(--bbb-space-2xs); margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+/* The links wrap onto a second row on a narrow screen rather than scrolling sideways. */
+.bbb-bar__links { display: flex; flex-wrap: wrap; gap: 0 var(--bbb-space-2xs); margin-left: auto; }
 .bbb-bar__links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--bbb-space-sm); color: var(--bbb-muted); text-decoration: none; font-size: var(--bbb-text-sm); white-space: nowrap; border-bottom: 2px solid transparent; }
 .bbb .bbb-bar__links a { color: var(--bbb-muted); text-decoration: none; }
 .bbb .bbb-bar__links a:hover { color: var(--bbb-ink); }
 .bbb .bbb-bar__links a[aria-current="page"] { color: var(--bbb-ink); font-weight: 700; border-bottom-color: var(--bbb-accent); }
 
-/* Buttons: one filled primary per screen, a typographic secondary. */
+/* Buttons: .bbb-btn--primary and .bbb-btn--quiet are the site's one primary and one outlined
+   button (global.css). Nothing here restyles them. */
 .bbb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bbb-space-md) var(--bbb-space-lg); }
-.bbb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: var(--bbb-space-lg); border-radius: var(--bbb-radius-sm); font-weight: 700; font-size: var(--bbb-text-md); text-decoration: none; white-space: nowrap; border: var(--bbb-rule) solid transparent; cursor: pointer; transition: background-color var(--bbb-dur-short) var(--bbb-ease-out), color var(--bbb-dur-short) var(--bbb-ease-out), border-color var(--bbb-dur-short) var(--bbb-ease-out); }
-.bbb .bbb-btn--primary { background: var(--bbb-accent); color: var(--bbb-accent-ink); }
-.bbb .bbb-btn--primary:hover { background: var(--bbb-accent-hi); color: var(--bbb-accent-ink); }
-.bbb .bbb-btn--primary:active { background: var(--bbb-accent-lo); }
-.bbb .bbb-btn--quiet { color: var(--bbb-ink); border-color: var(--bbb-rule-color); background: transparent; }
-.bbb .bbb-btn--quiet:hover { border-color: var(--bbb-ink-2); color: var(--bbb-ink); }
-.bbb .bbb-btn--quiet:active { background: var(--bbb-paper-3); }
 .bbb-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 /* Hero: Stage posture, the layer index is the visual. */
@@ -151,13 +154,24 @@
 .bbb-receipt__action { font-weight: 700; }
 .bbb-receipt__field { display: grid; min-width: 0; }
 .bbb-receipt__field textarea { width: 100%; min-width: 0; min-height: 44px; padding: var(--bbb-space-xs) var(--bbb-space-sm); resize: none; field-sizing: content; line-height: 1.5; background: var(--bbb-paper-2); color: var(--bbb-ink); border: var(--bbb-rule) solid var(--bbb-muted); border-radius: var(--bbb-radius-sm); font: inherit; }
-.bbb-receipt__field textarea:focus-visible { outline: 3px solid var(--bbb-focus); outline-offset: 1px; }
+.bbb-receipt__field textarea:focus-visible { outline-offset: 1px; }
 .bbb-receipt__hash { font-family: var(--bbb-font-mono); font-size: var(--bbb-text-sm); color: var(--bbb-ink-2); font-variant-numeric: tabular-nums; }
-.bbb-receipt__status { font-size: var(--bbb-text-sm); color: var(--bbb-muted); }
+.bbb-receipt__status { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--bbb-text-sm); color: var(--bbb-muted); }
+/* Status marks: each state has its own shape beside its word (DESIGN.md: status comes with an
+   icon and a word). Only the mark for the current state is shown. */
+.bbb-mark { display: none; flex: 0 0 auto; width: 1rem; height: 1rem; }
+.bbb-receipt[data-state="ok"] .bbb-mark--ok,
+.bbb-receipt[data-state="edited"] .bbb-mark--edited,
+.bbb-receipt[data-state="broken"] .bbb-mark--broken { display: block; }
 .bbb-receipt[data-state="broken"] .bbb-receipt__status { color: var(--bbb-bad); font-weight: 700; }
 .bbb-receipt[data-state="ok"] .bbb-receipt__status { color: var(--bbb-ok); }
 .bbb-chain__controls { display: flex; flex-wrap: wrap; gap: var(--bbb-space-sm); }
-.bbb-chain__result { min-height: 3.2em; padding: var(--bbb-space-md) var(--bbb-space-lg); border: var(--bbb-rule) solid var(--bbb-rule-color); border-radius: var(--bbb-radius-sm); background: var(--bbb-paper); color: var(--bbb-ink); }
+.bbb-chain__result[data-tone="ok"] .bbb-mark--ok,
+.bbb-chain__result[data-tone="bad"] .bbb-mark--broken,
+.bbb-chain__result:not([data-tone="ok"]):not([data-tone="bad"]) .bbb-mark--info { display: block; margin-top: 0.3em; }
+.bbb-chain__result[data-tone="ok"] .bbb-mark { color: var(--bbb-ok); }
+.bbb-chain__result[data-tone="bad"] .bbb-mark { color: var(--bbb-bad); }
+.bbb-chain__result { display: flex; align-items: flex-start; gap: var(--bbb-space-sm); min-height: 3.2em; padding: var(--bbb-space-md) var(--bbb-space-lg); border: var(--bbb-rule) solid var(--bbb-rule-color); border-radius: var(--bbb-radius-sm); background: var(--bbb-paper); color: var(--bbb-ink); }
 .bbb-chain__result[data-tone="bad"] { border-color: var(--bbb-bad); }
 .bbb-chain__result[data-tone="ok"] { border-color: var(--bbb-ok); }
 .bbb-chain__nojs { color: var(--bbb-ink-2); max-width: 68ch; }
@@ -193,7 +207,6 @@
 .bbb-copy__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bbb-space-md); }
 .bbb-copy__label { font-size: var(--bbb-text-sm); color: var(--bbb-muted); }
 .bbb-copy pre { margin: 0; padding: var(--bbb-space-lg); background: var(--bbb-paper-2); border: var(--bbb-rule) solid var(--bbb-rule-soft); border-radius: var(--bbb-radius); color: var(--bbb-ink); font-size: var(--bbb-text-sm); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow-y: auto; }
-.bbb-copy__btn { min-height: 44px; padding-inline: var(--bbb-space-md); font-size: var(--bbb-text-sm); }
 .bbb-copy__status { font-size: var(--bbb-text-sm); color: var(--bbb-ok); min-height: 1lh; }
 .bbb-copy__preview { margin: 0; padding: var(--bbb-space-lg); background: var(--bbb-paper-2); border: var(--bbb-rule) solid var(--bbb-rule-soft); border-radius: var(--bbb-radius); color: var(--bbb-ink); font-size: var(--bbb-text-sm); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 
@@ -241,7 +254,7 @@
   .bbb-layers__name, .bbb-layers__line, .bbb-layers__proof { padding-left: var(--bbb-space-sm); }
   .bbb .bbb-hero h1 { font-size: clamp(2.25rem, 9vw, 2.75rem); }
   .bbb-hero { padding-block: var(--bbb-space-xl); min-height: 0; }
-  .bbb-hero__text .bbb-actions .bbb-btn { padding-inline: var(--bbb-space-md); }
+  .bbb-actions { column-gap: var(--bbb-space-sm); }
   .bbb-layers a { padding-block: var(--bbb-space-md); }
   .bbb-bar__inner { flex-wrap: wrap; padding-block: var(--bbb-space-xs); }
   .bbb-bar__links { margin-left: 0; width: 100%; }
@@ -256,6 +269,6 @@
   .bbb-table--stack td[data-label]::before { content: attr(data-label); color: var(--bbb-muted); font-size: var(--bbb-text-sm); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bbb-btn, .bbb-layers a, .bbb-layers a::after, .bbb-details summary::before { transition: none; }
+  .bbb-layers a, .bbb-layers a::after, .bbb-details summary::before { transition: none; }
   .is-caught { animation: none; }
 }

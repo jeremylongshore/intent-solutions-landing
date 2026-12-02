@@ -1,5 +1,6 @@
 ---
 import BbbFrame from '../../components/bbb/BbbFrame.astro';
+import { region } from '../../data/surfaces';
 import ChainDemo from '../../components/bbb/ChainDemo.astro';
 import { heroIndex, sampleAnswer, limits, repos } from '../../data/bbb.mjs';
 
@@ -13,7 +14,7 @@ const topLimits = ['LIM-07', 'LIM-05', 'LIM-04'].map((id) => limits.find((limit)
   description="A governed memory for Claude Code and Cowork. Code decides what it keeps, answers cite the exact memory, and durable promotions and retirements leave verifiable receipts. Beta."
   current="overview"
 >
-  <section class="bbb-hero" aria-labelledby="bbb-hero-title">
+  <section class="bbb-hero" aria-labelledby="bbb-hero-title" {...region('page-header')}>
     <div class="bbb-container bbb-hero__grid">
       <div class="bbb-hero__text">
         <h1 id="bbb-hero-title">Memory your agent can cite.</h1>
@@ -40,7 +41,7 @@ const topLimits = ['LIM-07', 'LIM-05', 'LIM-04'].map((id) => limits.find((limit)
     </div>
   </section>
 
-  <section class="bbb-section bbb-section--band" aria-labelledby="bbb-answer-title">
+  <section class="bbb-section bbb-section--band" aria-labelledby="bbb-answer-title" {...region('section-alt')}>
     <div class="bbb-container bbb-split">
       <div class="bbb-head">
         <h2 id="bbb-answer-title">It shows its work.</h2>
@@ -60,7 +61,7 @@ const topLimits = ['LIM-07', 'LIM-05', 'LIM-04'].map((id) => limits.find((limit)
     </div>
   </section>
 
-  <section class="bbb-section" aria-labelledby="bbb-chain-title">
+  <section class="bbb-section" aria-labelledby="bbb-chain-title" {...region('section')}>
     <div class="bbb-container">
       <div class="bbb-head">
         <h2 id="bbb-chain-title">Edit a receipt. Get caught.</h2>
@@ -71,7 +72,7 @@ const topLimits = ['LIM-07', 'LIM-05', 'LIM-04'].map((id) => limits.find((limit)
     </div>
   </section>
 
-  <section class="bbb-section bbb-section--band" aria-labelledby="bbb-modes-title">
+  <section class="bbb-section bbb-section--band" aria-labelledby="bbb-modes-title" {...region('section-alt')}>
     <div class="bbb-container">
       <div class="bbb-head">
         <h2 id="bbb-modes-title">Start alone. Bring the team later.</h2>
@@ -99,7 +100,7 @@ const topLimits = ['LIM-07', 'LIM-05', 'LIM-04'].map((id) => limits.find((limit)
     </div>
   </section>
 
-  <section class="bbb-section" aria-labelledby="bbb-beta-title">
+  <section class="bbb-section" aria-labelledby="bbb-beta-title" {...region('section')}>
     <div class="bbb-container">
       <div class="bbb-head">
         <h2 id="bbb-beta-title">Beta, and specific about it.</h2>
@@ -117,7 +118,7 @@ const topLimits = ['LIM-07', 'LIM-05', 'LIM-04'].map((id) => limits.find((limit)
     </div>
   </section>
 
-  <section class="bbb-section bbb-section--band" aria-labelledby="bbb-source-title">
+  <section class="bbb-section bbb-section--band" aria-labelledby="bbb-source-title" {...region('section-alt')}>
     <div class="bbb-container">
       <div class="bbb-head">
         <h2 id="bbb-source-title">Read every line.</h2>
@@ -141,7 +142,7 @@ const topLimits = ['LIM-07', 'LIM-05', 'LIM-04'].map((id) => limits.find((limit)
     </div>
   </section>
 
-  <section class="bbb-section" aria-labelledby="bbb-close-title">
+  <section class="bbb-section" aria-labelledby="bbb-close-title" {...region('closing')}>
     <div class="bbb-container bbb-close">
       <h2 id="bbb-close-title">Start with your own brain.</h2>
       <div class="bbb-actions">

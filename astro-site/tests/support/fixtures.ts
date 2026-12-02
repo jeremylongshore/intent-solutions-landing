@@ -1,17 +1,10 @@
 import { test as base, expect, type Page } from '@playwright/test';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const FONTS_HAR = path.join(here, '..', 'fixtures', 'fonts.har');
-const FONT_HOSTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
-
-/** Hosts the site is allowed to call. Anything else fails the test that saw it. */
-export const ALLOWED_EXTERNAL_HOSTS = new Set([
-  'fonts.googleapis.com',
-  'fonts.gstatic.com',
-  'analytics.intentsolutions.io',
-]);
+/**
+ * Hosts the site is allowed to call. Anything else fails the test that saw it.
+ * Overpass is served from the site itself, so no font host is on this list.
+ */
+export const ALLOWED_EXTERNAL_HOSTS = new Set(['analytics.intentsolutions.io']);
 
 export interface Trap {
   /** Problems seen so far: console errors, uncaught exceptions, failed or 4xx/5xx local requests. */
@@ -28,9 +21,8 @@ function isLocal(url: URL): boolean {
 
 export const test = base.extend<{ trap: Trap }>({
   // Network policy. The suite must not depend on the internet or send analytics:
-  //  - the two Google Fonts hosts are replayed from a recorded archive, so the
-  //    real Overpass files render without a network call;
-  //  - every other external request is answered with an empty 204 and recorded;
+  //  - the site serves its own font, so there is nothing to replay;
+  //  - every external request is answered with an empty 204 and recorded;
   //  - service workers are blocked in playwright.config.ts, so nothing can
   //    answer a request behind this policy's back.
   context: async ({ context }, use) => {
@@ -40,7 +32,6 @@ export const test = base.extend<{ trap: Trap }>({
       const url = new URL(route.request().url());
       if (isLocal(url) || url.protocol === 'data:' || url.protocol === 'blob:') return route.fallback();
       externalHosts.add(url.hostname);
-      if (FONT_HOSTS.test(url.href)) return route.fallback();
       return route.fulfill({ status: 204, body: '' });
     });
     // WebSockets do not pass through route(), so they get their own rule: a
@@ -53,12 +44,6 @@ export const test = base.extend<{ trap: Trap }>({
       }
       externalHosts.add(url.hostname);
       socket.close();
-    });
-    await context.routeFromHAR(FONTS_HAR, {
-      url: FONT_HOSTS,
-      notFound: 'abort',
-      update: process.env.RECORD_FONTS === '1',
-      updateContent: 'embed',
     });
     await use(context);
   },

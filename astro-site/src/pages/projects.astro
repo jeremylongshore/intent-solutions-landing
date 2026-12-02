@@ -9,15 +9,15 @@ import { experiences, categories } from '../data/public-experiences.mjs';
     <a href="https://demos.intentsolutions.io/intentoutreach/">Explore real-estate workflows</a>
   </nav>
   <p class="directory-note">Each entry tells you what is available: a product, a demo, a reference or a project in development. Open its page for details and access requirements.</p>
-  <div id="discovery-controls" hidden>
+  <div id="discovery-controls" data-await-script>
     <div class="discovery-fields">
-      <div><label for="experience-search">What are you looking for?</label><input id="experience-search" type="search" placeholder="Try typing, real estate, migration or AI learning" autocomplete="off" /></div>
+      <div><label for="experience-search">What are you looking for?</label><p class="field-hint" id="experience-search-hint">Try typing, real estate, migration or AI learning.</p><input id="experience-search" type="search" aria-describedby="experience-search-hint" autocomplete="off" /></div>
       <div><label for="experience-category">Browse by interest</label><select id="experience-category"><option value="all">Everything</option>{categories.map(({id,label}) => <option value={id}>{label}</option>)}</select></div>
     </div>
     <p id="discovery-count" role="status" aria-live="polite">Showing all {experiences.length} entries.</p>
   </div>
   <noscript><p>All entries are listed below. Use your browser's Find command to look for a topic.</p></noscript>
-  <div id="discovery-empty" hidden><h2>No matching entries</h2><p>Try a broader word or browse everything.</p><button type="button" id="discovery-reset">Show everything</button></div>
+  <div id="discovery-empty" hidden><h2>No matching entries</h2><p>Try a broader word or browse everything.</p><button type="button" class="button secondary" id="discovery-reset">Show everything</button></div>
   <ul class="experience-list" aria-label="Public tools, projects and collections">
     {experiences.map((item) => <li class="experience" data-experience={item.id} data-category={item.category} data-search={[item.name,item.description,item.audience,...item.tags,...item.links.map(link => link.label)].join(' ').toLowerCase()}>
       <div class="experience-heading"><h2><a href={item.href}>{item.name}</a></h2><span class="availability">{item.status}</span></div>
@@ -59,35 +59,36 @@ import { experiences, categories } from '../data/public-experiences.mjs';
     document.querySelector('#discovery-reset')?.addEventListener('click', () => {
       search.value = ''; select.value = 'all'; update(); search.focus();
     });
-    document.querySelector<HTMLElement>('#discovery-controls')!.hidden = false;
+    document.querySelector<HTMLElement>('#discovery-controls')!.removeAttribute('data-await-script');
     update();
   }
 </script>
 <style>
   .quick-start { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; margin:1.5rem 0; }
-  .quick-start a { min-height:44px; display:inline-flex; align-items:center; font-weight:600; }
+  .quick-start a { min-height:44px; display:inline-flex; align-items:center; font-weight:700; }
   .directory-note { margin:1rem 0 2rem; }
-  .discovery-fields { display:grid; grid-template-columns:2fr 1fr; gap:1rem; }
+  .discovery-fields { display:grid; grid-template-columns:2fr 1fr; gap:1rem; align-items:end; }
   .discovery-fields > div { min-width:0; }
-  label { display:block; font-weight:600; margin-bottom:.5rem; }
-  input, select { width:100%; min-height:48px; padding:.75rem; background:var(--intent-ink); color:var(--intent-text); border:2px solid var(--intent-sign); border-radius:.4rem; font:inherit; font-size:16px; }
-  input::placeholder { color:var(--intent-muted); }
-  input:focus-visible, select:focus-visible, button:focus-visible { outline:3px solid var(--intent-sign); outline-offset:3px; }
+  label { display:block; font-weight:700; margin-bottom:.5rem; }
+  /* The hint sits under the label as text, so it is never cut off or mistaken for a typed value. */
+  .discovery-fields .field-hint { margin:-.25rem 0 .5rem; font-size:.875rem; line-height:1.5; color:var(--text-muted); }
+  input, select { width:100%; min-height:48px; padding:.75rem; background:var(--surface-raised); color:var(--text-primary); border:2px solid var(--border); border-radius:.4rem; font:inherit; font-size:16px; }
   #discovery-count { margin:1rem 0; }
   .experience-list { list-style:none; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:0 2rem; }
-  .experience { min-width:0; padding:1.5rem 0; border-top:1px solid var(--intent-line); }
+  .experience { min-width:0; padding:1.5rem 0; border-top:1px solid var(--divider); }
   .experience[hidden], [hidden] { display:none !important; }
+  /* The search controls only work with the script. Until it runs they keep their room but are invisible and cannot take focus, so the list below does not jump when they appear. */
+  #discovery-controls[data-await-script] { visibility:hidden; }
   .experience-heading { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
   .experience h2 { margin:0; font-size:1.3rem; line-height:1.4; }
   .experience h2 a { display:inline-flex; align-items:center; min-height:44px; }
-  .availability { display:inline-block; color:var(--intent-text-2); border:1px solid var(--intent-line-strong); border-radius:.3rem; padding:.25rem .5rem; font-size:.75rem; }
+  .availability { display:inline-block; color:var(--text-secondary); border:1px solid var(--border-strong); border-radius:.3rem; padding:.25rem .5rem; font-size:.75rem; }
   .experience p { margin:.5rem 0; }
-  .experience .audience { font-size:.85rem; color:var(--intent-muted); }
+  .experience .audience { font-size:.85rem; color:var(--text-muted); }
   .experience-actions { display:flex; flex-wrap:wrap; gap:0 1rem; }
   .experience-actions a { display:inline-flex; align-items:center; gap:.3rem; min-height:44px; font-size:.9rem; }
-  .experience-primary { font-weight:600; }
-  .explore-help { margin-top:2rem; border-top:1px solid var(--intent-line); }
-  button { min-height:44px; padding:.6rem 1rem; border:2px solid var(--intent-sign); border-radius:.4rem; color:var(--intent-text); background:var(--intent-ink); cursor:pointer; }
+  .experience-primary { font-weight:700; }
+  .explore-help { margin-top:2rem; border-top:1px solid var(--divider); }
   .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
   @media(max-width:640px) { .discovery-fields, .experience-list { grid-template-columns:1fr; } }
 </style>

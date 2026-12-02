@@ -1,24 +1,30 @@
-/* Colour tokens for intentsolutions.io (issue #110, pull request 2 of 3).
+/* Colour tokens for intentsolutions.io (issue #110): Night & Gold, direction C.
  *
  * This file is the one source of colour for the site. It has three tiers, in this order:
  *
- *   Tier 1, primitives (the :root block, above the "TIER 2" marker line). The only place a
- *           literal colour may appear. Three groups: the brand kit, values derived for the
- *           Night & Gold redesign, and the road-stripe values the site uses today.
- *   Tier 2, semantic tokens (the same :root block, below the "TIER 2" marker line). Named for the job a colour does. Each one
- *           points at a primitive with var(). Today they hold the road-stripe values, so adding
- *           this file changes nothing on screen.
- *   Tier 3, surface modes ([data-surface="night"] and [data-surface="paper"]). Each redefines the
- *           whole Tier 2 set with Night & Gold values. No element declares a surface yet.
+ *   Tier 1, primitives (the first :root block). The only place a literal colour may appear.
+ *           Three groups: the brand kit, values derived for Night & Gold, and the figure and
+ *           print primitives that are not part of either surface.
+ *   Tier 2, semantic tokens (the ":root, [data-surface="paper"]" block). Named for the job a
+ *           colour does. Each one points at a primitive with var(). The default and the paper
+ *           surface are one declaration, so anything outside a declared surface is paper.
+ *   Tier 3, surface modes ([data-surface="night"] redefines the whole Tier 2 set; paper is the
+ *           Tier 2 block itself). No token is declared anywhere else.
  *
  * Rules:
+ *   - Two grounds only: night and paper. White is for cards (the paper surface's raised step).
+ *     Every region of a page declares data-surface="night|paper" and a data-region name.
  *   - Components and pages read Tier 2 tokens only. `npm run lint:tokens` counts raw colours.
+ *   - --accent is for accent TEXT and must meet 4.5:1; --accent-decor is for non-text marks
+ *     (dashes, bullet dots, underline colour, the monogram) and needs 3:1. Never text.
  *   - Every declaration in Tier 1 and Tier 2 ends with a same-line comment. DESIGN.md's token
- *     table is generated from this file: in the :root block, declarations above the "TIER 2"
- *     marker are Tier 1 and those below are Tier 2; the surface blocks give the "On night" and "On paper" columns, and the trailing comment is
- *     the Role. Keep that order and that comment style.
+ *     table is generated from this file: a token the surfaces redefine is Tier 2, every other
+ *     token in :root is Tier 1; the Default and "On paper" columns come from the Tier 2 block,
+ *     "On night" from the night block, and the trailing comment is the Role. Keep that comment
+ *     style.
  *   - Brand rules of record: 000-docs/084. Contrast ratios quoted below come from 000-docs/096
- *     (WCAG 2 formula, truncated to two decimals) unless marked otherwise.
+ *     (WCAG 2 formula, truncated to two decimals) unless marked "computed", which means the
+ *     same formula run for this file and not printed in 096.
  *   - Fonts are not in this file. They stay in global.css.
  */
 
@@ -37,8 +43,9 @@
   --kit-muted-on-night: #9EB3BD; /* kit "Muted on night": supporting copy on night */
 
   /* Derived values the kit does not define. Proposed in 000-docs/096 ("Tokens the palette does
-     not define"); they are proposals to be recorded in the 084 amendment, not kit colours.
-     Where a proposal equals a kit or another derived value, it points at that value. */
+     not define") unless the comment says otherwise; they are proposals to be recorded in the 084
+     amendment, not kit colours. Where a proposal equals a kit or another derived value, it
+     points at that value. */
   --derived-link-night: #7CC4E8; /* link on night; 8.02 on night */
   --derived-link-night-hover: #A9DBF3; /* link hover on night; 10.37 on night */
   --derived-bronze: #7F5606; /* accent text on paper, where gold is banned; 6.00 on paper, 6.48 on white */
@@ -47,142 +54,114 @@
   --derived-gold-active: #C48E12; /* gold button pressed on night; night label 5.31 */
   --derived-night-hover: #1E4050; /* night button hover on paper; paper label 10.21 */
   --derived-night-active: #0A1A22; /* night button pressed on paper; paper label 16.42 */
-  --derived-raised-night: #17323F; /* raised step on night; given by the director, not in 096; paper 12.43, muted-on-night 6.15, link-night 6.97, gold 6.13 on it (scratch computation, same formula) */
+  --derived-raised-night: #17323F; /* raised step on night; given by the director, not in the kit, not in 096; computed on it: paper 12.43, secondary-night 9.23, muted-on-night 6.15, link-night 6.97, gold 6.13; 1.15 against night, a step, by design */
+  --derived-secondary-night: #CCD8DE; /* secondary text on night; requested by the director, not in the kit, not in 096; the sRGB mix of kit muted-on-night and kit paper, 55% of the way to paper; computed: 10.62 on night #102733, 9.23 on raised night #17323F */
   --derived-control-boundary-night: #6B8794; /* control boundary on night; 4.05 against night */
   --derived-control-boundary-paper: #65808D; /* control boundary on paper; 3.86 against paper */
   --derived-divider-night: #23404E; /* decorative divider on night; 1.40 against night, by design */
   --derived-divider-paper: #D3DEE3; /* decorative divider on paper; 1.26 against paper, by design */
   --derived-disabled-fill-night: var(--derived-divider-night); /* disabled fill on night (#23404E in 096) */
   --derived-disabled-label-night: var(--kit-muted-on-night); /* disabled label on night; 5.03 on the disabled fill */
-  --derived-disabled-border-night: var(--derived-control-boundary-night); /* disabled border on night; 4.05 against night */
   --derived-disabled-fill-paper: var(--derived-divider-paper); /* disabled fill on paper (#D3DEE3 in 096) */
   --derived-disabled-label-paper: var(--kit-muted); /* disabled label on paper; 6.14 on the disabled fill */
-  --derived-disabled-border-paper: var(--derived-control-boundary-paper); /* disabled border on paper; 3.86 against paper */
   --derived-success-night: #6FD09A; /* success on night; 8.20 */
   --derived-success-paper: #17663A; /* success on paper; 6.48 */
   --derived-warning-night: #FFD166; /* warning on night; 10.70; needs an icon and a word */
   --derived-warning-paper: #8A4B00; /* warning on paper; 6.29; needs an icon and a word */
   --derived-error-night: #FF9B91; /* error on night; 7.60 */
   --derived-error-paper: #B3261E; /* error on paper; 6.05 */
-  --derived-clear: transparent; /* no fill, for outlined buttons; a keyword, not a 096 proposal; shared by both identities */
+  --derived-clear: transparent; /* no fill, for outlined buttons; a keyword, not a 096 proposal */
 
-  /* The 2026-11-28 road-stripe identity. In use until the redesign; then removed.
-     Every literal in today's global.css :root and @layer theme blocks, plus the alpha colours
-     today's code builds with rgb(var(--color-x) / a), so they can be read as whole colours. */
-  --stripe-yellow: #FFC21A; /* road-stripe yellow: header, hero, closing block, highlights */
-  --stripe-yellow-hi: #FFD24D; /* lighter stripe yellow */
-  --sign-black: #151513; /* sign black: type, rules, action ground */
-  --pure-black: #000000; /* action hover and today's focus ring */
-  --stripe-white: #FFFFFF; /* white page ground */
-  --concrete: #F6F4EE; /* concrete panel */
-  --concrete-2: #EFECE4; /* second concrete step */
-  --concrete-3: #E4E0D5; /* third concrete step */
-  --concrete-line: #D3CEC2; /* quiet divider and default border */
-  --ink-100: #1C1C1A; /* ink step, prose subheads */
-  --ink-200: #262624; /* ink step, prose links and secondary buttons */
-  --ink-2: #302F2B; /* secondary text */
-  --ink-muted: #4F4D46; /* supporting text; 8.5:1 on white (global.css note) */
-  --ink-faint: #6B685F; /* captions; 5.6:1 on white (global.css note) */
-  --ink-pressed: #33322E; /* pressed action ground */
-  --signal-red: #B3261E; /* form error; today written as channels 179 38 30 */
-  --stripe-white-98: rgb(255 255 255 / 0.98); /* white at 98% */
-  --stripe-white-94: rgb(255 255 255 / 0.94); /* white at 94% */
-  --stripe-white-88: rgb(255 255 255 / 0.88); /* white at 88% */
-  --stripe-white-62: rgb(255 255 255 / 0.62); /* white at 62% */
-  --stripe-white-56: rgb(255 255 255 / 0.56); /* white at 56% */
-  --stripe-white-16: rgb(255 255 255 / 0.16); /* white at 16%, the dark footer's divider (Footer.tsx) */
-  --sign-black-45: rgb(21 21 19 / 0.45); /* sign black at 45% */
-  --sign-black-16: rgb(21 21 19 / 0.16); /* sign black at 16%, soft divider */
-  --sign-black-08: rgb(21 21 19 / 0.08); /* sign black at 8%, faint line and shadow */
-  --stripe-yellow-55: rgb(255 194 26 / 0.55); /* stripe yellow at 55% */
-  --concrete-2-80: rgb(239 236 228 / 0.8); /* second concrete step at 80%, built today as rgb(var(--color-bg-secondary) / 0.8) */
-  --concrete-2-60: rgb(239 236 228 / 0.6); /* second concrete step at 60%, built today as rgb(var(--color-bg-secondary) / 0.6) */
-  --concrete-2-40: rgb(239 236 228 / 0.4); /* second concrete step at 40%, built today as rgb(var(--color-bg-secondary) / 0.4) */
-  --sign-muted-on-black: #C9C6BC; /* muted text on the black footer (Footer.tsx local remap) */
-  --diagram-region-line: #A8A293; /* region outline stroke in the estate page chapter previews (estate.astro) */
-  --diagram-feedback: #B07F00; /* feedback edge stroke, dashed, in the estate page chapter previews (estate.astro) */
-  --diagram-proposed-line: #C99700; /* outline stroke of a proposed node in the estate page chapter previews (estate.astro) */
-  --diagram-proposed-fill: #FFF3C4; /* fill of a proposed node in the estate page chapter previews (estate.astro) */
-  --print-ink: #111111; /* print only: main text of economics pages and figures, written #111 in economics.css */
-  --print-ink-2: #222222; /* print only: paragraphs, links, captions and fact labels on economics pages, written #222 in economics.css */
-
-  /* Road-stripe channel triplets. Today's @layer theme tokens are bare channels read as
-     rgb(var(--color-x)) or rgb(var(--color-x) / a). A whole colour cannot stand in for them,
-     so the alias map at the end of this file points the legacy channel tokens here. */
-  --ch-stripe-white: 255 255 255; /* channels of white */
-  --ch-concrete: 246 244 238; /* channels of concrete */
-  --ch-concrete-2: 239 236 228; /* channels of the second concrete step */
-  --ch-concrete-line: 211 206 194; /* channels of the quiet divider */
-  --ch-sign-black: 21 21 19; /* channels of sign black */
-  --ch-sign-black-16: 21 21 19 / 0.16; /* channels of sign black with 16% alpha */
-  --ch-pure-black: 0 0 0; /* channels of black */
-  --ch-ink-2: 48 47 43; /* channels of secondary text */
-  --ch-ink-muted: 79 77 70; /* channels of supporting text */
-  --ch-ink-pressed: 51 50 46; /* channels of the pressed action ground */
-  --ch-signal-red: 179 38 30; /* channels of the form error red */
-
-  /* ---------------------------------------------------------------------------------------- */
-  /* TIER 2: semantic tokens, holding TODAY's road-stripe values                                */
-  /* ---------------------------------------------------------------------------------------- */
-  /* Same :root block as Tier 1 (stylelint forbids a second :root). Everything below the line
-     above is Tier 2. Components read only these. */
-  --surface-page: var(--stripe-white); /* the ground of a page or section */
-  --surface-raised: var(--concrete-2); /* a card or panel one step off the ground */
-  --surface-inset: var(--concrete-3); /* a well or inset panel */
-  --text-primary: var(--sign-black); /* body text and headings */
-  --text-secondary: var(--ink-2); /* secondary text and ledes */
-  --text-muted: var(--ink-muted); /* supporting text, labels and captions */
-  --accent: var(--stripe-yellow); /* highlight marks, never body text; today stripe yellow */
-  --action-primary-bg: var(--sign-black); /* fill of the one primary button */
-  --action-primary-fg: var(--stripe-yellow); /* label of the primary button */
-  --action-primary-bg-hover: var(--pure-black); /* primary button fill on hover */
-  --action-primary-bg-active: var(--ink-pressed); /* primary button fill when pressed */
-  --action-primary-bg-disabled: var(--derived-disabled-fill-paper); /* disabled primary fill; no road-stripe value (today: opacity 0.65); not read yet */
-  --action-primary-fg-disabled: var(--derived-disabled-label-paper); /* disabled primary label; no road-stripe value (today: opacity 0.65); not read yet */
-  --action-secondary-bg: var(--derived-clear); /* fill of an outlined button */
-  --action-secondary-fg: var(--sign-black); /* label of an outlined button */
-  --action-secondary-border: var(--sign-black); /* outline of an outlined button */
-  --action-secondary-bg-hover: var(--sign-black); /* outlined button fill on hover */
-  --action-secondary-fg-hover: var(--stripe-yellow); /* outlined button label on hover */
-  --border: var(--concrete-line); /* default border and control edge */
-  --border-strong: var(--sign-black); /* hard rule on cards and section breaks */
-  --divider: var(--sign-black-16); /* soft line between items */
-  --focus-ring: var(--pure-black); /* keyboard focus outline */
-  --status-success: var(--derived-success-paper); /* success message; no road-stripe value, holds the paper proposal; not read yet */
-  --status-warning: var(--derived-warning-paper); /* warning message; no road-stripe value, holds the paper proposal; not read yet */
-  --status-error: var(--signal-red); /* error message and required mark */
-  --nav-bg: var(--stripe-yellow); /* navigation bar ground */
-  --nav-fg: var(--sign-black); /* navigation bar text */
-  --link: var(--ink-2); /* inline link text, always underlined */
-  --link-hover: var(--pure-black); /* inline link text on hover or focus */
+  /* Figure and print primitives. No Tier 2 token points at any of these and they belong to
+     neither surface. The four diagram primitives colour the estate page chapter preview cards
+     (estate.astro). Those cards sit in a paper `section` on a paper card ground with a white
+     hover, so on 2026-12-02 they were repointed from their pre-redesign warm values to the
+     palette's paper-side values. They are aliases, resolved here on :root, so they keep these
+     paper values on any surface; a preview moved onto night needs night counterparts. The
+     generated atlas and financial diagram panels do not read them (see DESIGN.md). */
+  --diagram-region-line: var(--kit-muted); /* region outline stroke in the chapter previews; kit muted on paper and white */
+  --diagram-feedback: var(--derived-bronze-rule); /* feedback edge stroke, dashed and 7 units wide, in the chapter previews; bronze rule, 3.76 on paper */
+  --diagram-proposed-line: var(--derived-bronze); /* outline stroke of a proposed node in the chapter previews; bronze, 6.00 on paper */
+  --diagram-proposed-fill: var(--kit-white); /* fill of a proposed node in the chapter previews; told apart from a standing node by its bronze outline */
+  --print-ink: #111111; /* print only: main text of economics pages and figures (economics.css) */
+  --print-ink-2: #222222; /* print only: paragraphs, links, captions and fact labels on economics pages (economics.css) */
 }
 
 /* ------------------------------------------------------------------------------------------ */
-/* Tier 3: surface modes, Night & Gold                                                         */
+/* TIER 2: semantic tokens. The default and the paper surface are the same declaration.        */
 /* ------------------------------------------------------------------------------------------ */
-/* NO element declares a surface yet, so these two blocks change nothing until the redesign
- * applies them. A section opts in with data-surface="night" or data-surface="paper".
- * There is no light/dark toggle, no prefers-color-scheme switch and no third ground.
- * Built from --kit-* and --derived-* only. Rules from 000-docs/096:
- *   - Gold sits on night only. On night the primary action is gold with a night label; on paper
- *     it is night with a paper label. No gold text or thin gold line on paper.
- *   - On paper the accent is bronze.
+/* Components read only these. The selector list names :root and the paper surface together, so
+ * a token outside any declared surface resolves exactly as it does on paper and the two cannot
+ * drift apart. Built from --kit-* and --derived-* only. On paper (000-docs/096):
+ *   - No gold. The primary action is night with a paper label; the accent is bronze.
+ *   - Two steps at most: the paper ground and white cards. The inset reuses the ground and is
+ *     told apart by its border.
+ *   - Links are kit blue, underlined. The focus ring is night (14.29 on paper, 15.44 on white). */
+:root,
+[data-surface="paper"] {
+  --surface-page: var(--kit-paper); /* the ground of a page or section */
+  --surface-raised: var(--kit-white); /* a card or panel one step off the ground */
+  --surface-inset: var(--kit-paper); /* a well or inset panel; same value as the ground, told apart by its border */
+  --text-primary: var(--kit-night); /* body text and headings; on paper 14.29, on white 15.44 */
+  --text-secondary: var(--kit-muted); /* secondary text and ledes; on paper 7.79, on white 8.41; on night it is one step brighter than --text-muted */
+  --text-muted: var(--kit-muted); /* supporting text, labels and captions; on paper 7.79, on white 8.41 */
+  --accent: var(--derived-bronze); /* accent text such as step numbers and numeral markers; must meet 4.5; bronze on paper 6.00, gold on night 7.05 */
+  --accent-decor: var(--derived-bronze-rule); /* decorative marks only (dashes, bullet dots, underline colour, the monogram); never text; 3:1 is enough; on paper 3.76 (096), on white 4.06 (computed); rules 2px or thicker */
+  --action-primary-bg: var(--kit-night); /* fill of the one primary button */
+  --action-primary-fg: var(--kit-paper); /* label of the primary button; paper on night 14.29, night on gold 7.05 */
+  --action-primary-bg-hover: var(--derived-night-hover); /* primary button fill on hover */
+  --action-primary-bg-active: var(--derived-night-active); /* primary button fill when pressed */
+  --action-primary-bg-disabled: var(--derived-disabled-fill-paper); /* disabled primary fill */
+  --action-primary-fg-disabled: var(--derived-disabled-label-paper); /* disabled primary label, which carries a message while a form sends */
+  --action-secondary-bg: var(--derived-clear); /* fill of an outlined button */
+  --action-secondary-fg: var(--kit-night); /* label of an outlined button */
+  --action-secondary-border: var(--derived-control-boundary-paper); /* outline of an outlined button */
+  --action-secondary-bg-hover: var(--kit-white); /* outlined button fill on hover */
+  --action-secondary-fg-hover: var(--kit-night); /* outlined button label on hover */
+  --border: var(--derived-control-boundary-paper); /* default border and control edge */
+  --border-strong: var(--kit-night); /* hard 2px rule on cards and section breaks */
+  --divider: var(--derived-divider-paper); /* soft line between items; decorative */
+  --focus-ring: var(--kit-night); /* keyboard focus outline; never gold */
+  --status-success: var(--derived-success-paper); /* success message; always with an icon and a word */
+  --status-warning: var(--derived-warning-paper); /* warning message; always with an icon and a word */
+  --status-error: var(--derived-error-paper); /* error message and required mark; always with an icon and a word */
+  --nav-bg: var(--kit-night); /* navigation bar ground; the navigation is a night band on every page */
+  --nav-fg: var(--kit-paper); /* navigation bar text */
+  --link: var(--kit-blue); /* inline link text, always underlined; on paper 6.45, on white 6.97 */
+  --link-hover: var(--kit-night); /* inline link text on hover or focus; 096 gives no paper hover, so night ink, 14.29 */
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* TIER 3: surface modes                                                                       */
+/* ------------------------------------------------------------------------------------------ */
+/* Every region of a page declares data-surface="night" or data-surface="paper". The surface
+ * sets its own ground, text colour and colour scheme, and every Tier 2 token inside it resolves
+ * for that surface. There is no light/dark toggle, no prefers-color-scheme switch and no third
+ * ground. Rules from 000-docs/096:
+ *   - Gold sits on night only. On night the primary action is gold with a night label.
  *   - Links are underlined on both surfaces: #7CC4E8 on night, kit blue on paper.
  *   - Focus ring is paper on night and night on paper (14.29 either way).
  *   - Each surface has two steps at most; the inset reuses the page ground and is told apart by
  *     its border.
- * A custom property that refers to another is resolved where it is declared. Legacy aliases
- * declared on :root therefore keep their root values inside a surface; only components that
- * read Tier 2 tokens directly follow the surface. */
+ * A custom property that refers to another is resolved where it is declared. An alias declared
+ * on :root would therefore keep its paper value inside a night surface; only code that reads
+ * Tier 2 tokens directly follows the surface. */
+[data-surface="paper"] {
+  color-scheme: light;
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+
 [data-surface="night"] {
   color-scheme: dark;
   --surface-page: var(--kit-night);
   --surface-raised: var(--derived-raised-night);
   --surface-inset: var(--kit-night);
-  --text-primary: var(--kit-paper); /* 14.29 on night */
-  --text-secondary: var(--kit-muted-on-night); /* 7.08 on night */
-  --text-muted: var(--kit-muted-on-night); /* 7.08 on night */
-  --accent: var(--kit-gold); /* 7.05 on night */
+  --text-primary: var(--kit-paper); /* 14.29 on night; 12.43 on raised night (computed) */
+  --text-secondary: var(--derived-secondary-night); /* 10.62 on night, 9.23 on raised night (computed) */
+  --text-muted: var(--kit-muted-on-night); /* 7.08 on night; 6.15 on raised night (computed) */
+  --accent: var(--kit-gold); /* 7.05 on night; 6.13 on raised night (computed) */
+  --accent-decor: var(--kit-gold); /* 7.05 on night; 6.13 on raised night (computed) */
   --action-primary-bg: var(--kit-gold);
   --action-primary-fg: var(--kit-night); /* 7.05 on gold */
   --action-primary-bg-hover: var(--derived-gold-hover);
@@ -194,7 +173,7 @@
   --action-secondary-border: var(--derived-control-boundary-night);
   --action-secondary-bg-hover: var(--derived-raised-night);
   --action-secondary-fg-hover: var(--kit-paper);
-  --border: var(--derived-control-boundary-night);
+  --border: var(--derived-control-boundary-night); /* 4.05 against night; 3.52 against raised night (computed) */
   --border-strong: var(--kit-muted-on-night);
   --divider: var(--derived-divider-night);
   --focus-ring: var(--kit-paper);
@@ -203,100 +182,15 @@
   --status-error: var(--derived-error-night);
   --nav-bg: var(--kit-night);
   --nav-fg: var(--kit-paper);
-  --link: var(--derived-link-night);
+  --link: var(--derived-link-night); /* 8.02 on night; 6.97 on raised night (computed) */
   --link-hover: var(--derived-link-night-hover);
   background: var(--surface-page);
   color: var(--text-primary);
 }
 
-[data-surface="paper"] {
-  color-scheme: light;
-  --surface-page: var(--kit-paper);
-  --surface-raised: var(--kit-white);
-  --surface-inset: var(--kit-paper);
-  --text-primary: var(--kit-night); /* 14.29 on paper, 15.44 on white */
-  --text-secondary: var(--kit-muted); /* 7.79 on paper, 8.41 on white */
-  --text-muted: var(--kit-muted); /* 7.79 on paper, 8.41 on white */
-  --accent: var(--derived-bronze); /* 6.00 on paper */
-  --action-primary-bg: var(--kit-night);
-  --action-primary-fg: var(--kit-paper); /* 14.29 on night */
-  --action-primary-bg-hover: var(--derived-night-hover);
-  --action-primary-bg-active: var(--derived-night-active);
-  --action-primary-bg-disabled: var(--derived-disabled-fill-paper);
-  --action-primary-fg-disabled: var(--derived-disabled-label-paper);
-  --action-secondary-bg: var(--derived-clear);
-  --action-secondary-fg: var(--kit-night);
-  --action-secondary-border: var(--derived-control-boundary-paper);
-  --action-secondary-bg-hover: var(--kit-white);
-  --action-secondary-fg-hover: var(--kit-night);
-  --border: var(--derived-control-boundary-paper);
-  --border-strong: var(--kit-night);
-  --divider: var(--derived-divider-paper);
-  --focus-ring: var(--kit-night);
-  --status-success: var(--derived-success-paper);
-  --status-warning: var(--derived-warning-paper);
-  --status-error: var(--derived-error-paper);
-  --nav-bg: var(--kit-night); /* the navigation is a night band on every page */
-  --nav-fg: var(--kit-paper);
-  --link: var(--kit-blue); /* 6.45 on paper, 6.97 on white */
-  --link-hover: var(--kit-night); /* 096 gives no paper hover; night ink, 14.29 */
-  background: var(--surface-page);
-  color: var(--text-primary);
-}
-
-/* ------------------------------------------------------------------------------------------ */
-/* Alias map for the next writer (global.css). Not applied here.                               */
-/* ------------------------------------------------------------------------------------------ */
-/* Replace each legacy value in global.css with the var() on the right. Every line keeps the
- * computed value identical to today (checked by value). Legacy channel tokens (--color-*) map
- * to channel primitives because they are read inside rgb(); a whole colour there would break.
- * --font-body and --font-display stay as they are.
- *
- * global.css :root
- *   --intent-stripe          → var(--stripe-yellow)
- *   --intent-stripe-hi       → var(--stripe-yellow-hi)
- *   --intent-sign            → var(--sign-black)
- *   --intent-ink-deep        → var(--concrete)
- *   --intent-ink             → var(--surface-page)
- *   --intent-surface         → var(--concrete)
- *   --intent-surface-2       → var(--surface-raised)
- *   --intent-surface-3       → var(--surface-inset)
- *   --intent-ink-98          → var(--stripe-white-98)
- *   --intent-ink-94          → var(--stripe-white-94)
- *   --intent-ink-88          → var(--stripe-white-88)
- *   --intent-ink-62          → var(--stripe-white-62)
- *   --intent-ink-56          → var(--stripe-white-56)
- *   --intent-line            → var(--border)
- *   --intent-line-strong     → var(--border-strong)
- *   --intent-line-soft       → var(--divider)
- *   --intent-line-faint      → var(--sign-black-08)
- *   --intent-shadow          → var(--sign-black-08)
- *   --intent-text            → var(--text-primary)
- *   --intent-text-100        → var(--ink-100)
- *   --intent-text-200        → var(--ink-200)
- *   --intent-text-2          → var(--text-secondary)
- *   --intent-muted           → var(--text-muted)
- *   --intent-faint           → var(--ink-faint)
- *   --intent-brand           → var(--sign-black)
- *   --intent-accent          → var(--action-primary-bg)
- *   --intent-accent-hi       → var(--focus-ring)
- *   --intent-accent-lo       → var(--action-primary-bg-active)
- *   --intent-accent-soft     → var(--sign-black-45)
- *   --intent-accent-ghost    → var(--stripe-yellow-55)
- *   --color-feedback-error   → var(--ch-signal-red)
- *
- * global.css @layer theme :root
- *   --color-bg-primary       → var(--ch-stripe-white)
- *   --color-bg-secondary     → var(--ch-concrete-2)
- *   --color-bg-tertiary      → var(--ch-concrete)
- *   --color-text-primary     → var(--ch-sign-black)
- *   --color-text-secondary   → var(--ch-ink-muted)
- *   --color-text-tertiary    → var(--ch-ink-2)
- *   --color-accent-primary   → var(--ch-sign-black)
- *   --color-accent-hover     → var(--ch-pure-black)
- *   --color-orange           → var(--ch-sign-black)
- *   --color-orange-hover     → var(--ch-pure-black)
- *   --color-orange-dim       → var(--ch-ink-pressed)
- *   --color-border           → var(--ch-concrete-line)
- *   --color-border-subtle    → var(--ch-sign-black-16)
- */
+/* Regions (data-region) never redeclare a token. Where a region needs a different look, its
+ * component CSS chooses among the Tier 2 tokens above: a hero card paints
+ * background: var(--surface-raised) and hovers to var(--surface-page); a night card inside a
+ * paper section sets its edge to var(--surface-page); a team portrait on a night card sits on
+ * var(--surface-raised). A custom property declared outside :root and the two surfaces fails
+ * `npm run design:table`, and fails `npm run check:contrast` if a pair reaches it. */

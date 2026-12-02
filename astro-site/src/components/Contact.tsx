@@ -12,14 +12,14 @@ declare global {
 
 const contactSchema = z.object({
   name: z.string().min(1, 'name is required'),
-  email: z.string().email('invalid email address'),
+  email: z.string().email({ error: 'enter an email address in the form name@example.com' }),
   company: z.string().optional(),
   phone: z.string().optional(),
-  interest: z.enum(['consulting', 'learn', 'colab', 'other'], {
-    required_error: 'please select a request type',
-  }),
-  message: z.string().min(10, 'please describe the outcome you need'),
-  website: z.string().max(0).optional(),
+  // zod 4: a plain message for every enum failure, including the empty "Select a request..." option.
+  interest: z.enum(['consulting', 'learn', 'colab', 'other'], { error: 'Choose the kind of request' }),
+  message: z.string().min(10, 'describe the outcome you need in at least 10 characters'),
+  // Honeypot. Never blocks validation; a filled value is handled at submit (see onSubmit).
+  website: z.string().optional(),
 });
 
 type ContactForm = z.infer<typeof contactSchema>;
@@ -37,11 +37,32 @@ const steps = [
   { title: 'Build and prove',   description: 'The system ships with evidence and an operating handoff' },
 ];
 
-function Field({ id, label, required, optional, error, children }: {
+// The order the fields appear in, used to move focus to the first one that failed.
+const fieldOrder = ['name', 'email', 'interest', 'message'] as const;
+
+// A mark beside every error message, so an error is never signalled by colour alone.
+function ErrorMark() {
+  return (
+    <svg className="contact-error-mark" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16">
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm-.9 3.2h1.8v5.2H7.1V4.2Zm0 6.5h1.8v1.8H7.1v-1.8Z"
+      />
+    </svg>
+  );
+}
+
+// The ids a control is described by: its format hint, then its error message when it has one.
+const describedBy = (id: string, hint: boolean, error: boolean) =>
+  [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+
+function Field({ id, label, required, optional, hint, error, children }: {
   id: string;
   label: string;
   required?: boolean;
   optional?: boolean;
+  hint?: string;
   error?: string;
   children: React.ReactNode;
 }) {
@@ -52,8 +73,11 @@ function Field({ id, label, required, optional, error, children }: {
         {required && <span aria-hidden="true" className="contact-required"> *</span>}
         {optional && <span className="contact-optional"> (optional)</span>}
       </label>
+      {hint && <p id={`${id}-hint`} className="contact-hint">{hint}</p>}
       {children}
-      {error && <p id={`${id}-error`} role="alert" className="contact-error">{error}</p>}
+      {/* Not an alert: the message is tied to its control by aria-describedby and read when the
+          control takes focus. The one live announcement is the summary above the form. */}
+      {error && <p id={`${id}-error`} className="contact-error"><ErrorMark /><span>Error: {error}</span></p>}
     </div>
   );
 }
@@ -63,6 +87,21 @@ export default function Contact() {
   const confirmationRef = useRef<HTMLDivElement>(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const focusFirstField = useRef(false);
+  const pointerFocus = useRef(false);
+
+  // Chromium brings only the caret of a focused text control into view, so a tall control (the
+  // message box) whose first line is on screen can be left mostly below the fold. When focus
+  // arrives from the keyboard or from the form itself, bring the whole control into view; its
+  // scroll margin (contact.css) and the page's scroll padding keep it clear of the fixed chrome.
+  // A control focused by a tap or click is already under the pointer and is left where it is.
+  const revealFocused = (event: React.FocusEvent<HTMLFormElement>) => {
+    const control = event.target as HTMLElement;
+    const byPointer = pointerFocus.current;
+    pointerFocus.current = false;
+    if (!byPointer && control.classList.contains('contact-input')) control.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
 
   const {
     register,
@@ -70,7 +109,16 @@ export default function Contact() {
     formState: { errors, isSubmitting },
     reset,
     setValue,
+    setFocus,
   } = useForm<ContactForm>({ resolver: zodResolver(contactSchema) });
+
+  const invalidCount = fieldOrder.filter((name) => errors[name]).length;
+
+  // A refused submit moves focus to the first field that needs attention.
+  const onInvalid = (invalid: Partial<Record<keyof ContactForm, unknown>>) => {
+    const first = fieldOrder.find((name) => invalid[name]);
+    if (first) setFocus(first);
+  };
 
   useEffect(() => {
     setReady(true);
@@ -80,10 +128,22 @@ export default function Contact() {
   }, [setValue]);
 
   useEffect(() => {
-    if (submitted) confirmationRef.current?.focus();
+    if (submitted) {
+      confirmationRef.current?.focus();
+    } else if (focusFirstField.current) {
+      focusFirstField.current = false;
+      formRef.current?.querySelector<HTMLElement>('input:not([hidden]), select, textarea')?.focus();
+    }
   }, [submitted]);
 
   const onSubmit = async (data: ContactForm) => {
+    // A filled honeypot is treated as spam: show the success state without posting, so a browser
+    // that autofills the hidden field never leaves a person stuck with no message.
+    if (data.website) {
+      setSubmitted(true);
+      reset({ name: '', email: '', company: '', phone: '', message: '', website: '', interest: data.interest });
+      return;
+    }
     try {
       setSubmitError(null);
 
@@ -126,13 +186,28 @@ export default function Contact() {
           <div className="contact-confirmation" role="status" tabIndex={-1} ref={confirmationRef}>
             <h2>Request received.</h2>
             <p>We will answer whether it is a fit.</p>
-            <button type="button" className="contact-secondary" onClick={() => setSubmitted(false)}>
+            <button type="button" className="contact-secondary" onClick={() => { focusFirstField.current = true; setSubmitted(false); }}>
               Send another request
             </button>
           </div>
         ) : (
-          <form method="post" onSubmit={handleSubmit(onSubmit)} className="contact-form">
+          <form
+            method="post"
+            noValidate
+            ref={formRef}
+            onSubmit={handleSubmit(onSubmit, onInvalid)}
+            onPointerDown={(event) => { pointerFocus.current = (event.target as HTMLElement).classList.contains('contact-input'); }}
+            onClick={() => { pointerFocus.current = false; }}
+            onFocus={revealFocused}
+            className="contact-form"
+          >
             <p className="contact-form-note">We read every request and answer whether it is a fit. Fields marked * are required.</p>
+            {/* One polite announcement for a refused submit, however many fields failed. */}
+            <p className="contact-summary" role="status" aria-live="polite">
+              {invalidCount > 0 && (
+                <><ErrorMark /><span>{invalidCount === 1 ? '1 field needs attention.' : `${invalidCount} fields need attention.`}</span></>
+              )}
+            </p>
             {/* Name & Email */}
             <div className="contact-field-pair">
               <Field id="name" label="Name" required error={errors.name?.message}>
@@ -143,12 +218,11 @@ export default function Contact() {
                   autoComplete="name"
                   aria-required="true"
                   aria-invalid={!!errors.name}
-                  aria-describedby={errors.name ? 'name-error' : undefined}
+                  aria-describedby={describedBy('name', false, !!errors.name)}
                   className="contact-input"
-                  placeholder="Your name"
                 />
               </Field>
-              <Field id="email" label="Email" required error={errors.email?.message}>
+              <Field id="email" label="Email" required hint="For example name@example.com" error={errors.email?.message}>
                 <input
                   {...register('email')}
                   type="email"
@@ -156,9 +230,8 @@ export default function Contact() {
                   autoComplete="email"
                   aria-required="true"
                   aria-invalid={!!errors.email}
-                  aria-describedby={errors.email ? 'email-error' : undefined}
+                  aria-describedby={describedBy('email', true, !!errors.email)}
                   className="contact-input"
-                  placeholder="you@example.com"
                 />
               </Field>
             </div>
@@ -172,17 +245,16 @@ export default function Contact() {
                   id="company"
                   autoComplete="organization"
                   className="contact-input"
-                  placeholder="Your company"
                 />
               </Field>
-              <Field id="phone" label="Phone" optional>
+              <Field id="phone" label="Phone" optional hint="For example +1 555 123 4567">
                 <input
                   {...register('phone')}
                   type="tel"
                   id="phone"
                   autoComplete="tel"
+                  aria-describedby={describedBy('phone', true, false)}
                   className="contact-input"
-                  placeholder="+1 555 123 4567"
                 />
               </Field>
             </div>
@@ -194,7 +266,7 @@ export default function Contact() {
                 id="interest"
                 aria-required="true"
                 aria-invalid={!!errors.interest}
-                aria-describedby={errors.interest ? 'interest-error' : undefined}
+                aria-describedby={describedBy('interest', false, !!errors.interest)}
                 className="contact-input"
               >
                 <option value="">Select a request...</option>
@@ -205,23 +277,29 @@ export default function Contact() {
             </Field>
 
             {/* Message */}
-            <Field id="message" label="What outcome do you need, and how will you know it worked?" required error={errors.message?.message}>
+            <Field
+              id="message"
+              label="What outcome do you need, and how will you know it worked?"
+              required
+              hint="Describe the change you need, where it must run, and the evidence that would make you trust it."
+              error={errors.message?.message}
+            >
               <textarea
                 {...register('message')}
                 id="message"
                 aria-required="true"
                 aria-invalid={!!errors.message}
-                aria-describedby={errors.message ? 'message-error' : undefined}
+                aria-describedby={describedBy('message', true, !!errors.message)}
                 rows={4}
                 className="contact-input"
-                placeholder="Describe the change you need, where it must run, and the evidence that would make you trust it."
               />
             </Field>
 
             {/* Honeypot */}
             <input {...register('website')} type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
 
-            {submitError && <p role="alert" className="contact-error">{submitError}</p>}
+            {submitError && <p role="alert" className="contact-error"><ErrorMark /><span>Error: {submitError}</span></p>}
+            <p className="contact-status" role="status" aria-live="polite">{isSubmitting ? 'Sending your request' : ''}</p>
             <button type="submit" disabled={!ready || isSubmitting} className="contact-submit">
               {!ready ? 'Loading form...' : isSubmitting ? 'Sending...' : 'Send request'}
             </button>

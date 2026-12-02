@@ -89,3 +89,93 @@ current-property accent in the estate bar is now stripe yellow (`--estate-accent
 var(--intent-stripe)`, 12.6:1 on the bar). The bar's mono capitals and shared palette stay, per
 088's October 26 addendum. The homepage hero's door links now lead with "Meet the team", which
 jumps to the team section (`#team`).
+
+## Night & Gold amendment — 2026-12-01
+
+Written 2026-12-02. The owner retired the road-stripe palette on 2026-12-01 and delegated the
+choice of direction for the master site ("pick what you think is best. We're only changing
+intentsolutions.io."). The reason for the change: one colour, stripe yellow, covered 73.6% of
+the homepage first screen on a desktop and 73.9% on a phone, beside warm grey neutrals, so the
+site read as a field of mustard. The palette is taken from the Omarchy bluegold palette. The
+direction (night-led) was chosen from three working builds after blind review; the record is
+`097`. The measurements behind it are in `093` and `096`.
+
+What now holds for the master site (`intentsolutions.io`):
+
+| Element | Contract |
+|---|---|
+| Palette | Night `#102733`, gold `#E1A51D`, blue `#0A5F89`, paper `#F2F7F9`, white, muted `#36515E`, muted on night `#9EB3BD`. The warm neutrals, stripe yellow and sign black are retired |
+| Roles | Night: navigation, title blocks, the closing block, the footer, and ink on light grounds. Paper: the reading ground. White: cards only. Blue: links on light grounds. Gold: the mark on dark, the one primary action, thin signature marks |
+| Gold rule | Gold sits on night. Never gold text or a thin gold line on paper or white (2.02:1 and 2.18:1). Never a ground. On paper the decorative accent is bronze, for rules and marks only |
+| Surface rule | Every section declares `night` or `paper` and colour resolves per surface. Two grounds only. No light and dark toggle and no `prefers-color-scheme` switch |
+| Primary action | Gold with a night label on night (7.05:1); night with a paper label on paper (14.29:1). One primary action in view at a time |
+| Links | Underlined on every surface. Blue on paper; `#7CC4E8` on night. Gold is not a link colour |
+| Focus | A paper ring on night and a night ring on paper (14.29:1 either way). Never a gold ring |
+| Faces | Overpass only for display and body, self-hosted. A system monospace stack is allowed for code, receipts and data, never for headings or running text |
+| Motif | The lane line: gold dashes on night. Used sparingly; it is a signature, not a divider for every section |
+| Never | Gradients, glows, glass panels, cosmic or video backdrops; neutral black with gold |
+
+**The logo is the logo.** The arrow-and-nodes mark keeps its exact shape; only its colour
+changes: gold on night, night on paper. The browser icon is the gold mark on a night tile. The
+black and yellow mark images of the road-stripe period are retired. The marks are copies of the
+brand kit's files at `astro-site/public/images/brand/`, never redrawn or edited here; their
+hashes are recorded in `astro-site/src/styles/brand/KIT-SOURCE.json` and
+`npm run check:brand-kit` fails if a copy differs from the kit or an unrecorded file appears.
+
+**The site is about the team.** Team photographs share one treatment: subject cut out, the
+raised night tile `#17323F` as ground, the same square head-and-shoulders crop
+(`/images/team/raised-night/`). In any section about the team the portraits outweigh every
+decorative mark. Source cut-outs stay outside the repository.
+
+**Colour enters through the token file.** `astro-site/src/styles/tokens.css` holds the palette
+as copies checked against the kit, the semantic tokens and the two surfaces; `DESIGN.md` is the
+working reference. A page or component reads semantic tokens and never a literal.
+
+**The estate bar.** The site sets the one thing `088` lets a carrier vary: its current-property
+accent is now kit gold, 9.31:1 on the bar's `#050506`. Nothing else in the bar changes from
+this repository. Known findings on the shared bar, recorded for the estate and not fixed here:
+its last link is clipped at phone width, it scrolls sideways under 720px, and its own focus
+ring is gold.
+
+**Out of scope, with their own later work:** the operating and financial atlas diagrams keep
+their current colours until a token pass at their sources; the About film opens on the earlier
+orange mark.
+
+Supersedes, for the master site only: the whole "What now holds" table of the road-stripe
+amendment (ground, signage, type and rules, primary action, motif colours, footer), its logo
+file names, its team photo ground, and the 2026-12-01 follow-up's stripe-yellow bar accent.
+Stands: Overpass, the lane line as a motif, "the logo is the logo", "the site is about the
+team", the shared responsibilities table, the review boundaries, and `088`.
+
+### Lines in this file that are out of date
+
+Left as written above because they are the historical record; this is what replaces them.
+
+| Where | Says | Now |
+|---|---|---|
+| "Preserve" | orange arrow mark, Syne, Inter, charcoal surfaces | Replaced on 2026-11-28 and again by this amendment |
+| "Shared responsibilities", network destinations | Company, Labs, Evals, Demos, Learn, Omarchy | The seven-link set and order in `088` |
+| "Shared responsibilities", tokens | "Light/dark and product-specific accents" | For the master site: two declared surfaces, no light and dark toggle. Other properties decide for themselves |
+| "Preserve", second paragraph | JeremyLongshore.com's Geist, silver and amber system | That site has changed since; its own repository is the record |
+| Property list | Six properties | Out of date. `088` holds the current set of bar destinations and carriers |
+| "Selected proof" | A dated Labs result bundle | The homepage no longer shows it |
+
+### The parent brand and the other properties
+
+This amendment changes one site. What it means for the rest of the estate:
+
+- **Only the master site adopts Night & Gold.** No other property changes as a side effect.
+- **The parent brand owns three things:** the estate bar, the mark with its recolour rules, and
+  the partner badge. Everything else belongs to each property.
+- **Properties keep their own grounds, accents and type.** Labs and Evals (serif, navy), Tons
+  of Skills (dark, mono) and Omarchy (paper, orange) serve different readers and should not
+  converge on the parent's look.
+- **Adoption is by copy, never by retyping.** A property that wants the parent palette takes
+  the brand kit's files as hash-checked copies and checks them in CI, as this site does.
+- **The estate bar is the family signature** and the only shared system. Its palette is still
+  the earlier dark zinc and orange. Moving it to the parent palette means a version bump and a
+  re-sync across every carrier, and is a separate decision.
+
+Findings recorded for follow-up, not fixed by this amendment: the partner badge is copied
+across six repositories with no canonical source or checker; three properties still carry the
+retired charcoal and orange look; one property's theme holds two conflicting token sets.
