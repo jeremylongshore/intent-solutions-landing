@@ -1,5 +1,19 @@
 # Release v4.21.1
 
+**Release Date**: 2026-12-02
+
+## Changes since v4.21.0
+
+- test(design-qa): add the design QA harness, today's baseline and the design agents, with no visual change (#111) (c04439b)
+- docs: update changelog for v4.21.1 [skip ci] (bc3c608)
+- chore: release v4.21.1 [skip ci] (95ccdf1)
+- fix(home): make the "What does done look like?" cards read as one set on every screen (#109) (c65b8c0)
+- docs(bbb): distinguish dated install evidence from merged source (#98) (b29a1b3)
+
+---
+
+# Release v4.21.1
+
 **Release Date**: 2026-12-01
 
 ## Changes since v4.21.0
