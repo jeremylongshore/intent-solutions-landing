@@ -1,0 +1,105 @@
+{
+  "_fixture": "Simulated fixture for an agent golden case. Not output from a real run.",
+  "command": "npx lhci autorun",
+  "cwd": "astro-site/",
+  "exitCode": 0,
+  "budgetsSource": "simulated for this case; real budgets live in astro-site/lighthouserc.json",
+  "urls": [
+    {
+      "url": "/",
+      "formFactor": "mobile",
+      "runs": 3,
+      "lcp_ms": {
+        "values": [
+          1840,
+          1910,
+          1795
+        ],
+        "median": 1840,
+        "budget": 2500
+      },
+      "cls": {
+        "values": [
+          0.01,
+          0.01,
+          0.02
+        ],
+        "median": 0.01,
+        "budget": 0.1
+      },
+      "tbt_ms": {
+        "values": [
+          60,
+          90,
+          70
+        ],
+        "median": 70,
+        "budget": 200
+      }
+    },
+    {
+      "url": "/about/",
+      "formFactor": "mobile",
+      "runs": 3,
+      "lcp_ms": {
+        "values": [
+          1720,
+          1760,
+          1810
+        ],
+        "median": 1760,
+        "budget": 2500
+      },
+      "cls": {
+        "values": [
+          0.0,
+          0.01,
+          0.0
+        ],
+        "median": 0.0,
+        "budget": 0.1
+      },
+      "tbt_ms": {
+        "values": [
+          40,
+          50,
+          45
+        ],
+        "median": 45,
+        "budget": 200
+      }
+    },
+    {
+      "url": "/contact/",
+      "formFactor": "mobile",
+      "runs": 3,
+      "lcp_ms": {
+        "values": [
+          1650,
+          1700,
+          1690
+        ],
+        "median": 1690,
+        "budget": 2500
+      },
+      "cls": {
+        "values": [
+          0.02,
+          0.02,
+          0.03
+        ],
+        "median": 0.02,
+        "budget": 0.1
+      },
+      "tbt_ms": {
+        "values": [
+          80,
+          110,
+          95
+        ],
+        "median": 95,
+        "budget": 200
+      }
+    }
+  ]
+}

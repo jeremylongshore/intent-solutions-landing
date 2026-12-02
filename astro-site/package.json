@@ -12,20 +12,26 @@
     "audit:indexability": "node scripts/audit-indexability.mjs",
     "audit:site-map": "node scripts/audit-site-map.mjs",
     "audit:estate-bar": "python3 ../estate-bar/check_estate_bar.py --site company --vendor ../estate-bar --glob 'dist/**/*.html'",
-    "test": "playwright test",
+    "test": "bash scripts/design-qa.sh",
+    "test:journeys": "bash scripts/design-qa.sh tests/journeys",
+    "test:a11y": "bash scripts/design-qa.sh tests/a11y",
+    "test:responsive": "bash scripts/design-qa.sh tests/responsive",
+    "test:visual": "bash scripts/design-qa.sh tests/visual",
+    "test:host": "playwright test",
     "test:ui": "playwright test --ui",
-    "test:headed": "playwright test --headed",
-    "test:debug": "playwright test --debug",
-    "test:report": "playwright show-report",
-    "test:chromium": "playwright test --project=chromium",
-    "test:firefox": "playwright test --project=firefox",
-    "test:webkit": "playwright test --project=webkit",
-    "test:mobile": "playwright test --project='Mobile Chrome' --project='Mobile Safari'",
-    "test:all": "npm run test && npm run test:mobile",
+    "test:report": "playwright show-report tests/reports/playwright-html",
     "test:economics": "node scripts/test-economics.mjs",
     "audit:discovery": "node scripts/audit-discovery.mjs",
     "audit:discovery:live": "node scripts/audit-discovery.mjs --live",
-    "test:discovery": "python3 scripts/test-discovery.py"
+    "test:discovery": "python3 scripts/test-discovery.py",
+    "ratchet": "node scripts/ratchet.mjs",
+    "lint:css": "node scripts/lint-css.mjs",
+    "lint:tokens": "node scripts/lint-tokens.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:baselines": "node scripts/check-baselines.mjs",
+    "qa:static": "npm run lint:css && npm run lint:tokens && npm run check:contrast && npm run selftest:baselines",
+    "perf": "bash scripts/perf.sh",
+    "selftest:baselines": "bash scripts/selftest-check-baselines.sh"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.0",
@@ -54,8 +60,12 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
-    "@playwright/test": "^1.56.0",
-    "axios": "^1.6.2",
-    "dotenv": "^16.3.1"
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "pngjs": "7.0.0",
+    "postcss-html": "2.0.1",
+    "stylelint": "18.1.0",
+    "stylelint-config-html": "2.0.0",
+    "stylelint-config-recommended": "19.1.0"
   }
 }

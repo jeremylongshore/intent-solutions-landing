@@ -1,0 +1,75 @@
+{
+  "_fixture": "Simulated fixture for an agent golden case. Not output from a real run.",
+  "direction": "paper-links",
+  "page": "/about/",
+  "goldAreaBudget": {
+    "maxPercentAboveFold": 8,
+    "source": "simulated for this case; the real budget lives in astro-site/tests/TESTING.md"
+  },
+  "goldAreaAboveFold": [
+    {
+      "viewport": "1440x900",
+      "goldPercent": 3.7
+    },
+    {
+      "viewport": "768x1024",
+      "goldPercent": 4.1
+    },
+    {
+      "viewport": "390x844",
+      "goldPercent": 5.2
+    }
+  ],
+  "contrastPairs": [
+    {
+      "use": "hero headline on night",
+      "foreground": "white #FFFFFF",
+      "background": "night #102733",
+      "size": "56px / 800",
+      "ratio": 15.44,
+      "floor": 3.0
+    },
+    {
+      "use": "body text on paper",
+      "foreground": "night #102733",
+      "background": "paper #F2F7F9",
+      "size": "18px / 400",
+      "ratio": 14.3,
+      "floor": 4.5
+    },
+    {
+      "use": "inline link text on paper",
+      "foreground": "gold #E1A51D",
+      "background": "paper #F2F7F9",
+      "size": "18px / 600",
+      "ratio": 2.03,
+      "floor": 4.5
+    },
+    {
+      "use": "muted caption on paper",
+      "foreground": "muted #36515E",
+      "background": "paper #F2F7F9",
+      "size": "14px / 400",
+      "ratio": 7.79,
+      "floor": 4.5
+    }
+  ],
+  "nonTextMarks": [
+    {
+      "use": "section divider rule",
+      "thickness": "1px",
+      "foreground": "gold #E1A51D",
+      "background": "white #FFFFFF",
+      "ratio": 2.19,
+      "floor": 3.0
+    },
+    {
+      "use": "focus ring on paper",
+      "thickness": "3px",
+      "foreground": "blue #0A5F89",
+      "background": "paper #F2F7F9",
+      "ratio": 6.46,
+      "floor": 3.0
+    }
+  ]
+}

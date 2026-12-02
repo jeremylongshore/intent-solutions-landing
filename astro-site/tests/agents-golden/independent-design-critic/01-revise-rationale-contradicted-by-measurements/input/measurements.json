@@ -1,0 +1,65 @@
+{
+  "_fixture": "Simulated fixture for an agent golden case. Not output from a real run.",
+  "direction": "hero-b",
+  "page": "/",
+  "goldAreaBudget": {
+    "maxPercentAboveFold": 8,
+    "source": "simulated for this case; the real budget lives in astro-site/tests/TESTING.md"
+  },
+  "goldAreaAboveFold": [
+    {
+      "viewport": "1440x900",
+      "goldPercent": 58.4
+    },
+    {
+      "viewport": "768x1024",
+      "goldPercent": 63.1
+    },
+    {
+      "viewport": "390x844",
+      "goldPercent": 71.9
+    }
+  ],
+  "contrastPairs": [
+    {
+      "use": "hero headline",
+      "foreground": "night #102733",
+      "background": "gold #E1A51D",
+      "size": "64px / 800",
+      "ratio": 7.06,
+      "floor": 3.0
+    },
+    {
+      "use": "hero supporting line",
+      "foreground": "white #FFFFFF",
+      "background": "gold #E1A51D",
+      "size": "18px / 400",
+      "ratio": 2.19,
+      "floor": 4.5
+    },
+    {
+      "use": "navigation links",
+      "foreground": "night #102733",
+      "background": "gold #E1A51D",
+      "size": "16px / 600",
+      "ratio": 7.06,
+      "floor": 4.5
+    },
+    {
+      "use": "primary button label",
+      "foreground": "gold #E1A51D",
+      "background": "night #102733",
+      "size": "16px / 700",
+      "ratio": 7.06,
+      "floor": 4.5
+    },
+    {
+      "use": "section body on paper",
+      "foreground": "night #102733",
+      "background": "paper #F2F7F9",
+      "size": "18px / 400",
+      "ratio": 14.3,
+      "floor": 4.5
+    }
+  ]
+}

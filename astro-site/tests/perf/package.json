@@ -1,0 +1,10 @@
+{
+  "name": "intentsolutions-perf-budget",
+  "private": true,
+  "description": "Lighthouse CI, kept out of the site's own dependencies so the production build never installs it. Installed only by the pre-deploy gate: npm ci --prefix tests/perf.",
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "devDependencies": {
+    "@lhci/cli": "0.16.1"
+  }
+}

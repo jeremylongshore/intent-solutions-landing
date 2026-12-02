@@ -62,16 +62,19 @@ bun run build            # Production build → dist/
 bun run preview          # Preview production build
 bun run audit:indexability  # SEO regression guard (sitemap/canonical/title/404)
 
-# Testing (Playwright)
-bun run test             # All E2E tests headless
-bun run test:ui          # Interactive Playwright UI
-bun run test:headed      # Run with visible browser
-bun run test:debug       # Step-through debugging
-bun run test:chromium    # Desktop Chrome only
-bun run test:mobile      # Mobile Chrome + Safari
-bun run test:report      # Open last HTML report
-npx playwright test tests/<spec-file>.spec.ts  # Single test
+# Design QA (needs a build; browser checks need Docker). Standard: tests/TESTING.md
+npm run qa:static        # CSS validity, raw-colour ratchet, contrast matrix
+npm test                 # Every browser check, in the pinned Playwright container
+npm run test:visual      # One folder: also test:journeys, test:a11y, test:responsive
+npm run ratchet          # Compare measurements with tests/baselines/ after npm test
+npm run perf             # Lighthouse CI, three runs per page
+npm run test:report      # Open the last HTML report
+bash scripts/design-qa.sh tests/journeys/site.spec.ts   # Single spec
 ```
+
+Never regenerate a screenshot baseline to make a failure pass. A baseline change needs a
+`tests/visual/BASELINE-LOG.md` row and a harness re-pin (`scripts/audit-harness init` from
+the repository root); the steps are in `astro-site/tests/TESTING.md`.
 
 ## Architecture
 
@@ -87,7 +90,7 @@ Pages are static Astro files; interactive sections use React islands with `clien
 - **Pages**: `src/pages/*.astro` — File-based routing, static content
 - **Layout**: `src/layouts/Layout.astro` — SEO (astro-seo), Organization + WebSite JSON-LD, Umami analytics, `noindex` prop for utility pages
 - **React Islands**: `src/components/*.tsx` — the contact form and footer; no animation libraries (removed with the unreachable components on 2026-10-24)
-- **Styles**: `src/styles/global.css` — Tailwind 4 + charcoal slate theme
+- **Styles**: `src/styles/global.css` — Tailwind 4 + the colour and font tokens (road-stripe values today; see Design System)
 
 ### SEO posture (pinned 2026-05-25, see `000-docs/079-OD-AUDT`)
 
@@ -118,16 +121,21 @@ The legacy `astro-site/functions/` Cloud Functions directory was removed on 2026
 
 ### Testing Infrastructure
 
-- Playwright config at `astro-site/playwright.config.ts`. `tests/` contains `fixtures/`, `helpers.cjs`, `PRE-LAUNCH-CHECKLIST.md`, `TESTING-QUICK-START.md`, and artifact dirs — no `*.spec.*` files yet (spec scaffolding still needed).
-- Test server auto-starts on port 8080 (`bun run dev --port 8080`).
-- Projects: Desktop Chrome/Firefox/Safari, iPhone 12/12 Pro, Pixel 5, iPad Pro.
-- Failure artifacts: `tests/screenshots/`, `tests/videos/`, `tests/reports/`.
+- **Standard of record: `astro-site/tests/TESTING.md`** (thresholds, the route and width matrix, how to change a baseline). Practice and agents: `000-docs/095-OD-STND-design-engineering-practice.md`.
+- One Playwright config (`astro-site/playwright.config.ts`), four projects: `chromium`, `firefox`, `webkit`, `iphone-emulated` (WebKit with an iPhone profile; emulation, not a device). Routes and widths live in `tests/routes.ts`.
+- Specs: `tests/journeys/`, `tests/a11y/` (axe), `tests/responsive/` (overflow, tap targets, focus not obscured), `tests/visual/` (screenshots, gold-area budget).
+- Browser checks run in the pinned Playwright container (`scripts/qa-container.sh`), which is what makes screenshots comparable. The suite makes no network calls: fonts replay from `tests/fixtures/fonts.har`.
+- Existing debt is held by ratchets in `tests/baselines/` (a count may fall freely; a rise needs a `RATCHET-LOG.md` row). Do not add `|| true` to a gate.
+- `npm run ratchet` also fails a run in which any expected check or screenshot did not run. A single-spec run wipes the last measurements on purpose; use `npm run ratchet -- --only <name>` after a partial run.
+- Thresholds, baselines and workflows are hash-pinned: `scripts/audit-harness verify` (repository root). Editing any pinned file, including a workflow, needs `scripts/audit-harness init` in the same pull request.
+- Reports: `tests/reports/` and `test-results/` (both ignored).
+- Project subagents for design work are in `.claude/agents/`; each file states what it may write.
 
 ### CI/CD (GitHub Actions)
 
 **Deploy VPS** (`.github/workflows/deploy-vps.yml`):
 - Triggers on push to main (paths `astro-site/**` or the workflow itself) and manual dispatch.
-- Pre-deploy gate runs `npm ci` + `npm run build` + `npm run audit:indexability` + line-length cap check.
+- Pre-deploy gate runs `npm ci` + `npm run build` + the indexability, site-map, discovery and estate-bar audits + the design QA gates (harness verify, `qa:static`, the baseline guard, browser checks in the pinned container, ratchets and run completeness, Lighthouse) + the Python browser journeys.
 - Deploy job uses the reusable `jeremylongshore/.github` `vps-deploy.yml` — Tailscale OIDC → force-command SSH on the VPS → `/usr/local/sbin/deploy-intentsolutions` does `git fetch + npm ci + astro build + atomic rsync` to `/srv/intentsolutions/dist`. Health check at `https://intentsolutions.io/healthz`.
 - Smoke validation: `.ok == true` on the healthz response.
 - **Known issue**: when the Tailscale OIDC trust credential at `login.tailscale.com/admin/settings/trust-credentials` is broken, automated deploy fails at the "Connect Tailscale" step (HTTP 403). Manual fallback: `ssh intentsolutions '/usr/local/sbin/deploy-intentsolutions'`, run as the `intentsolutions` user exactly as the CI force-command does. **Never with sudo**: a root run leaves root-owned files in `/srv/intentsolutions/` that the next unprivileged CI deploy cannot overwrite (cleaned up 2026-10-17). The same rule applies to every `/usr/local/sbin/deploy-*` script. Tracked as bead `OPS-b78`; the Tailscale trial expiry that blocks CI deploys is intent-os bead "Tailscale trial expired".
@@ -138,20 +146,20 @@ The legacy `astro-site/functions/` Cloud Functions directory was removed on 2026
 
 ## Design System
 
-Theme in `src/styles/global.css` (Charcoal Slate / Theme 7). Every colour and font goes through a token in its `:root` block (`--intent-*`, `--font-body`, `--font-display`); do not write literal hex/rgb or `font-family` values in pages or components. Its first lines are the Hallmark check stamp (waivers, rewordings and dismissals on the record); keep them current when the homepage changes and re-run `node ~/.claude/skills/hallmark/scripts/sloplint.mjs` with `--render` where the skill is installed.
+Tokens are in `src/styles/global.css`. Every colour and font goes through a token in its `:root` block (`--intent-*`, `--font-body`, `--font-display`); do not write literal hex/rgb or `font-family` values in pages or components. `npm run lint:tokens` fails a new literal. Its first lines are the Hallmark check stamp (waivers, rewordings and dismissals on the record); keep them current when the homepage changes and re-run `node ~/.claude/skills/hallmark/scripts/sloplint.mjs` with `--render` where the skill is installed.
 
 
 | Class | Purpose |
 |-------|---------|
 | `card-slate` | Semi-transparent cards with backdrop blur (not used on the homepage) |
-| `btn-primary` | Established action styling; homepage uses scoped orange primary buttons |
+| `btn-primary` | Sign-black button with a stripe-yellow label; the homepage has its own scoped `.button.primary` (the two differ; see audit `093`) |
 | `btn-secondary` | Transparent with zinc border |
 | `btn-sm` | Smaller button padding |
 | `text-hero` | 3.5rem/2.5rem mobile hero text |
 | `text-h1` | Heading size with tight tracking |
 | `transition-smooth` | Cubic-bezier transitions |
 
-Current brand: orange branching-arrow mark, charcoal/zinc surfaces, Syne display and Inter body text. Preserve this identity. The contact form is a React island; core company and directory content is static Astro. Legacy animation libraries and components are not visual authority for current pages.
+Identity in the code today: road-stripe (the 2026-11-28 amendment to `000-docs/084`): stripe yellow `#FFC21A` on the nav, hero and closing band, sign black type, white page, Overpass throughout. **Night & Gold (night `#102733`, gold as an accent) was decided on 2026-12-01 and is not in this repository yet**; the move is tracked in issue #110, and `000-docs/093` records the state it starts from. `084` is the brand rule of record; where it and this paragraph disagree, `084` wins. The contact form is a React island; core company and directory content is static Astro. Legacy animation libraries and components are not visual authority for current pages.
 
 ## Key Pages
 
@@ -197,7 +205,7 @@ Astro page routes are slash-terminated; standalone generated diagrams intentiona
 
 This repo participates in the **Intent Solutions Testing SOP** per `~/.claude/CLAUDE.md` § "Intent Solutions Testing SOP" and the VPS-as-the-home program (`OPS-5nm`, Priority 6).
 
-**Installed**: `@intentsolutions/audit-harness v0.1.0` vendored at `.audit-harness/` with wrapper at `scripts/audit-harness`.
+**Installed**: `@intentsolutions/audit-harness` v1.4.0 vendored at `.audit-harness/` (see its `PROVENANCE`) with wrapper at `scripts/audit-harness`. Initialised 2026-12-02: `.harness-hash` pins the workflows plus the files listed in `.harness-hash-extra-patterns`.
 
 **Commands**: `scripts/audit-harness {verify, init, list, escape-scan --staged}`.
 

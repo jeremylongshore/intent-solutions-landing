@@ -1,0 +1,13 @@
+{
+  "_fixture": "Simulated fixture for an agent golden case. Not output from a real run.",
+  "command": "npx playwright test tests/visual",
+  "cwd": "astro-site/",
+  "ranInPinnedImage": true,
+  "exitCode": 0,
+  "comparisons": {
+    "total": 54,
+    "match": 54,
+    "different": 0
+  },
+  "baselineFilesChangedSinceBase": []
+}

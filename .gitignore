@@ -52,8 +52,11 @@ Thumbs.db
 .dolt/
 *.db
 
-# Local agent / tooling state — never committed
-.claude/
+# Local agent / tooling state is never committed. The one exception is the
+# project subagent definitions, which are reviewed source (see the design
+# engineering practice document in 000-docs).
+.claude/*
+!.claude/agents/
 .beads/.beads-credential-key
 .beads/export-state.json
 .beads/push-state.json

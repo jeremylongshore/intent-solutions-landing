@@ -1,0 +1,11 @@
+{
+  "scripts/build-financial-diagrams.mjs": 15,
+  "src/components/Footer.tsx": 4,
+  "src/diagrams/atlas-render.mjs": 8,
+  "src/diagrams/economics-charts.mjs": 7,
+  "src/diagrams/operating-atlas.css": 54,
+  "src/pages/about.astro": 1,
+  "src/pages/estate.astro": 35,
+  "src/styles/bbb.css": 2,
+  "src/styles/economics.css": 20
+}

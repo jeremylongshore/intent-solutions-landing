@@ -1,0 +1,48 @@
+# Files the audit harness pins in addition to its defaults (workflows and
+# tests/TESTING.md patterns). One glob per line, relative to the repository
+# root. After a reviewed change to any of these, run `scripts/audit-harness init`
+# and commit `.harness-hash` in the same pull request.
+
+# Thresholds of record for the design QA gates
+astro-site/tests/TESTING.md
+astro-site/tests/contrast/pairs.json
+astro-site/playwright.config.ts
+astro-site/lighthouserc.json
+astro-site/.stylelintrc.json
+
+# The checks themselves. A threshold lives in code as much as in a number:
+# narrowing a detector or dropping a width loosens the gate just the same.
+astro-site/tests/routes.ts
+astro-site/tests/**/*.spec.ts
+astro-site/tests/support/*.ts
+astro-site/scripts/ratchet.mjs
+astro-site/scripts/lint-tokens.mjs
+astro-site/scripts/lint-css.mjs
+astro-site/scripts/check-contrast.mjs
+astro-site/scripts/check-baselines.mjs
+astro-site/scripts/selftest-check-baselines.sh
+astro-site/scripts/qa-container.sh
+astro-site/scripts/design-qa.sh
+astro-site/scripts/perf.sh
+
+# What the gate commands are, and the tool versions they run
+astro-site/package.json
+astro-site/package-lock.json
+astro-site/tests/perf/package.json
+astro-site/tests/perf/package-lock.json
+
+# This list, and the verifier that reads it
+.harness-hash-extra-patterns
+scripts/audit-harness
+.audit-harness/scripts/harness-hash.sh
+
+# Ratchet baselines (existing debt, which may only fall) and the two logs
+astro-site/tests/baselines/*.json
+astro-site/tests/baselines/RATCHET-LOG.md
+astro-site/tests/visual/BASELINE-LOG.md
+
+# Screenshot baselines (the committed CI matrix)
+astro-site/tests/visual/__screenshots__/ci/**/*.png
+
+# The recorded font responses the screenshots render with
+astro-site/tests/fixtures/fonts.har

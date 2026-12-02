@@ -46,6 +46,18 @@ jobs:
         working-directory: astro-site
     steps:
       - uses: actions/checkout@v6
+        with:
+          # Two commits: on a pull request HEAD is the merge commit and HEAD^1
+          # is the base branch tip, which is what the baseline guard compares
+          # against.
+          fetch-depth: 2
+
+      - name: Thresholds and baselines are the pinned ones
+        # First, before any time is spent: .harness-hash pins the thresholds,
+        # ratchet baselines, screenshots, specs, gate scripts and workflows.
+        # Exit 2 means one changed without a reviewed re-pin.
+        working-directory: .
+        run: scripts/audit-harness verify
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -95,6 +107,40 @@ jobs:
           fi
           echo "build artifacts present (max line: $MAX_LINE chars)"
 
+      - name: CSS validity, colour tokens and contrast matrix
+        # Static design gates (tests/TESTING.md). Existing debt is held by
+        # ratchets in tests/baselines/: a count may fall, never rise.
+        run: npm run qa:static
+
+      - name: Baselines changed only as the rules allow
+        # Screenshots and browser version need a BASELINE-LOG row; a ratchet
+        # count may fall freely and needs a RATCHET-LOG row to rise. Compared
+        # against the base: the pull request's base branch tip, or on a push
+        # the commit main pointed at before it (which a multi-commit push
+        # leaves more than one commit back, so it is fetched by name).
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base="HEAD^1"
+          if [ "$EVENT" = "push" ] && [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+            base="$BEFORE"
+          fi
+          npm run check:baselines -- "$base"
+
+      - name: Browser checks in the pinned container
+        # Journeys, console errors, overflow, tap targets, focus, axe and
+        # screenshots, in Chromium, Firefox, WebKit and an emulated iPhone.
+        # The container image matches the pinned @playwright/test version, so
+        # screenshots render the same here as where the baselines were made.
+        run: |
+          bash scripts/design-qa.sh
+          npm run ratchet
+
+      - name: Lighthouse budgets (three runs per page, median)
+        run: npm run perf
+
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -118,8 +164,26 @@ jobs:
           curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent http://127.0.0.1:49731/ > /dev/null
           python scripts/test-brand-polish.py http://127.0.0.1:49731
           python scripts/test-discovery.py http://127.0.0.1:49731
-          export ECONOMICS_CHROME="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          node scripts/test-economics-browser.mjs http://127.0.0.1:49731
+          # This script drives the browser through @playwright/test, so it runs
+          # in the container that carries the matching browser build (it used
+          # the Python runtime's older Chromium, which the pinned version does
+          # not support). It needs the full Chromium, not the headless shell:
+          # the figure-expand check uses the Fullscreen API. The container
+          # shares the host network, so it reaches the preview started above.
+          # Its screenshots and receipt go under tests/reports so the artifact
+          # step below keeps them when something fails.
+          bash scripts/qa-container.sh bash -c 'ECONOMICS_SCREENSHOTS=tests/reports/economics ECONOMICS_CHROME="$(node -e "console.log(require(\"@playwright/test\").chromium.executablePath())")" node scripts/test-economics-browser.mjs http://127.0.0.1:49731'
+
+      - name: Keep the browser reports when a check fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: design-qa-reports
+          path: |
+            astro-site/tests/reports/
+            astro-site/test-results/
+          retention-days: 14
+          if-no-files-found: ignore
 
   deploy:
     if: github.event_name != 'pull_request'
