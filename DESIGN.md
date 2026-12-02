@@ -42,7 +42,9 @@ All colour lives in `astro-site/src/styles/tokens.css`.
      the alpha variants): today's identity. They are removed after the redesign.
 2. **Tier 2, semantic tokens.** Named for the job: `--surface-page`, `--text-primary`,
    `--action-primary-bg`, `--focus-ring`, `--link` and the rest. Each points at one primitive
-   with `var()`. Never a literal.
+   with `var()`. Never a literal. `--accent` is for accent text and must meet 4.5:1;
+   `--accent-decor` is for non-text marks (dashes, bullet dots, underline colour, the monogram)
+   and needs 3:1.
 3. **Tier 3, surface modes.** `[data-surface="night"]` and `[data-surface="paper"]` each
    redefine the full Tier 2 set from `--kit-*` and `--derived-*` only.
 
@@ -205,7 +207,8 @@ declaration's trailing comment. Regenerate with `npm run design:table -- --write
 | `--text-primary` | 2 | `#151513` | `#F2F7F9` | `#102733` | body text and headings |
 | `--text-secondary` | 2 | `#302F2B` | `#9EB3BD` | `#36515E` | secondary text and ledes |
 | `--text-muted` | 2 | `#4F4D46` | `#9EB3BD` | `#36515E` | supporting text, labels and captions |
-| `--accent` | 2 | `#FFC21A` | `#E1A51D` | `#7F5606` | highlight marks, never body text; today stripe yellow |
+| `--accent` | 2 | `#FFC21A` | `#E1A51D` | `#7F5606` | accent text such as step numbers and numeral markers; must meet 4.5; today stripe yellow |
+| `--accent-decor` | 2 | `#FFC21A` | `#E1A51D` | `#A87410` | decorative marks only (dashes, bullet dots, underline colour, the monogram); never text; 3:1 is enough |
 | `--action-primary-bg` | 2 | `#151513` | `#E1A51D` | `#102733` | fill of the one primary button |
 | `--action-primary-fg` | 2 | `#FFC21A` | `#102733` | `#F2F7F9` | label of the primary button |
 | `--action-primary-bg-hover` | 2 | `#000000` | `#EDB93F` | `#1E4050` | primary button fill on hover |

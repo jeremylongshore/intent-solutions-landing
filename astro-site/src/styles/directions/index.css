@@ -1,14 +1,125 @@
 /* Direction overrides (preview/directions only).
  *
  * Direction C is the default: the surface blocks in tokens.css already resolve every Tier 2
- * token for night and paper, so C needs nothing here.
+ * token for night and paper. Directions A and B change what the Tier 2 tokens resolve to on a
+ * surface, scoped by the direction attribute Layout.astro sets on <html>. Which surface each
+ * region of a page gets is decided in src/data/direction.ts, not here.
  *
- * Directions A and B change what the Tier 2 tokens resolve to on a surface, scoped by the
- * direction attribute that Layout.astro sets on <html>, for example:
+ * Tokens are redefined on the [data-surface] element itself, because a custom property that
+ * refers to another is resolved where it is declared.
  *
- *   html[data-direction="a"] [data-surface="night"] { --surface-page: ...; }
- *   html[data-direction="b"] [data-surface="paper"] { ... }
- *
- * Which surface each region of a page gets is decided in src/data/direction.ts, not here.
- * Override Tier 2 tokens only, pointing at Tier 1 primitives in tokens.css; no literals.
+ * Sections, in order:
+ *   1. Direction A, obsidian and gold: palette, night surface, region steps.
+ *   2. Direction B, light editorial: region steps.
+ *   3. Direction C, Night & Gold: region steps.
  */
+
+/* ========================================================================================== */
+/* 1. Direction A: obsidian and gold                                                           */
+/* ========================================================================================== */
+
+/* 1a. Palette. The six brief values are taken as given; every value after them is derived for
+   a job the brief does not define. Ratios: WCAG 2, truncated to two decimals. The obsidian
+   palette has no primitive in tokens.css, so its literals are declared once, here. */
+html[data-direction="a"] {
+  --a-obsidian: #101214; /* brief: primary background */
+  --a-graphite: #1C2025; /* brief: secondary surfaces and cards */
+  --a-gold: #EABF45; /* brief: brand identity, primary actions; 10.76 on obsidian, 9.38 on graphite */
+  --a-platinum: #F5F5F2; /* brief: headlines, primary text; 17.18 on obsidian, 14.98 on graphite */
+  --a-steel: #B5B8BE; /* brief: supporting text; 9.44 on obsidian, 8.23 on graphite */
+  --a-bronze: #896500; /* brief: decorative accents; 3.50 on obsidian, 3.06 on graphite: large type and marks only */
+  --a-gold-hover: #F3CF6B; /* derived: gold button hover; obsidian label 12.46 */
+  --a-gold-active: #C9A036; /* derived: gold button pressed; obsidian label 7.65 */
+  --a-boundary: #767A82; /* derived: control boundary; 4.35 on obsidian, 3.80 on graphite */
+  --a-divider: #2B3038; /* derived: decorative divider and disabled fill; 1.41 on obsidian, 1.23 on graphite, by design */
+}
+
+/* 1b. The night surface as A resolves it. Every region in A is night. */
+html[data-direction="a"] [data-surface="night"] {
+  --surface-page: var(--a-obsidian);
+  --surface-raised: var(--a-graphite);
+  --surface-inset: var(--a-obsidian);
+  --text-primary: var(--a-platinum);
+  --text-secondary: var(--a-steel);
+  --text-muted: var(--a-steel);
+  --accent: var(--a-gold);
+  --action-primary-bg: var(--a-gold);
+  --action-primary-fg: var(--a-obsidian); /* 10.76 on gold */
+  --action-primary-bg-hover: var(--a-gold-hover);
+  --action-primary-bg-active: var(--a-gold-active);
+  --action-primary-bg-disabled: var(--a-divider);
+  --action-primary-fg-disabled: var(--a-steel); /* 6.67 on the disabled fill */
+  --action-secondary-bg: var(--derived-clear);
+  --action-secondary-fg: var(--a-platinum);
+  --action-secondary-border: var(--a-boundary);
+  --action-secondary-bg-hover: var(--a-graphite);
+  --action-secondary-fg-hover: var(--a-platinum);
+  --border: var(--a-boundary);
+  --border-strong: var(--a-steel);
+  --divider: var(--a-divider);
+  --focus-ring: var(--a-platinum);
+  --status-success: var(--derived-success-night); /* 9.98 on obsidian, 8.70 on graphite */
+  --status-warning: var(--derived-warning-night); /* 13.01 on obsidian, 11.35 on graphite */
+  --status-error: var(--derived-error-night); /* 9.25 on obsidian, 8.06 on graphite */
+  --nav-bg: var(--a-graphite);
+  --nav-fg: var(--a-platinum);
+  --link: var(--a-platinum); /* told from steel body text by its underline */
+  --link-hover: var(--a-gold); /* hover state only; the focus ring stays platinum */
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+
+/* 1c. Graphite is the secondary neutral: the navigation (which also parts it from the estate
+   bar's near-black), the alternate section and the footer. On a graphite ground the raised step
+   and the outlined-button hover drop back to obsidian, so no surface has more than two steps. */
+html[data-direction="a"] [data-surface="night"][data-region="nav"],
+html[data-direction="a"] [data-surface="night"][data-region="section-alt"],
+html[data-direction="a"] [data-surface="night"][data-region="footer"] {
+  --surface-page: var(--a-graphite);
+  --surface-raised: var(--a-obsidian);
+  --surface-inset: var(--a-graphite);
+  --action-secondary-bg-hover: var(--a-obsidian);
+}
+
+/* 1d. Bronze is declared but not assigned to any token. The only Tier 2 accent, --accent, is
+   also read as text at body sizes (explainer step numbers at 1.2rem, contact step markers), and
+   bronze reaches 3.50 on obsidian and 3.06 on graphite, under the 4.5 text needs. A first pass
+   that set --accent to bronze inside sections produced 22 new axe contrast failures. Bronze
+   needs a decorative-only token (see the report). */
+
+/* ========================================================================================== */
+/* 2. Direction B: light editorial                                                             */
+/* ========================================================================================== */
+
+/* The alternate section takes the paper surface's white step as its ground, so consecutive
+   reading sections part by one value step as well as the 2px night rule; its raised step drops
+   back to paper. */
+html[data-direction="b"] [data-surface="paper"][data-region="section-alt"] {
+  --surface-page: var(--kit-white);
+  --surface-raised: var(--kit-paper);
+  --surface-inset: var(--kit-white);
+  --action-secondary-bg-hover: var(--kit-paper);
+}
+
+/* ========================================================================================== */
+/* 3. Direction C: Night & Gold, night-led                                                     */
+/* ========================================================================================== */
+
+/* The footer takes night's raised step as its ground, so the closing block and the footer, both
+   night and adjacent, part by one value step as well as the closing block's 2px rule. Its raised
+   step drops back to night. On #17323F: paper 12.43, muted-on-night 6.15, link-night 6.97,
+   gold 6.13 (tokens.css). */
+html[data-direction="c"] [data-surface="night"][data-region="footer"] {
+  --surface-page: var(--derived-raised-night);
+  --surface-raised: var(--kit-night);
+  --surface-inset: var(--derived-raised-night);
+  --action-secondary-bg-hover: var(--kit-night);
+}
+
+/* The same white step as B for the alternate reading section. */
+html[data-direction="c"] [data-surface="paper"][data-region="section-alt"] {
+  --surface-page: var(--kit-white);
+  --surface-raised: var(--kit-paper);
+  --surface-inset: var(--kit-white);
+  --action-secondary-bg-hover: var(--kit-paper);
+}

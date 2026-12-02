@@ -352,7 +352,10 @@ html { scroll-padding-top: calc(4rem + 2px + 45px); }
   color: var(--text-secondary);
   margin-bottom: 0.25rem;
 }
-.prose-field-notes li::marker {
+.prose-field-notes ul > li::marker {
+  color: var(--accent-decor);
+}
+.prose-field-notes ol > li::marker {
   color: var(--accent);
 }
 .prose-field-notes blockquote {

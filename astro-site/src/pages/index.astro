@@ -101,23 +101,23 @@ const method = [
 
         <aside class="system-map" aria-label="What we define with you">
           <h2 class="map-title">What does done look like?</h2>
-          <div class="map-node map-parent">
+          <div class="map-node map-parent" {...region('card')}>
             <strong>The work</strong>
             <p>A task your team needs completed, the information it depends on, and what must stay under human control.</p>
           </div>
           <div class="map-connector" aria-hidden="true"><span></span></div>
           <div class="map-pair">
-            <a class="map-node" href="#proof">
+            <a class="map-node" href="#proof" {...region('card')}>
               <strong>The evidence</strong>
               <p>A way to check the result, including what failed.</p>
             </a>
-            <a class="map-node" href="#method">
+            <a class="map-node" href="#method" {...region('card')}>
               <strong>The operation</strong>
               <p>An owner, monitoring, a failure response, and knowledge your team can carry forward.</p>
             </a>
           </div>
           <div class="map-separate">
-            <a class="map-node" href="/contact/?door=outcome">
+            <a class="map-node" href="/contact/?door=outcome" {...region('card')}>
               <strong>The next step</strong>
               <p>Send the outcome you need. We review the request and answer whether it is a fit.</p>
             </a>
@@ -221,7 +221,7 @@ const method = [
       <div class="wrap">
         <ul class="team-people" aria-label="Intent Solutions team">
           {team.map((member) => (
-            <li class="team-person">
+            <li class="team-person" {...region('card')}>
               <img src={teamPhoto(member.photo)} alt={`${member.name}, ${member.title}`} width="72" height="72" loading="lazy" decoding="async" />
               <div>
                 <p class="team-person-name">{member.name}</p>
@@ -297,7 +297,7 @@ const method = [
 
   /* The road centre line: a band on its own surface with accent dashes, under the hero and over the close. */
   .lane-line { display: flex; align-items: center; height: 1.6rem; overflow: hidden; }
-  .lane-line span { flex: 1; height: 0.35rem; background: repeating-linear-gradient(90deg, var(--accent) 0 4rem, transparent 4rem 7rem); }
+  .lane-line span { flex: 1; height: 0.35rem; background: repeating-linear-gradient(90deg, var(--accent-decor) 0 4rem, transparent 4rem 7rem); }
 
   .hero-grid {
     position: relative;
@@ -356,16 +356,16 @@ const method = [
   .map-node {
     display: block;
     padding: 1rem;
-    background: var(--surface-raised);
+    background: var(--surface-page);
     border: 2px solid var(--border-strong);
     border-radius: 0.6rem;
-    color: inherit;
+    color: var(--text-primary);
     text-decoration: none;
-    transition: border-color 160ms ease, transform 160ms ease;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
   }
 
   a.map-node:hover,
-  a.map-node:focus-visible { border-color: var(--text-primary); transform: translateY(-2px); }
+  a.map-node:focus-visible { background: var(--surface-raised); border-color: var(--text-primary); transform: translateY(-2px); }
   a.map-node:active { transform: translateY(0); }
   .map-node strong { display: block; color: var(--text-primary); font-family: var(--font-display); font-size: 1.05rem; font-weight: 900; }
   .map-node p { margin: 0.3rem 0 0; color: var(--text-muted); font-size: 0.84rem; line-height: 1.5; }
@@ -434,7 +434,7 @@ const method = [
   .receipt:nth-child(-n + 2) { border-bottom: 1px solid var(--divider); }
   .receipt h3 { max-width: 28rem; margin: 0 0 0.7rem; color: var(--text-primary); font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; }
   .receipt p { max-width: 30rem; margin: 0 0 1.4rem; color: var(--text-muted); font-size: 0.88rem; line-height: 1.65; }
-  .receipt strong { color: var(--text-primary); font-size: 0.86rem; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+  .receipt strong { color: var(--text-primary); font-size: 0.86rem; text-decoration: underline; text-decoration-color: var(--accent-decor); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
   .field-note-link { margin: 1.5rem 0 0; color: var(--text-muted); font-size: 0.82rem; text-align: right; }
   .field-note-link a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
   .field-note-link a:hover,
@@ -452,14 +452,14 @@ const method = [
   .method-list p { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
 
   .team-grid { display: grid; grid-template-columns: 10rem minmax(0, 45rem); align-items: start; justify-content: center; gap: clamp(2rem, 6vw, 5rem); }
-  .team .team-grid > .team-mark { margin: 0; color: var(--accent); font-family: var(--font-display); font-size: clamp(5rem, 12vw, 9rem); font-weight: 900; letter-spacing: -0.08em; line-height: 0.8; }
+  .team .team-grid > .team-mark { margin: 0; color: var(--accent-decor); font-family: var(--font-display); font-size: clamp(5rem, 12vw, 9rem); font-weight: 900; letter-spacing: -0.08em; line-height: 0.8; }
   .team h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
   .team div > p { color: var(--text-muted); line-height: 1.75; }
   .team a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-size: 0.92rem; font-weight: 800; text-decoration: underline; text-underline-offset: 0.2em; }
   .team a:hover,
   .team a:focus-visible { color: var(--link-hover); }
   .team-people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: 0; list-style: none; }
-  .team-person { display: flex; align-items: center; gap: 1rem; min-width: 0; padding: 1rem 1.1rem; background: var(--surface-raised); border: 2px solid var(--border-strong); border-radius: 0.6rem; }
+  .team-person { display: flex; align-items: center; gap: 1rem; min-width: 0; padding: 1rem 1.1rem; background: var(--surface-page); color: var(--text-primary); border: 2px solid var(--border-strong); border-radius: 0.6rem; }
   .team-person img { flex: 0 0 72px; width: 72px; height: 72px; border-radius: 0.45rem; border: 2px solid var(--border-strong); object-fit: cover; }
   .team-person > div { min-width: 0; }
   .team-people .team-person-name { margin: 0 0 0.2rem; color: var(--text-primary); font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; line-height: 1.25; }

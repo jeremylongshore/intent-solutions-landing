@@ -41,7 +41,8 @@ const surfaces: Record<Region, Record<Direction, Surface>> = {
   closing: { a: 'night', b: 'paper', c: 'night' },
   footer: { a: 'night', b: 'night', c: 'night' },
   'action-bar': { a: 'night', b: 'paper', c: 'night' },
-  card: { a: 'night', b: 'night', c: 'paper' },
+  // A card region is a night chip: it contrasts on a paper section and sits flush on a night one.
+  card: { a: 'night', b: 'night', c: 'night' },
 };
 
 export function surface(region: Region): Surface {

@@ -263,7 +263,7 @@ const faqJsonLd = {
         <div class="ledger team-ledger">
           <div class="team-profiles">
             {team.map((member) => (
-              <article class="team-profile" id={member.id}>
+              <article class="team-profile" id={member.id} {...region('card')}>
                 <img src={teamPhoto(member.photo)} alt={member.name} width="96" height="96" loading="lazy" decoding="async" />
                 <div>
                   <h3>{member.name}</h3>
@@ -419,7 +419,7 @@ const faqJsonLd = {
   .film video:focus-visible { outline-offset: 4px; }
   .film figcaption { margin-top: 1.1rem; color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; }
   .film summary { width: fit-content; color: var(--text-primary); font-weight: 700; cursor: pointer; }
-  .film summary:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+  .film summary:hover { text-decoration: underline; text-decoration-color: var(--accent-decor); text-decoration-thickness: 3px; }
   .film summary:focus-visible { outline-offset: 4px; border-radius: 0.18rem; }
   .film ol { margin: 0.9rem 0 0; padding-left: 1.4rem; }
   .film details p { max-width: 72ch; margin: 0.9rem 0 0; }
@@ -432,7 +432,9 @@ const faqJsonLd = {
   .ledger article:first-child { padding-top: 1.35rem; }
   .ledger p { max-width: 72ch; margin: 0; color: var(--text-muted); line-height: 1.75; }
   .team-ledger article, .process-ledger article { padding-block: 1.8rem; }
-  .team-profile { display: flex; gap: 1.25rem; align-items: flex-start; scroll-margin-top: 7rem; }
+  .team-profiles { display: grid; gap: 1rem; padding-block: 1.35rem; border-bottom: 1px solid var(--divider); }
+  .ledger article.team-profile { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1rem 1.1rem; background: var(--surface-page); color: var(--text-primary); border: 2px solid var(--border-strong); border-radius: 0.6rem; scroll-margin-top: 7rem; }
+  .team-profile p { color: var(--text-muted); }
   .team-profile img { flex: 0 0 96px; width: 96px; height: 96px; border-radius: 0.5rem; border: 2px solid var(--border-strong); object-fit: cover; }
   .team-profile > div { min-width: 0; }
   .team-profile h3 { font-size: 1.15rem; }
@@ -441,7 +443,7 @@ const faqJsonLd = {
   .faq-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.9rem; font-size: 0.86rem; }
   .audience-list { display: grid; gap: 0; margin: 0; padding: 0; border-top: 1px solid var(--border-strong); list-style: none; }
   .audience-list li { position: relative; padding: 1.4rem 0 1.4rem 2rem; border-bottom: 1px solid var(--divider); color: var(--text-secondary); line-height: 1.7; }
-  .audience-list li::before { position: absolute; top: 1.9rem; left: 0; width: 0.65rem; height: 0.65rem; background: var(--accent); border-radius: 50%; content: ''; }
+  .audience-list li::before { position: absolute; top: 1.9rem; left: 0; width: 0.65rem; height: 0.65rem; background: var(--accent-decor); border-radius: 50%; content: ''; }
   .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--surface-raised); scrollbar-color: var(--border-strong) var(--surface-inset); }
   .table-scroll:focus-visible { outline-offset: 4px; }
   table { width: 100%; border-collapse: collapse; color: var(--text-secondary); font-variant-numeric: tabular-nums; }

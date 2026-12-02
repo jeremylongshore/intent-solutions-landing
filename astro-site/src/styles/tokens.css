@@ -13,6 +13,8 @@
  *
  * Rules:
  *   - Components and pages read Tier 2 tokens only. `npm run lint:tokens` counts raw colours.
+ *   - --accent is for accent TEXT and must meet 4.5:1; --accent-decor is for non-text marks
+ *     (dashes, bullet dots, underline colour, the monogram) and needs 3:1.
  *   - Every declaration in Tier 1 and Tier 2 ends with a same-line comment. DESIGN.md's token
  *     table is generated from this file: in the :root block, declarations above the "TIER 2"
  *     marker are Tier 1 and those below are Tier 2; the surface blocks give the "On night" and "On paper" columns, and the trailing comment is
@@ -132,7 +134,8 @@
   --text-primary: var(--sign-black); /* body text and headings */
   --text-secondary: var(--ink-2); /* secondary text and ledes */
   --text-muted: var(--ink-muted); /* supporting text, labels and captions */
-  --accent: var(--stripe-yellow); /* highlight marks, never body text; today stripe yellow */
+  --accent: var(--stripe-yellow); /* accent text such as step numbers and numeral markers; must meet 4.5; today stripe yellow */
+  --accent-decor: var(--stripe-yellow); /* decorative marks only (dashes, bullet dots, underline colour, the monogram); never text; 3:1 is enough */
   --action-primary-bg: var(--sign-black); /* fill of the one primary button */
   --action-primary-fg: var(--stripe-yellow); /* label of the primary button */
   --action-primary-bg-hover: var(--pure-black); /* primary button fill on hover */
@@ -183,6 +186,7 @@
   --text-secondary: var(--kit-muted-on-night); /* 7.08 on night */
   --text-muted: var(--kit-muted-on-night); /* 7.08 on night */
   --accent: var(--kit-gold); /* 7.05 on night */
+  --accent-decor: var(--kit-gold); /* 7.05 on night */
   --action-primary-bg: var(--kit-gold);
   --action-primary-fg: var(--kit-night); /* 7.05 on gold */
   --action-primary-bg-hover: var(--derived-gold-hover);
@@ -218,6 +222,7 @@
   --text-secondary: var(--kit-muted); /* 7.79 on paper, 8.41 on white */
   --text-muted: var(--kit-muted); /* 7.79 on paper, 8.41 on white */
   --accent: var(--derived-bronze); /* 6.00 on paper */
+  --accent-decor: var(--derived-bronze-rule); /* 3.76 on paper (096); 4.06 on white (computed, not in 096); rules 2px or thicker and marks, never text */
   --action-primary-bg: var(--kit-night);
   --action-primary-fg: var(--kit-paper); /* 14.29 on night */
   --action-primary-bg-hover: var(--derived-night-hover);
