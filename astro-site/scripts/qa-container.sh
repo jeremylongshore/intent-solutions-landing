@@ -44,7 +44,6 @@ exec docker run --rm --init --ipc=host --network host --platform linux/amd64 \
   -e VISUAL_MATRIX="${VISUAL_MATRIX:-}" \
   -e VISUAL_STRICT="${VISUAL_STRICT:-}" \
   -e A11Y_RELEASE="${A11Y_RELEASE:-}" \
-  -e RECORD_FONTS="${RECORD_FONTS:-}" \
   -e PLAYWRIGHT_PORT="${PLAYWRIGHT_PORT:-4382}" \
   -v "$PWD/..":/repo \
   -w /repo/astro-site \

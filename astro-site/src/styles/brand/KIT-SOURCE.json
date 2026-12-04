@@ -2,8 +2,38 @@
   "source": "intent-os brand/ (the private master copy of the brand kit)",
   "commit": "1cea7068",
   "copied": "2026-12-02",
-  "note": "Hashes are the lines for these files in the kit's own manifest.sha256. Do not edit the copies; re-copy from the kit and update this file.",
+  "note": "Hashes are the lines for these files in the kit's own manifest.sha256. Do not edit the copies; re-copy from the kit and update this file. 'copies' are kit files kept elsewhere in this site, byte for byte. 'derived' are files built from a kit file; each records the kit file it came from and how.",
   "files": {
     "colors.json": "dcb7e3c9a660ff65d9d8095789199e563bd78b0311810d32b4f7ffaa1e1febba"
+  },
+  "copies": {
+    "public/images/brand/mark-gold.svg": {
+      "kit": "logos/mark-gold.svg",
+      "sha256": "939e7d457932a3b9d9ec241e0c7b70327f8aaff8022ac67aac506428989cd13b"
+    },
+    "public/images/brand/mark-night.svg": {
+      "kit": "logos/mark-night.svg",
+      "sha256": "9f1c8abc0f97fde28832eda5a00984c61fa8abe104a7d6cd1cf8050ed04fa235"
+    },
+    "public/images/brand/mark-white.svg": {
+      "kit": "logos/mark-white.svg",
+      "sha256": "2c71b34b49d6603da954d5feff83948ffa6e7af6c085a8fa2a3a1b50084ad674"
+    },
+    "public/images/brand/icon-tile.svg": {
+      "kit": "logos/icon-tile.svg",
+      "sha256": "fc806cb27959cdfec2def9c78ae77fb069dbfdb608b6e8e753fb674c00b1b426"
+    },
+    "public/fonts/OFL.txt": {
+      "kit": "fonts/OFL.txt",
+      "sha256": "86e5ff25c701ec446d20b1a85b02ee6d36de8503a7288a4c948f5459809af1f0"
+    }
+  },
+  "derived": {
+    "public/fonts/overpass-latin-wght.woff2": {
+      "sha256": "76bbe6e3cfc935900c08048b7948a68e863fa56f55f087441d3fc27c07deff34",
+      "from": "fonts/Overpass[wght].ttf",
+      "fromSha256": "970717df17a7f9911dee45f60695d05bfa9d745fa0a11fc5c348371fa21f0073",
+      "how": "fontTools subset to WOFF2, variable weight axis kept, all layout features, name IDs 0-6,13,14, unicodes U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD (the Google Fonts latin range plus arrows)"
+    }
   }
 }

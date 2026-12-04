@@ -43,13 +43,12 @@ happens to match: `check:baselines` requires a `BASELINE-LOG.md` row for it.
 On macOS or Windows, `node_modules` holds native packages the container cannot run. Install
 inside it first: `scripts/qa-container.sh npm ci`.
 
-**Network.** The browser checks make no network calls. Google Fonts responses are replayed from
-`tests/fixtures/fonts.har` (the real Overpass files, recorded once); every other external
-request is answered with an empty 204 and its host recorded; WebSockets to other hosts are
-closed; service workers are blocked. A page that calls a host outside the allow-list in
-`tests/support/fixtures.ts` fails. Lighthouse is the exception: it loads each page as a visitor
-would, with live requests to Google Fonts and the analytics host, so its page weight and
-timings include their responses.
+**Network.** The browser checks make no network calls. The site serves its own font
+(`public/fonts/`), so there is nothing to replay; every external request is answered with an
+empty 204 and its host recorded; WebSockets to other hosts are closed; service workers are
+blocked. A page that calls a host outside the allow-list in `tests/support/fixtures.ts` fails.
+Lighthouse is the exception: it loads each page as a visitor would, with a live request to the
+analytics host, so its page weight and timings include that response.
 
 ## The matrix
 
@@ -67,7 +66,7 @@ not-found page; five of them are key routes.
 | Overflow | Chromium | 15 | 320, 375, 768, 1440 |
 | Tap targets | Chromium | 15 | 375 |
 | Focus not obscured | Chromium | home, contact, economics chapter, Big Brain | 375 by 667 |
-| Gold area | Chromium | 5 key | 390, 1440 |
+| Gold area | Chromium | 5 key, plus estate and Big Brain (gold primary in the first screen) | 390, 1440 |
 | Detector self-tests | Chromium | planted defects | 375 |
 | Lighthouse | container Chromium | home, about, contact, financial atlas | Lighthouse mobile profile |
 
@@ -91,11 +90,11 @@ must not present it as a device test.
 
 | Gate | Passing state |
 |---|---|
-| Journeys | Every journey passes in every project it applies to. The desktop navigation journey does not run on the emulated iPhone; the phone-menu and phone-action journeys run everywhere at phone width |
+| Journeys | Every journey passes in every project it applies to. The desktop navigation journey does not run on the emulated iPhone; the phone-menu and phone-action journeys run everywhere at phone width. The phone-action journey asserts that the fixed action bar is hidden while a primary button is on screen and shown when none is |
 | Console and network | No `console.error`, uncaught exception, failed request or 4xx/5xx on a local URL, on any page any test opens |
-| External hosts | Only `fonts.googleapis.com`, `fonts.gstatic.com`, `analytics.intentsolutions.io` |
-| Contrast matrix | Every pair in `tests/contrast/pairs.json` at or above its minimum: 4.5 for text, 3 for large text, focus rings and control boundaries. 97 pairs in three scopes: the default a page gets today (the semantic tokens, and the legacy `--intent-*` aliases today's pages actually read), `night` and `paper`. A token is resolved the way the cascade does it: one declared on a surface resolves there, one a surface only inherits arrives with the default's values. Ratios are truncated, never rounded up. A token in the matrix that is declared twice in one scope with different values, or anywhere other than `:root` and the surfaces (a class, a media query), is an error, not a guess |
-| Brand kit | `src/styles/brand/colors.json` hashes to the value recorded from the kit's own manifest, and every colour in it is a `--kit-*` primitive in `tokens.css` with exactly that value, declared once and nowhere else (`npm run check:brand-kit`). A kit value is copied, never retyped |
+| External hosts | Only `analytics.intentsolutions.io`. Fonts are self-hosted; a request to a font host fails the run |
+| Contrast matrix | Every pair in `tests/contrast/pairs.json` at or above its minimum: 4.5 for text, 3 for large text, focus rings, control boundaries and decorative marks. 65 pairs, each on a named surface (`night` or `paper`); `:root` resolves to the paper values by construction, so there is no third scope. A token is resolved the way the cascade does it, and a custom property redeclared outside `:root` and the two surfaces fails the check if a pair reaches it. Field-note code blocks are night cards coloured by semantic tokens, so their colours are in the matrix. Secondary text on raised night has a floor of 9 |
+| Brand kit | `src/styles/brand/colors.json` hashes to the value recorded from the kit's own manifest, and every colour in it is a `--kit-*` primitive in `tokens.css` with exactly that value, declared once and nowhere else. Every file under `public/images/brand/` and `public/fonts/` is a recorded kit copy or a recorded derivative with a matching hash; an unrecorded or edited file fails (`npm run check:brand-kit`). A kit value or file is copied, never retyped or retouched |
 | Design constitution | The token table in `DESIGN.md` is the one generated from `tokens.css`, and every surface defines the whole semantic set (`npm run design:table`) |
 | Tokens | No `var(--token)` read without a fallback that is defined nowhere |
 | CSS | Every stylesheet under `src/` and every `<style>` block in an Astro file there parses, and the lint configuration is valid. `stylelint-disable` comments are ignored |
@@ -114,21 +113,24 @@ A baseline looser than reality also fails, until it is lowered and committed
 
 | Ratchet | Baseline file | Today | What is counted |
 |---|---|---|---|
-| axe | `tests/baselines/axe.json` | 86 nodes | Failing nodes per route, width and rule (WCAG 2.0, 2.1 and 2.2 A and AA tags) |
-| Tap targets | `tests/baselines/tap-targets.json` | 47 under 24px, 207 under 44px | Per route at 375. A link inside a sentence is exempt from the 24px count, as WCAG 2.5.8 allows, and counts against 44px |
-| Focus not obscured | `tests/baselines/focus-obscured.json` | 8 of 160 stops | Tab stops covered by other content or left off screen, tested at the centre of the element's first line |
+| axe | `tests/baselines/axe.json` | 0 nodes (86 before the redesign); the baseline is empty, so any finding fails | Failing nodes per route, width and rule (WCAG 2.0, 2.1 and 2.2 A and AA tags) |
+| Tap targets | `tests/baselines/tap-targets.json` | 0 under 24px, 115 under 44px (47 and 207 before) | Per route at 375. A link inside a sentence is exempt from the 24px count, as WCAG 2.5.8 allows, and counts against 44px |
+| Focus not obscured | `tests/baselines/focus-obscured.json` | 4 of 163 stops, all the shared estate bar's last link at phone width (8 of 160 before) | Tab stops covered by other content or left off screen, tested at the centre of the element's first line |
 | Overflow | `tests/baselines/overflow.json` | 0 | Elements extending past the viewport outside a scroll or clip container, fixed elements included. Empty, so any overflow fails |
-| Gold area | `tests/baselines/gold-area.json` | Home 73.9% and 73.6%; About 68.1% and 80.3%; other key routes 6.5% to 7.8% | Tenths of a percent of the first screen in the yellow-gold hue family, per key route at 390 and 1440 |
-| Raw colours | `tests/baselines/raw-colours.json` | 86 in 5 files, all in the diagram generators and the Big Brain stylesheet (146 in 9 before the token file) | `#hex`, and a colour function (`rgb()`, `hsl()`, `oklch()` and the like) with literal channels, per file. `rgb(var(--token))` is token usage and is not counted. In a token file, only ordinary rules are counted, not the token declarations |
+| Gold area | `tests/baselines/gold-area.json` | Home 2.4% (390) and 1.0% (1440); other key routes 0.1% to 0.4% (home was 73.9% and 73.6%) | Tenths of a percent of the first screen in the yellow-gold hue family, per key route at 390 and 1440 |
+| Raw colours | `tests/baselines/raw-colours.json` | 84 in 4 files, all in the diagram generators (146 in 9 before the token file) | `#hex`, and a colour function (`rgb()`, `hsl()`, `oklch()` and the like) with literal channels, per file. `rgb(var(--token))` is token usage and is not counted. In a token file, only ordinary rules are counted, not the token declarations |
 | CSS defects | `tests/baselines/css-lint.json` | 10 | Stylelint recommended-rule findings, per file and rule |
 
 A count may fall without ceremony. A count that rises, or a key or file that is new, is debt
 being accepted: it needs a dated row in `tests/baselines/RATCHET-LOG.md` saying who authorised
 it and why, and `check:baselines` fails without one.
 
-The gold-area ratchet records the defect this work exists to fix. It becomes a budget when the
-redesign lands: the working target is 5% or less on the five key routes (`000-docs/096`), to be
-confirmed against measured previews and then written here as the number of record.
+Gold area has two limits. The ratchet holds each key route at what was last measured, so gold
+cannot creep back. The budget of record is the ceiling no logged rise may cross: **5% of a first
+screen** on each measured route (the five key routes, the estate page and Big Brain) at 390 and 1440 (`000-docs/096`, confirmed against the
+three measured direction builds in `097`, which ran from 0.3% to 2.4%). The gold-area test fails
+above 5% whatever the ratchet baseline says. The measurement counts the whole yellow-gold hue
+family on the first screen, including the estate bar's current-site accent and the mark.
 
 The detectors are themselves tested. `tests/support/detectors.spec.ts` plants a defect for
 each one (an element pushed past the viewport, a fixed control off the edge, a 20px button, a
@@ -138,39 +140,45 @@ with seventeen cases.
 
 ### Release bar for accessibility
 
-A release that changes how pages look has a stricter bar than the ratchet. Run
-`A11Y_RELEASE=1 npm run test:a11y && npm run ratchet -- --only axe`. The first command fails on any axe violation of impact serious or
-critical on a route in the matrix. The one exception is a node inside the shared estate bar,
-whose source is not changed from this repository; those are attached to the test output and
-tracked at the estate. The second command confirms every axe cell ran: a skipped cell is not a
-clean one. This is a release procedure, not part of the per-pull-request gate,
-because today's site would fail it.
+Since the redesign the axe baseline is empty, so the per-pull-request gate already fails on any
+new axe finding of any impact. Before a release that changes how pages look, also run
+`A11Y_RELEASE=1 npm run test:a11y && npm run ratchet -- --only axe`. The first command fails on
+any axe violation of impact serious or critical on a route in the matrix and prints the nodes
+it excuses. The one exception is a node inside the shared estate bar, whose source is not
+changed from this repository; those are attached to the test output and tracked at the estate.
+The second command confirms every axe cell ran: a skipped cell is not a clean one.
+
+An axe pass is not conformance. axe can find some failures of 21 of the 55 WCAG 2.2 A and AA
+criteria and has no rule for the other 34 (`000-docs/096`). A release report lists all 55, each
+as automated-pass, scripted-check, not-verified, not-applicable or fail, and names what a person
+still has to do. `tests/a11y/` holds the scripted checks that go beyond axe.
 
 ### Lighthouse
 
 Three runs per page, median asserted, Lighthouse's default mobile profile.
 
-| Assertion | Level | Threshold | Today (median, four pages) |
+| Assertion | Level | Threshold | Measured 2026-12-02 (median of three, four pages) |
 |---|---|---|---|
-| Accessibility score | error | 96 or more | 96, 96, 100, 100 |
+| Accessibility score | error | 100 | 100 on all four (96, 96, 100, 100 before the redesign) |
 | Best practices score | error | 96 or more | 100 on all four |
 | SEO score | error | 100 | 100 on all four |
-| Cumulative layout shift | error | 0.1 or less | 0 to 0.005 on three pages; 0.004 or 0.052 on the financial atlas, run to run |
-| Total page weight | error | 550 KB or less | 209 to 418 KB |
-| Performance score | warning | 85 or more | 100, 100, 100, 89 |
-| Largest contentful paint | warning | 2.5 s or less | 1.5 s |
-| Total blocking time | warning | 300 ms or less | 0 to 430 ms |
+| Cumulative layout shift | error | 0.05 or less | 0.0015 on all four, every run |
+| Total page weight | error | 450 KB or less | 107 to 322 KB (209 to 418 KB before; the font request to another host is gone) |
+| Performance score | warning | 85 or more | 100 on all four |
+| Largest contentful paint | warning | 2.5 s or less | 0.9 s |
+| Total blocking time | warning | 300 ms or less | 0 to 53 ms |
 
 Performance timings are warnings because a shared CI runner's processor varies from run to run
-(the financial atlas page scored 78, 89 and 90 in three consecutive runs). Scores that do not
-depend on timing are errors. A threshold is never loosened to make a run pass; it is changed in
-a reviewed pull request with a re-pin, with the reason written here.
+(before the redesign the financial atlas page scored 78, 89 and 90 in three consecutive runs).
+Scores that do not depend on timing are errors. A threshold is never loosened to make a run
+pass; it is changed in a reviewed pull request with a re-pin, with the reason written here.
 
-The layout-shift budget is the Core Web Vitals boundary for "good", 0.1, not today's best
-measurement. It was first set at 0.05 from quiet local runs and failed on a hosted runner at
-0.0516: the financial atlas page shifts by about 0.05 when something on it arrives late, and by
-0.004 when it does not. That shift is a defect to remove, recorded in the audit (`000-docs/093`);
-when it is gone the budget comes down to match.
+Three budgets were tightened with the redesign, each to the state it now measures. The
+layout-shift budget was 0.1 because the financial atlas page shifted by about 0.05 when its
+script-revealed buttons arrived late; those buttons now hold their place before the script
+runs, the shift measures 0.0015, and the budget is back at the 0.05 it was first set to. The
+accessibility score is 100 on all four pages and is asserted at 100. Page weight fell with the
+self-hosted font subset and its budget fell with it.
 
 The Lighthouse accessibility score is a second reading of the same axe rules, not an
 independent check, and it is not conformance either.

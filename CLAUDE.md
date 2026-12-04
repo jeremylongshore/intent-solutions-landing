@@ -124,7 +124,7 @@ The legacy `astro-site/functions/` Cloud Functions directory was removed on 2026
 - **Standard of record: `astro-site/tests/TESTING.md`** (thresholds, the route and width matrix, how to change a baseline). Practice and agents: `000-docs/095-OD-STND-design-engineering-practice.md`.
 - One Playwright config (`astro-site/playwright.config.ts`), four projects: `chromium`, `firefox`, `webkit`, `iphone-emulated` (WebKit with an iPhone profile; emulation, not a device). Routes and widths live in `tests/routes.ts`.
 - Specs: `tests/journeys/`, `tests/a11y/` (axe), `tests/responsive/` (overflow, tap targets, focus not obscured), `tests/visual/` (screenshots, gold-area budget).
-- Browser checks run in the pinned Playwright container (`scripts/qa-container.sh`), which is what makes screenshots comparable. The suite makes no network calls: fonts replay from `tests/fixtures/fonts.har`.
+- Browser checks run in the pinned Playwright container (`scripts/qa-container.sh`), which is what makes screenshots comparable. The suite makes no network calls: Overpass is served by the site itself (`public/fonts/`), and any other external request is answered empty and recorded.
 - Existing debt is held by ratchets in `tests/baselines/` (a count may fall freely; a rise needs a `RATCHET-LOG.md` row). Do not add `|| true` to a gate.
 - `npm run ratchet` also fails a run in which any expected check or screenshot did not run. A single-spec run wipes the last measurements on purpose; use `npm run ratchet -- --only <name>` after a partial run.
 - Thresholds, baselines and workflows are hash-pinned: `scripts/audit-harness verify` (repository root). Editing any pinned file, including a workflow, needs `scripts/audit-harness init` in the same pull request.
@@ -146,20 +146,20 @@ The legacy `astro-site/functions/` Cloud Functions directory was removed on 2026
 
 ## Design System
 
-**Read `DESIGN.md` (repository root) before touching colour.** Every colour comes from `src/styles/tokens.css`, in three tiers: primitives (the only place a literal may appear), semantic tokens (`--surface-page`, `--text-primary`, `--action-primary-bg` and the rest), and two surface modes (`data-surface="night"` and `"paper"`). New code reads the semantic tokens. The older `--intent-*` and `--color-*` names in `global.css` are aliases onto the same values, kept until no component reads them. Fonts stay in `global.css` (`--font-body`, `--font-display`). Do not write literal hex/rgb or `font-family` values in pages or components; `npm run lint:tokens` fails a new literal, and `npm run check:contrast` must list any new text-on-surface pair. Its first lines are the Hallmark check stamp (waivers, rewordings and dismissals on the record); keep them current when the homepage changes and re-run `node ~/.claude/skills/hallmark/scripts/sloplint.mjs` with `--render` where the skill is installed.
+**Read `DESIGN.md` (repository root) before touching colour.** Every colour comes from `src/styles/tokens.css`, in three tiers: primitives (the only place a literal may appear), semantic tokens (`--surface-page`, `--text-primary`, `--action-primary-bg` and the rest), and two surface modes (`data-surface="night"` and `"paper"`). Pages and components read the semantic tokens only. Every region of a page declares a surface through `region()` in `src/data/surfaces.ts` (`data-surface` plus `data-region`); region differences are component CSS choosing among semantic tokens, never a token redeclared outside `:root` and the two surfaces. The older `--intent-*` and `--color-*` aliases are gone. Fonts stay in `global.css` (`--font-body`, `--font-display`). Do not write literal hex/rgb or `font-family` values in pages or components; `npm run lint:tokens` fails a new literal, and `npm run check:contrast` must list any new text-on-surface pair. Its first lines are the Hallmark check stamp (waivers, rewordings and dismissals on the record); keep them current when the homepage changes and re-run `node ~/.claude/skills/hallmark/scripts/sloplint.mjs` with `--render` where the skill is installed.
 
 
 | Class | Purpose |
 |-------|---------|
 | `card-slate` | Semi-transparent cards with backdrop blur (not used on the homepage) |
-| `btn-primary` | Sign-black button with a stripe-yellow label; the homepage has its own scoped `.button.primary` (the two differ; see audit `093`) |
-| `btn-secondary` | Transparent with zinc border |
+| `button primary` / `btn-primary` | The one primary action: gold with a night label on night, night with a paper label on paper. One set of button rules for the whole site, in `global.css` |
+| `button secondary` / `btn-secondary` | The one outlined action; border `--action-secondary-border` (3:1 or better on its ground) |
 | `btn-sm` | Smaller button padding |
 | `text-hero` | 3.5rem/2.5rem mobile hero text |
 | `text-h1` | Heading size with tight tracking |
 | `transition-smooth` | Cubic-bezier transitions |
 
-Identity on screen today: road-stripe (the 2026-11-28 amendment to `000-docs/084`): stripe yellow `#FFC21A` on the nav, hero and closing band, sign black type, white page, Overpass throughout. **Night & Gold (night `#102733`, gold as an accent) was decided on 2026-12-01. Its values are in `tokens.css` as the two surface modes, and no element declares a surface yet**; the move is tracked in issue #110, and `000-docs/093` records the state it starts from. `084` is the brand rule of record; where it and this paragraph disagree, `084` wins. The contact form is a React island; core company and directory content is static Astro. Legacy animation libraries and components are not visual authority for current pages.
+Identity on screen: Night & Gold, night-led (the Night & Gold amendment to `000-docs/084`; decision record `000-docs/097`). Night `#102733` carries the navigation, title blocks, the closing block and the footer; paper `#F2F7F9` carries reading; gold `#E1A51D` is an accent on night only (the mark, the one primary action, the lane line). Two grounds, no light and dark toggle, Overpass throughout and self-hosted. Logos and the font are hash-checked copies of the brand kit (`npm run check:brand-kit`); never redraw or edit them here. Team portraits are files on the raised night ground in `public/images/team/raised-night/`. The shared estate bar (`estate-bar/`, `000-docs/088`) is not restyled from this site. The generated atlas and financial diagrams keep their earlier colours until their own token pass. `084` is the brand rule of record; where it and this paragraph disagree, `084` wins. The contact form is a React island; core company and directory content is static Astro. Legacy animation libraries and components are not visual authority for current pages.
 
 ## Key Pages
 

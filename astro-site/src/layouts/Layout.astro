@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SEO } from 'astro-seo';
 import EstateBar from '../components/EstateBar.astro';
+import { region } from '../data/surfaces';
 
 interface Props {
   title: string;
@@ -33,7 +34,7 @@ const siteJsonLd = [
     name: 'Intent Solutions',
     description: 'Applied AI engineering for reliable, measurable production work, with evaluation and customer knowledge transfer.',
     url: `${siteUrl}/`,
-    logo: `${siteUrl}/favicon.svg`,
+    logo: `${siteUrl}/images/brand/icon-tile.svg`,
     sameAs: [
       'https://github.com/jeremylongshore',
       'https://linkedin.com/in/jeremylongshore',
@@ -57,14 +58,12 @@ const siteJsonLd = [
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/images/brand/icon-tile.svg" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <!-- Fonts: Overpass, self-hosted; the @font-face is in global.css -->
+    <link rel="preload" href="/fonts/overpass-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- SEO -->
     <SEO
@@ -112,7 +111,8 @@ const siteJsonLd = [
       html, body { overflow-x: clip; }
     </style>
   </head>
-  <body>
+  <body {...region('page')}>
+    <a class="skip-link" href="#main">Skip to content</a>
     <EstateBar />
     <slot />
     <script>

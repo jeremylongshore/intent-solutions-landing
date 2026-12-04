@@ -6,8 +6,13 @@
 //   2. Every colour in that file must appear in src/styles/tokens.css as a
 //      --kit-<name> primitive with exactly that value, and there must be no
 //      --kit-* primitive the file does not have.
-// So a value cannot drift from the kit, and a new "kit" colour cannot be
-// invented here.
+//   3. Every other kit file kept in this site (the marks, the icon tile, the
+//      font licence) must hash to the kit's manifest line recorded under
+//      "copies", and every file built from a kit file (the subset web font)
+//      to the hash recorded under "derived". A file under public/images/brand
+//      or public/fonts that is recorded nowhere fails too.
+// So a value cannot drift from the kit, a new "kit" colour cannot be
+// invented here, and a logo or font cannot be swapped or retouched in place.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { readTokens } from './lib/css-tokens.mjs';
@@ -45,9 +50,30 @@ for (const name of Object.keys(tokens).filter((token) => token.startsWith('--kit
   if (!wanted.has(name)) problems.push(`${name} is declared in tokens.css but is not a colour in the kit.`);
 }
 
+const sha = (file) => crypto.createHash('sha256').update(fs.readFileSync(new URL(file, root))).digest('hex');
+const recorded = { ...(source.copies ?? {}), ...(source.derived ?? {}) };
+if (!Object.keys(source.copies ?? {}).length) problems.push('KIT-SOURCE.json records no "copies"; the marks and the font licence must be listed.');
+for (const [file, entry] of Object.entries(recorded)) {
+  if (!fs.existsSync(new URL(file, root))) {
+    problems.push(`${file} is recorded in KIT-SOURCE.json but is missing.`);
+    continue;
+  }
+  const actual = sha(file);
+  if (actual !== entry.sha256) problems.push(`${file} hashes to ${actual}, but KIT-SOURCE.json records ${entry.sha256}. Re-copy or rebuild it from the kit; do not edit it here.`);
+}
+for (const dir of ['public/images/brand', 'public/fonts']) {
+  if (!fs.existsSync(new URL(dir, root))) {
+    problems.push(`${dir} is missing.`);
+    continue;
+  }
+  for (const name of fs.readdirSync(new URL(`${dir}/`, root))) {
+    if (!(`${dir}/${name}` in recorded)) problems.push(`${dir}/${name} is not recorded in KIT-SOURCE.json; a brand file must be a recorded kit copy or a recorded derivative.`);
+  }
+}
+
 console.log(`brand kit: ${kit.name}, ${kit.colors.length} colours, copied from ${source.source} at ${source.commit}`);
 if (problems.length) {
   for (const problem of problems) console.error(`  ${problem}`);
   process.exit(1);
 }
-console.log('  every kit colour is a --kit-* primitive with the kit value; the copy matches its recorded hash.');
+console.log(`  every kit colour is a --kit-* primitive with the kit value; colors.json and ${Object.keys(recorded).length} brand files match their recorded hashes.`);

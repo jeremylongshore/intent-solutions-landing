@@ -55,10 +55,14 @@ test('phone menu opens, closes on Escape and navigates', async ({ page, trap }) 
   const menu = page.locator('.mobile-menu');
   const toggle = menu.locator('summary');
   await expect(toggle).toBeVisible();
+  // The control says what it will do: "Menu" while closed, "Close" while open.
+  await expect(toggle).toHaveText('Menu');
   await toggle.click();
   await expect(menu).toHaveAttribute('open', '');
+  await expect(toggle).toHaveText('Close');
   await page.keyboard.press('Escape');
   await expect(menu).not.toHaveAttribute('open', '');
+  await expect(toggle).toHaveText('Menu');
   await expect(toggle).toBeFocused();
   await toggle.click();
   await menu.getByRole('link', { name: 'About', exact: true }).click();
@@ -67,11 +71,40 @@ test('phone menu opens, closes on Escape and navigates', async ({ page, trap }) 
   expect(trap.problems).toEqual([]);
 });
 
-test('phone quick action points at the request form', async ({ page, trap }) => {
+test('phone quick action appears only while no primary button is on screen', async ({ page, trap }) => {
   await settle(page, '/', phone);
   const action = page.getByRole('navigation', { name: 'Quick action' });
+  const primaryInView = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('.button.primary')].some((button) => {
+        if (button.closest('.mobile-outcome-action')) return false;
+        const box = button.getBoundingClientRect();
+        return box.width > 0 && box.bottom > 0 && box.top < innerHeight;
+      }),
+    );
+  // One filled button in view at a time: at the top the hero's own button is
+  // on screen, so the fixed bar must not repeat it.
+  expect(await primaryInView(), 'the hero button is on the first screen').toBe(true);
+  await expect(action).toBeHidden();
+  // Scroll to the first place where no primary button is on screen. The bar
+  // must be there, and it must lead to the request form.
+  const step = 300;
+  const limit = await page.evaluate(() => document.documentElement.scrollHeight);
+  let found = false;
+  for (let y = step; y < limit; y += step) {
+    await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y);
+    if (!(await primaryInView())) {
+      found = true;
+      break;
+    }
+  }
+  expect(found, 'the homepage has a stretch with no primary button on screen').toBe(true);
   await expect(action).toBeVisible();
   await expect(action.getByRole('link', { name: 'Request an outcome' })).toHaveAttribute('href', '/contact/?door=outcome');
+  // At the end of the page the closing block's own button is on screen again.
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expect.poll(primaryInView).toBe(true);
+  await expect(action).toBeHidden();
   expect(trap.problems).toEqual([]);
 });
 
@@ -89,6 +122,13 @@ test('contact form refuses an empty request and says why', async ({ page, trap }
   await expect(page.locator('#email-error')).toBeVisible();
   await expect(page.locator('#message-error')).toBeVisible();
   await expect(page.locator('#name')).toHaveAttribute('aria-invalid', 'true');
+  // One polite summary, not three interrupting alerts; focus goes to the first
+  // field that needs attention; each message is tied to its field.
+  await expect(page.locator('.contact-summary')).toHaveText('3 fields need attention.');
+  await expect(page.locator('#name')).toBeFocused();
+  expect(await page.locator('#name').getAttribute('aria-describedby')).toContain('name-error');
+  await expect(page.locator('#name-error')).toHaveText(/^Error: /);
+  expect(await page.locator('form [role="alert"]').count(), 'field errors are not alerts').toBe(0);
   expect(posted, 'an invalid form must not be posted').toBe(false);
   expect(trap.problems).toEqual([]);
 });

@@ -18,7 +18,7 @@
         "categories:accessibility": [
           "error",
           {
-            "minScore": 0.96,
+            "minScore": 1,
             "aggregationMethod": "median"
           }
         ],
@@ -46,14 +46,14 @@
         "cumulative-layout-shift": [
           "error",
           {
-            "maxNumericValue": 0.1,
+            "maxNumericValue": 0.05,
             "aggregationMethod": "median"
           }
         ],
         "total-byte-weight": [
           "error",
           {
-            "maxNumericValue": 550000,
+            "maxNumericValue": 450000,
             "aggregationMethod": "median"
           }
         ],

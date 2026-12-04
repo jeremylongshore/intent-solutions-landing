@@ -4,6 +4,7 @@ import SiteNav from '../components/SiteNav.astro';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import '../styles/contact.css';
+import { region } from '../data/surfaces';
 ---
 
 <Layout
@@ -11,10 +12,10 @@ import '../styles/contact.css';
   description="Tell Intent Solutions what must change, where the system must run, and what evidence would prove the outcome."
 >
   <SiteNav />
-  <main class="contact-page">
+  <main id="main" tabindex="-1" class="contact-page" {...region('section')}>
     <div class="contact-wrap">
-      <a href="/" class="contact-back">&larr; Back to Home</a>
-      <header class="contact-intro">
+      <header class="contact-intro surface-bleed" {...region('page-header')}>
+        <a href="/" class="contact-back">&larr; Back to Home</a>
         <h1>Request an outcome</h1>
         <p>Tell us what must change, where the system must run, and what evidence would make you trust the result.</p>
       </header>

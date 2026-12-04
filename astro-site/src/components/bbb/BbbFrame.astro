@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../SiteNav.astro';
 import Footer from '../Footer';
 import '../../styles/bbb.css';
+import { region } from '../../data/surfaces';
 
 interface Props {
   title: string;
@@ -27,7 +28,7 @@ const links = [
   <script is:inline>document.documentElement.classList.add('js');</script>
   <SiteNav />
   <div class="bbb">
-    <nav class="bbb-bar" aria-label="Bob’s Big Brain">
+    <nav class="bbb-bar" aria-label="Bob’s Big Brain" {...region('nav')}>
       <div class="bbb-container bbb-bar__inner">
         <a class="bbb-bar__name" href="/bbb/">Bob’s Big Brain</a>
         <a class="bbb-beta" href="/bbb/status/" aria-label="Beta, under development: see what works today">Beta<span class="bbb-beta__more">, under development</span></a>
@@ -38,7 +39,7 @@ const links = [
         </div>
       </div>
     </nav>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
   </div>

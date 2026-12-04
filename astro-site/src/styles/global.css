@@ -3,108 +3,176 @@
  * finish review (fresh context, 2026-10-24): fix, 5 findings, all 5 acted on; proof blocks now separated by rule, surface step and space
  * structural: printed, not rebuilt (42 nav shape, 58 screen budget, F15 column gaps)
  * built: the project · redesign: polish · v2.0.0 */
-/* Road-stripe identity (owner 2026-11-28, brand contract 000-docs/084 amendment): stripe yellow on sign black,
- * white page, Overpass (Highway Gothic lineage) for display and body. The logo shape is fixed; only its colour changes. */
+/* Night & Gold identity (owner decision 2026-12-01; brand contract 000-docs/084 Night & Gold amendment; decision record 000-docs/097):
+ * night chrome and title blocks, paper reading sections, gold as an accent on night only, Overpass self-hosted. The logo shape is fixed. */
 /* Hallmark · reworded "Intent Outreach" to "Intent Outreach, a real estate demo" · 54 named the eyebrow "Featured demo · Real estate" */
 /* Hallmark · dismissed F20 · the specimen note spans the full row on purpose, a caption under both columns, not a third card */
-/* Hallmark · dismissed 41 · --intent-ink and --intent-surface are two panel surfaces and never carry text on each other */
-/* Hallmark · answered F19 · weight 500 renders only in the eight shared estate bar links, owned by estate-bar/ and 000-docs/088; this repo's own text uses 400, 700 and 800 */
+/* Hallmark · answered F19 · weight 500 renders only in the shared estate bar links, owned by estate-bar/ and 000-docs/088; this repo's own text renders 400, 700, 800 and 900, the four weights the brand kit allows (measured on 14 routes at 1440 and 390, 2026-12-02) */
+/* Hallmark · answered F7 · the seven selectors are one button set on purpose: the Night & Gold redesign requires exactly one primary and one outlined button site-wide, so every button class shares one recipe and differs only by fill and edge */
 /* Hallmark · reworded "Claude Partner Network, Select tier" to "Select Services Partner in the Claude Partner Network" and replaced the quiet practice link with two doors under the hero actions · CPN journey review 055; sloplint re-run 2026-11-07 gives the same 0 FAIL, 1 REFLEX (38iii, waived), 3 WARN as before the change */
-/* Hallmark · answered F15 · the column gaps belong to the kept layout of each homepage section; a polish prints them and a full redesign would settle them */
+/* Hallmark · answered F15 · the Night & Gold redesign changed colour and surfaces and kept each homepage section's layout, so each gap is still its section's own: 2rem inside a card, up to 4rem between a section's two columns, up to 8rem between the method head and its steps */
+/* Hallmark · re-run 2026-12-02 after the Night & Gold redesign · 0 FAIL, 0 WARN, 3 ANSWERED (F7, F15, F19), 1 DISMISSED (F20), 3 NOTE (58) across 4 files and the rendered homepage; 34 fixed (menu scrim and panel no longer use viewport units), 41 fixed (.card-slate sets its text colour) */
 @import "tailwindcss";
 @import "./tokens.css";
 
-/* Intent Solutions IO - Road-stripe theme.
-   Every colour on the master site is defined in tokens.css; fonts stay here
-   (brand contract 000-docs/084, 2026-11-28 amendment: Overpass, white page,
-   sign black type, stripe yellow signage). Token names are historical: "ink"
-   is the page ground and "text" the type, whatever their values. */
+/* Overpass, self-hosted (public/fonts, OFL). One variable file covers every weight the site uses. */
+@font-face {
+  font-family: 'Overpass';
+  src: url('/fonts/overpass-latin-wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Faces. Colour lives in tokens.css; fonts stay here (brand contract 000-docs/084). */
 :root {
-  /* Signage */
-  --intent-stripe: var(--stripe-yellow);       /* road-stripe yellow: header, hero, closing block, highlights */
-  --intent-stripe-hi: var(--stripe-yellow-hi);
-  --intent-sign: var(--sign-black);         /* sign black */
-
-  /* Surfaces, page ground first */
-  --intent-ink-deep: var(--concrete);
-  --intent-ink: var(--surface-page);          /* page ground */
-  --intent-surface: var(--concrete);      /* concrete panel */
-  --intent-surface-2: var(--surface-raised);
-  --intent-surface-3: var(--surface-inset);
-  --intent-ink-98: var(--stripe-white-98);
-  --intent-ink-94: var(--stripe-white-94);
-  --intent-ink-88: var(--stripe-white-88);
-  --intent-ink-62: var(--stripe-white-62);
-  --intent-ink-56: var(--stripe-white-56);
-
-  /* Lines */
-  --intent-line: var(--border);         /* quiet divider */
-  --intent-line-strong: var(--border-strong);  /* sign rule */
-  --intent-line-soft: var(--divider);
-  --intent-line-faint: var(--sign-black-08);
-  --intent-shadow: var(--sign-black-08);
-
-  /* Text */
-  --intent-text: var(--text-primary);
-  --intent-text-100: var(--ink-100);
-  --intent-text-200: var(--ink-200);
-  --intent-text-2: var(--text-secondary);
-  --intent-muted: var(--text-muted);        /* 8.5:1 on white, 5.2:1 on stripe yellow */
-  --intent-faint: var(--ink-faint);        /* 5.6:1 on white */
-
-  /* Action: sign black buttons with stripe-yellow labels */
-  --intent-brand: var(--sign-black);        /* wordmark */
-  --intent-accent: var(--action-primary-bg);       /* primary action ground */
-  --intent-accent-hi: var(--focus-ring);    /* hover, focus ring */
-  --intent-accent-lo: var(--action-primary-bg-active);    /* pressed */
-  --intent-accent-soft: var(--sign-black-45);
-  --intent-accent-ghost: var(--stripe-yellow-55);
-
-  --color-feedback-error: var(--ch-signal-red);
-
-  /* Faces */
   --font-body: 'Overpass', system-ui, sans-serif;
   --font-display: 'Overpass', system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 
-input::placeholder, textarea::placeholder { color: var(--intent-muted); opacity: 1; }
-input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--intent-accent-hi) !important; outline-offset: 3px; }
-input, select, textarea { caret-color: var(--intent-accent-hi); min-width: 0; }
-html { scroll-padding-top: 5rem; }
-::selection { background: var(--intent-stripe); color: var(--intent-sign); }
+input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
+input, select, textarea { caret-color: var(--focus-ring); min-width: 0; }
+/* The sticky navigation (4rem plus its 2px rule) sits under the 45px estate bar's scroll line;
+   a focused or targeted element must clear both. */
+html { scroll-padding-top: calc(4rem + 2px + 45px); }
+::selection { background: var(--accent); color: var(--surface-page); }
 
-@layer theme {
-  :root {
-    /* Channel tokens, for rgb(var(--x) / alpha); the values are the --ch-* primitives in tokens.css */
-    --color-bg-primary: var(--ch-stripe-white);
-    --color-bg-secondary: var(--ch-concrete-2);
-    --color-bg-tertiary: var(--ch-concrete);
+/* The one focus style for the whole site. Components may change only the offset. */
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 
-    --color-text-primary: var(--ch-sign-black);
-    --color-text-secondary: var(--ch-ink-muted);
-    --color-text-tertiary: var(--ch-ink-2);
-
-    --color-accent-primary: var(--ch-sign-black);
-    --color-accent-hover: var(--ch-pure-black);
-
-    /* Historical names: these now carry the sign-black action colour */
-    --color-orange: var(--ch-sign-black);
-    --color-orange-hover: var(--ch-pure-black);
-    --color-orange-dim: var(--ch-ink-pressed);
-
-    --color-border: var(--ch-concrete-line);
-    --color-border-subtle: var(--ch-sign-black-16);
-  }
+/* Skip link: hidden until focused, then the first thing on the page. */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.72rem 1.15rem;
+  background: var(--action-primary-bg);
+  color: var(--action-primary-fg);
+  border-radius: 0.48rem;
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(-200%);
 }
+.skip-link:focus-visible { transform: none; }
+/* The skip link's target takes focus (tabindex="-1" on each page's <main>) so the next Tab starts
+   inside the content. An outline around the whole content area says nothing, so main draws none. */
+#main:focus { outline: none; }
+
+/* One content edge for the whole site: the navigation, every page's content and the footer share
+   this width and side inset, so every left edge lines up at every width. A page that reads in a
+   narrower column keeps that column left-aligned inside this one, never centred in it. */
+.site-wrap { width: min(72rem, calc(100% - 2.5rem)); margin-inline: auto; }
+
+/* A title band that paints its surface to both edges of the viewport while its content keeps the
+   width of the column it sits in. */
+.surface-bleed {
+  box-shadow: 0 0 0 100vmax var(--surface-page);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Two grounds only, night and paper. Consecutive paper reading sections part by a full-width
+   1px rule and their own padding, never by a step in the ground. */
+:is([data-region="section"], [data-region="section-alt"]) + :is([data-region="section"], [data-region="section-alt"]) {
+  border-top: 1px solid var(--border);
+}
+
+/* Links inside running text: underlined on both surfaces, colour alone never identifies them. */
+.text-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.text-link:hover, .text-link:focus-visible { color: var(--link-hover); }
+
+/* Buttons: one primary style and one outlined style for the whole site. Metrics come from the
+   homepage .button. Unlayered so they hold over Tailwind's layers. */
+.button,
+.btn-primary,
+.btn-secondary,
+.nav-cta,
+.bbb-btn,
+.contact-submit,
+.contact-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.72rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.48rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.button.primary,
+.btn-primary,
+.bbb-btn--primary,
+.contact-submit {
+  background: var(--action-primary-bg);
+  color: var(--action-primary-fg);
+}
+.button.primary:hover,
+.btn-primary:hover,
+.bbb-btn--primary:hover:not(:disabled),
+.contact-submit:hover:not(:disabled) {
+  background: var(--action-primary-bg-hover);
+  color: var(--action-primary-fg);
+  transform: translateY(-1px);
+}
+.button.primary:active,
+.btn-primary:active,
+.bbb-btn--primary:active:not(:disabled),
+.contact-submit:active:not(:disabled) {
+  background: var(--action-primary-bg-active);
+  transform: translateY(0);
+}
+.contact-submit:disabled,
+.btn-primary[aria-disabled="true"] {
+  background: var(--action-primary-bg-disabled);
+  color: var(--action-primary-fg-disabled);
+  cursor: not-allowed;
+}
+/* The navigation's call to action is outlined, so the page's own filled primary is the one filled
+   button in view. */
+.button.secondary,
+.btn-secondary,
+.nav-cta,
+.bbb-btn--quiet,
+.contact-secondary {
+  background: var(--action-secondary-bg);
+  color: var(--action-secondary-fg);
+  border: 2px solid var(--action-secondary-border);
+}
+.button.secondary:hover,
+.btn-secondary:hover,
+.nav-cta:hover,
+.bbb-btn--quiet:hover:not(:disabled),
+.contact-secondary:hover {
+  background: var(--action-secondary-bg-hover);
+  color: var(--action-secondary-fg-hover);
+  transform: translateY(-1px);
+}
+.button.secondary:active,
+.btn-secondary:active,
+.nav-cta:active,
+.bbb-btn--quiet:active,
+.contact-secondary:active { transform: translateY(0); }
 
 @layer base {
   * {
-    border-color: rgb(var(--color-border));
+    border-color: var(--border);
   }
 
   body {
-    background: var(--intent-ink);
-    color: var(--intent-text);
+    background: var(--surface-page);
+    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
     font-family: var(--font-body);
   }
@@ -138,65 +206,18 @@ html { scroll-padding-top: 5rem; }
     line-height: 1.75;
   }
 
-  /* Card styles */
+  /* Card: the same grammar as the rest of the site, a raised step and a hard 2px rule. */
   .card-slate {
-    background: rgb(var(--color-bg-secondary) / 0.6);
-    border: 1px solid var(--intent-line-faint);
-    border-radius: 0.75rem;
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    border: 2px solid var(--border-strong);
+    border-radius: 0.6rem;
     padding: 1.5rem;
-    backdrop-filter: blur(8px);
-    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .card-slate:hover {
-    background: rgb(var(--color-bg-secondary) / 0.8);
-    border-color: var(--intent-muted);
-    box-shadow: 0 10px 15px -3px var(--intent-shadow), 0 4px 6px -4px var(--intent-shadow);
-  }
-
-  /* Button styles */
-  .btn-primary {
-    background: rgb(var(--color-orange));
-    color: var(--intent-stripe);
-    padding: 0.875rem 1.75rem;
-    border-radius: 0.5rem;
-    font-weight: 700;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-  }
-
-  .btn-primary:hover {
-    background: rgb(var(--color-orange-hover));
-    transform: translateY(-1px);
-  }
-
-  .btn-primary:active {
-    background: rgb(var(--color-orange-dim));
-    transform: translateY(0);
-  }
-
-  .btn-secondary {
-    background: transparent;
-    border: 1px solid var(--intent-faint);
-    color: var(--intent-text-200);
-    padding: 0.625rem 1.25rem;
-    border-radius: 0.5rem;
-    font-weight: 500;
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-  }
-
-  .btn-secondary:hover {
-    background: var(--intent-surface-3);
-    border-color: var(--intent-muted);
-    color: var(--intent-text);
-  }
-
-  .btn-secondary:active {
-    background: var(--intent-surface-2);
-  }
-
-  .btn-sm {
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
+    border-color: var(--text-primary);
   }
 
   /* Smooth transitions */
@@ -209,34 +230,46 @@ html { scroll-padding-top: 5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .card-slate,
+  .button,
   .btn-primary,
   .btn-secondary,
+  .nav-cta,
+  .bbb-btn,
+  .contact-submit,
+  .contact-secondary,
   .transition-smooth { transition: none; }
+  .button:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .nav-cta:hover,
+  .bbb-btn:hover,
+  .contact-submit:hover,
+  .contact-secondary:hover { transform: none; }
 }
 
 /* Field Notes prose styles */
 .prose-field-notes {
-  color: var(--intent-text-2);
+  color: var(--text-secondary);
   line-height: 1.625;
 }
 .prose-field-notes h1 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--intent-text);
+  color: var(--text-primary);
   margin-top: 3rem;
   margin-bottom: 1rem;
 }
 .prose-field-notes h2 {
   font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--intent-text-100);
+  font-weight: 700;
+  color: var(--text-primary);
   margin-top: 2.5rem;
   margin-bottom: 1rem;
 }
 .prose-field-notes h3 {
   font-size: 1.125rem;
-  font-weight: 500;
-  color: var(--intent-text-200);
+  font-weight: 700;
+  color: var(--text-primary);
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
@@ -244,18 +277,18 @@ html { scroll-padding-top: 5rem; }
   margin-bottom: 1rem;
 }
 .prose-field-notes a {
-  color: var(--intent-text-200);
+  color: var(--link);
   text-decoration: underline;
-  text-underline-offset: 2px;
-  text-decoration-color: var(--intent-line-strong);
-  transition: text-decoration-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-underline-offset: 0.2em;
+  transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.prose-field-notes a:hover {
-  text-decoration-color: var(--intent-muted);
+.prose-field-notes a:hover,
+.prose-field-notes a:focus-visible {
+  color: var(--link-hover);
 }
 .prose-field-notes strong {
-  color: var(--intent-text-100);
-  font-weight: 600;
+  color: var(--text-primary);
+  font-weight: 700;
 }
 .prose-field-notes ul,
 .prose-field-notes ol {
@@ -269,38 +302,75 @@ html { scroll-padding-top: 5rem; }
   list-style-type: decimal;
 }
 .prose-field-notes li {
-  color: var(--intent-text-2);
+  color: var(--text-secondary);
   margin-bottom: 0.25rem;
 }
+.prose-field-notes ul > li::marker {
+  color: var(--accent-decor);
+}
+.prose-field-notes ol > li::marker {
+  color: var(--accent);
+}
 .prose-field-notes blockquote {
-  border-left: 2px solid var(--intent-line);
+  border-left: 2px solid var(--border-strong);
   padding-left: 1rem;
   font-style: italic;
-  color: var(--intent-muted);
+  color: var(--text-muted);
   margin: 1.5rem 0;
 }
-.prose-field-notes code {
-  font-size: 0.875rem;
-  background: rgb(var(--color-bg-secondary) / 0.8);
-  color: var(--intent-text-200);
-  padding: 0.125rem 0.375rem;
+/* Inline code in prose on paper: a white chip with a control edge, in the text colour. */
+.prose-field-notes :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--divider);
+  padding: 0.1rem 0.35rem;
   border-radius: 0.25rem;
+  overflow-wrap: anywhere;
+}
+/* Code blocks are night cards (astro.config.mjs marks each <pre> data-surface="night"
+   data-region="card"), so every token below resolves on night. Shiki's css-variables theme reads
+   these; each colour is 4.5:1 or better on the block's ground (night) and none is gold. */
+.astro-code {
+  --astro-code-foreground: var(--text-primary);
+  --astro-code-background: var(--surface-page);
+  --astro-code-token-constant: var(--status-success);
+  --astro-code-token-string: var(--status-success);
+  --astro-code-token-comment: var(--text-muted);
+  --astro-code-token-keyword: var(--link);
+  --astro-code-token-parameter: var(--text-secondary);
+  --astro-code-token-function: var(--link-hover);
+  --astro-code-token-string-expression: var(--status-success);
+  --astro-code-token-punctuation: var(--text-secondary);
+  --astro-code-token-link: var(--link);
 }
 .prose-field-notes pre {
-  background: var(--intent-ink);
-  border: 1px solid rgb(var(--color-bg-secondary) / 0.6);
+  background: var(--surface-page);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
-  padding: 1rem;
+  padding: 1rem 1.15rem;
   overflow-x: auto;
   margin: 1.5rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  tab-size: 2;
 }
+/* A code block is a night card on a paper page, so its ring (paper, the night value) is drawn
+   inside the block, on night, where it can be seen. */
+.prose-field-notes pre:focus-visible { outline-offset: -5px; }
 .prose-field-notes pre code {
+  font: inherit;
   background: transparent;
+  color: inherit;
+  border: 0;
   padding: 0;
   border-radius: 0;
 }
 .prose-field-notes hr {
-  border-color: var(--intent-surface-3);
+  border-color: var(--divider);
   margin: 2rem 0;
 }
 .prose-field-notes img {
@@ -315,15 +385,15 @@ html { scroll-padding-top: 5rem; }
 }
 .prose-field-notes th {
   text-align: left;
-  color: var(--intent-text-200);
-  font-weight: 600;
-  border-bottom: 1px solid var(--intent-line);
+  color: var(--text-primary);
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-strong);
   padding-bottom: 0.5rem;
 }
 .prose-field-notes td {
-  border-bottom: 1px solid rgb(var(--color-bg-secondary) / 0.4);
+  border-bottom: 1px solid var(--divider);
   padding: 0.5rem 0;
-  color: var(--intent-muted);
+  color: var(--text-muted);
 }
 
 /* Mobile responsive typography */
@@ -337,7 +407,8 @@ html { scroll-padding-top: 5rem; }
   }
 }
 
-/* Estate bar: 088 lets a carrier set only the current-property accent. The master site's is
-   stripe yellow (road-stripe identity, 084 amendment), 12.6:1 on the bar's #050506. The doubled
-   class outranks the shared default whatever order the two stylesheets load in. */
-.is-estate-bar.is-estate-bar { --estate-accent: var(--intent-stripe); }
+/* Estate bar: 088 lets a carrier set only the current-property accent; the master site's is kit
+   gold. The bar's ground is the estate's own black, not night or paper, which is why this reads a
+   primitive rather than a semantic token. The doubled class outranks the shared default whatever
+   order the two stylesheets load in. */
+.is-estate-bar.is-estate-bar { --estate-accent: var(--kit-gold); }

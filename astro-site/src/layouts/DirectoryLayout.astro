@@ -2,29 +2,37 @@
 import Layout from './Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer';
+import { region } from '../data/surfaces';
 const { title, description, noindex = false } = Astro.props;
 ---
 <Layout title={`${title} | Intent Solutions`} description={description} noindex={noindex}>
   <SiteNav />
-  <main class="directory">
-    <a href="/">Intent Solutions home</a>
-    <h1>{title}</h1>
-    <p class="intro">{description}</p>
+  <main id="main" tabindex="-1" class="directory">
+    <header class="directory-header surface-bleed" {...region('page-header')}>
+      <a href="/">Intent Solutions home</a>
+      <h1>{title}</h1>
+      <p class="intro">{description}</p>
+    </header>
     <slot />
   </main>
   <Footer />
 </Layout>
 <style is:global>
-  .directory { width: min(66rem, calc(100% - 2.5rem)); margin: auto; padding: 3rem 0 5rem; color: var(--intent-text); }
+  .directory { width: min(72rem, calc(100% - 2.5rem)); margin: auto; padding: 0 0 5rem; }
+  .directory-header { padding: 2rem 0 2.25rem; margin-bottom: 2.5rem; }
+  .directory-header > a { display: inline-flex; align-items: center; min-height: 44px; }
+  .directory-header h1 { margin-top: 0.5rem; }
+  .directory-header .intro { margin-bottom: 0; }
   .directory h1 { font: 900 clamp(2rem, 5vw, 4rem)/1.12 var(--font-display); letter-spacing: -0.03em; overflow-wrap: anywhere; margin: 1.5rem 0; }
   .directory h2 { font: 900 clamp(1.5rem, 3vw, 2rem)/1.25 var(--font-display); margin: 3rem 0 1rem; }
-  .directory h3 { font: 600 1.15rem/1.4 var(--font-display); margin: 0; }
-  .directory p { color: var(--intent-muted); line-height: 1.75; max-width: 70ch; }
+  .directory h3 { font: 700 1.15rem/1.4 var(--font-display); margin: 0; }
+  .directory p { color: var(--text-muted); line-height: 1.75; max-width: 70ch; }
   .directory .intro { font-size: 1.1rem; }
-  .directory a { color: var(--intent-text); text-decoration-color: var(--intent-stripe); text-decoration-thickness: 3px; text-underline-offset: 0.25em; overflow-wrap: anywhere; }
-  .directory a:focus-visible { outline: 3px solid var(--intent-sign); outline-offset: 4px; }
+  .directory a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+  .directory a:hover, .directory a:focus-visible { color: var(--link-hover); }
+  .directory a:focus-visible { outline-offset: 4px; }
   .directory .directory-list { list-style: none; padding: 0; }
-  .directory-list > li { border-bottom: 1px solid var(--intent-line); padding: 1.2rem 0; }
+  .directory-list > li { border-bottom: 1px solid var(--divider); padding: 1.2rem 0; }
   .directory-list a { display: inline-flex; align-items: center; min-height: 44px; }
   .directory .route-action { display: inline-flex; align-items: center; min-height: 44px; margin: 1rem 1.5rem 0 0; }
 </style>

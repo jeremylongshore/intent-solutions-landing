@@ -23,6 +23,7 @@ direction is right, whether a keyboard user can get through the page, and whethe
 | Who authorised each screenshot baseline change | `astro-site/tests/visual/BASELINE-LOG.md` |
 | Which tools are used, which were declined, and when to look again | `000-docs/094-RA-ANLY-design-qa-tool-evaluation.md` |
 | The state of the site before this practice existed | `000-docs/093-RA-AUDT-visual-system-audit-and-baseline.md` |
+| How the current direction was chosen, and what the reviewers said | `000-docs/097-AT-DECR-visual-direction-decision.md`, with the reviews in `098` |
 | The design agents and what each may write | `.claude/agents/` (one file each) |
 
 ## Tools
@@ -62,6 +63,9 @@ How they are used:
 - **No worktree per agent.**
 - **The directing session assigns work, resolves disagreements and records them.** It does not
   certify its own output; that is what the critic and the gatekeeper are for.
+- **A token is never redeclared for a region.** Colour is declared on `:root` and the two
+  surfaces only; a region that needs a different look chooses among semantic tokens in its
+  component CSS. The contrast matrix can then name every pair a page can show.
 - **Checks are reviewed by a different model.** The harness that carries this practice was
   reviewed by a second model family before its first commit, with one question: which of these
   gates can pass when it should fail. It found gates that could, and they were fixed first. A
@@ -81,6 +85,10 @@ How they are used:
    `npm run perf`. Existing debt is held by ratchets and may only fall.
 3. **Independent critique.** For a change that alters how a page looks, the critic reviews the
    screenshots and numbers first and the rationale second. Disagreements are recorded verbatim.
+   When the change is a choice between directions, each candidate is a working build on a
+   preview branch that is never merged, selected by a build-time switch; every candidate is
+   measured by the same checks and reviewed under a neutral label, and the switch is removed
+   before the chosen direction is proposed for release. `097` is the worked example.
 4. **Baselines.** If screenshots changed on purpose, regenerate them in the container, append a
    `BASELINE-LOG.md` row naming who authorised it and why, and re-pin the harness. A ratchet
    count may fall freely; one that rises needs a `RATCHET-LOG.md` row.

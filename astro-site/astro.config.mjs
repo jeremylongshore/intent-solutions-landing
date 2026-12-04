@@ -100,6 +100,26 @@ export default defineConfig({
     }),
   ],
 
+  // Code blocks in field notes are night chips coloured by the site's own tokens. The
+  // css-variables theme emits var(--astro-code-*) for every token colour; those variables are
+  // set in src/styles/global.css from Tier 2 tokens, so code colours are covered by the
+  // contrast matrix like any other pair. The transformer marks each block as a night card so
+  // the surface tokens resolve on the block itself.
+  markdown: {
+    shikiConfig: {
+      theme: 'css-variables',
+      transformers: [
+        {
+          name: 'night-card-surface',
+          pre(node) {
+            node.properties['data-surface'] = 'night';
+            node.properties['data-region'] = 'card';
+          },
+        },
+      ],
+    },
+  },
+
   vite: {
     plugins: [tailwindcss()]
   }

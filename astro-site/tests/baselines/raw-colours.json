@@ -2,6 +2,5 @@
   "scripts/build-financial-diagrams.mjs": 15,
   "src/diagrams/atlas-render.mjs": 8,
   "src/diagrams/economics-charts.mjs": 7,
-  "src/diagrams/operating-atlas.css": 54,
-  "src/styles/bbb.css": 2
+  "src/diagrams/operating-atlas.css": 54
 }
