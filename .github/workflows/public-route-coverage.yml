@@ -57,7 +57,10 @@ jobs:
     name: Public navigation and live coverage
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: contract
-    runs-on: ubuntu-latest
+    # Same escape hatch as the contract job: GATE_RUNS_ON selects our own Buzz runner
+    # (buzz-landing, label landing-gate), so the account's hosted-minute billing never
+    # blocks this check.
+    runs-on: ${{ fromJSON(vars.GATE_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
@@ -75,7 +78,13 @@ jobs:
         if: success() || failure()
         run: |
           python -m pip install playwright==1.54.0
-          python -m playwright install --with-deps chromium
+          # --with-deps needs apt and sudo, which only the hosted image has; the Buzz
+          # runner host already carries Chromium's system libraries (decision-log/067).
+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then
+            python -m playwright install --with-deps chromium
+          else
+            python -m playwright install chromium
+          fi
       - name: Five read-only visitor tasks and client-rendered returns
         if: success() || failure()
         working-directory: astro-site
