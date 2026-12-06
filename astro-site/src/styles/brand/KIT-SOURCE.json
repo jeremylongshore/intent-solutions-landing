@@ -26,6 +26,14 @@
     "public/fonts/OFL.txt": {
       "kit": "fonts/OFL.txt",
       "sha256": "86e5ff25c701ec446d20b1a85b02ee6d36de8503a7288a4c948f5459809af1f0"
+    },
+    "public/images/brand/mark-gold-1024.png": {
+      "kit": "logos/mark-gold-1024.png",
+      "sha256": "8cec8b611d38c8b93724fd4ffd37d135b1298e2628cb7ecb507c815aac659a01"
+    },
+    "public/images/brand/mark-night-1024.png": {
+      "kit": "logos/mark-night-1024.png",
+      "sha256": "fc209fc8b5c3fd08e53d8e1af83a2eb7303eab6a2964fe62350f0bbde5d4e9ca"
     }
   },
   "derived": {

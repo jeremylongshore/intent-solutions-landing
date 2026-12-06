@@ -22,7 +22,7 @@ b1caf50755be2a429ea7548365b3dcac875c18d7d5f6994182c741bc4296a20f  astro-site/scr
 183fe890f3756fe4513b412f4799ae5309ec04ff80520b4965f3d94a1b9a31e5  astro-site/scripts/qa-container.sh
 4403084cdb7c068d2c704621cda2625596f199308094c74dbece2162171b0af4  astro-site/scripts/ratchet.mjs
 100d18234c25edeabab3d7e74723453b1ec4393818d46ade7c15641ce085e21e  astro-site/scripts/selftest-check-baselines.sh
-11bac30185eb008dd6b965f042b3b4fcb0a4df5184186987bc276b2ddf052072  astro-site/src/styles/brand/KIT-SOURCE.json
+5e83dc6dfa86f7cdc09d2757cec1606265a0586981a6dd595e7949f17a250e72  astro-site/src/styles/brand/KIT-SOURCE.json
 dcb7e3c9a660ff65d9d8095789199e563bd78b0311810d32b4f7ffaa1e1febba  astro-site/src/styles/brand/colors.json
 632156611492be77e0216d83946eccffbce6fe9611fad3f0b591a96964763bb2  astro-site/tests/TESTING.md
 b17ffeecb293f04775ec444e7006cbf9f99c3ac16b5be5f817770ad4cc92fc2d  astro-site/tests/a11y/axe.spec.ts
