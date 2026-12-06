@@ -1,3 +1,14 @@
+# Release v4.23.0
+
+**Release Date**: 2026-12-06
+
+## Changes since v4.22.0
+
+- chore: release v4.23.0 [skip ci] (9cffb46)
+- feat(brand): serve the gold and night marks as PNG for email (#115) (dd335d5)
+
+---
+
 # Release v4.22.0
 
 **Release Date**: 2026-12-05
