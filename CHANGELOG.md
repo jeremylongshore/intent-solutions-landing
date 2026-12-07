@@ -1,3 +1,14 @@
+# Release v4.23.1
+
+**Release Date**: 2026-12-07
+
+## Changes since v4.23.0
+
+- chore: release v4.23.1 [skip ci] (3589afb)
+- content(field-notes): add normalize-undefined-before-hashing-audit-events (205668b)
+
+---
+
 # Release v4.23.0
 
 **Release Date**: 2026-12-06
