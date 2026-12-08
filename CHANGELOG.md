@@ -1,3 +1,14 @@
+# Release v4.23.2
+
+**Release Date**: 2026-12-08
+
+## Changes since v4.23.1
+
+- chore: release v4.23.2 [skip ci] (f0d113c)
+- content(field-notes): add one-capture-entry-point-every-agent-host (81d35f8)
+
+---
+
 # Release v4.23.1
 
 **Release Date**: 2026-12-07
