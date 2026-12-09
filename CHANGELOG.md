@@ -1,3 +1,14 @@
+# Release v4.23.4
+
+**Release Date**: 2026-12-09
+
+## Changes since v4.23.3
+
+- chore: release v4.23.4 [skip ci] (c295ee6)
+- content(field-notes): add graph-id-migration-collides-with-archived-mail (91a863b)
+
+---
+
 # Release v4.23.3
 
 **Release Date**: 2026-12-09
