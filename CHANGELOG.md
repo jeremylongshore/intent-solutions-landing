@@ -1,3 +1,14 @@
+# Release v4.23.3
+
+**Release Date**: 2026-12-09
+
+## Changes since v4.23.2
+
+- chore: release v4.23.3 [skip ci] (f92fa6a)
+- docs(alliance): align the firm page with the November 18 Alliance and MSA drafts (#116) (65506bb)
+
+---
+
 # Release v4.23.2
 
 **Release Date**: 2026-12-08
