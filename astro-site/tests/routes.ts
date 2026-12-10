@@ -24,6 +24,8 @@ export const ROUTES: Route[] = [
   { slug: 'home', path: '/', key: true },
   { slug: 'about', path: '/about/', key: true, mask: ['video'] },
   { slug: 'contact', path: '/contact/', key: true },
+  { slug: 'services', path: '/services/' },
+  { slug: 'service', path: '/services/ai-coding-agent-enablement/' },
   { slug: 'projects', path: '/projects/' },
   { slug: 'estate', path: '/estate/' },
   { slug: 'economics', path: '/estate/economics/', key: true },

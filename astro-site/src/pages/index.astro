@@ -4,6 +4,7 @@ import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer';
 import team from '../data/team.json';
 import { region } from '../data/surfaces';
+import { tracks, servicesFor, servicePath } from '../data/services.mjs';
 
 const receipts = [
   {
@@ -70,17 +71,24 @@ const method = [
     <section class="hero" aria-labelledby="hero-title" {...region('hero')}>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">Bring us the work <span>you need AI to do.</span></h1>
+          <h1 id="hero-title">Your AI pilot works. <span>We get it into production.</span></h1>
           <p class="hero-lede">
-            Intent Solutions is an applied AI engineering company. We turn AI capability into reliable,
-            measurable production work: built with your team, tested against your work, and handed over
-            for you to run and improve.
+            Intent Solutions is an applied AI engineering company. Bring us the work you need AI to do.
+            We build it with your team, test it against your work, and hand it over for you to run,
+            with proof you can check at every step.
           </p>
           <div class="actions">
             <a class="button primary" href="/contact/?door=outcome">Request an outcome</a>
-            <a class="button secondary" href="/projects/">Explore everything</a>
+            <a class="button secondary" href="/services/">See our services</a>
           </div>
+          <dl class="hero-stats">
+            <div><dt>100+</dt><dd>full-stack agentic engineers on our bench</dd></div>
+            <div><dt>20+</dt><dd>Claude Certified Architects (CCA): Foundations</dd></div>
+            <div><dt>Any model</dt><dd>Claude, OpenAI, open models: the tool follows the task</dd></div>
+            <div><dt>Every result</dt><dd>published, including the ones that failed</dd></div>
+          </dl>
           <nav class="doors" aria-label="Team, engineers and firms">
+            <a class="quiet-link" href="/projects/">Explore everything</a>
             <a class="quiet-link" href="#team">Meet the team</a>
             <a class="quiet-link" href="/how-it-works/">Engineers: how joining works</a>
             <a class="quiet-link" href="/alliance/">Firms: work with us</a>
@@ -126,6 +134,29 @@ const method = [
       </div>
     </section>
     <div class="lane-line" aria-hidden="true" {...region('band')}><span></span></div>
+
+    <section id="services" class="services section" aria-labelledby="services-title" {...region('section')}>
+      <div class="wrap">
+        <div class="section-head left">
+          <h2 id="services-title">What we do</h2>
+          <p class="services-lede">One method, two kinds of buyer. Pick the problem that sounds like yours.</p>
+        </div>
+        <div class="services-grid">
+          {tracks.map((track) => (
+            <div class="services-track">
+              <h3>{track.label}</h3>
+              <p>{track.summary}</p>
+              <ul>
+                {servicesFor(track.id).map((service) => (
+                  <li><a href={servicePath(service.slug)}>{service.label}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p class="services-all"><a href="/services/">All services and ways to start</a></p>
+      </div>
+    </section>
 
     <section id="proof" class="proof section" aria-labelledby="proof-title" {...region('section')}>
       <div class="wrap">
@@ -338,6 +369,33 @@ const method = [
   }
 
   .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    max-width: 47rem;
+    margin: 2rem 0 0.4rem;
+    padding: 1.2rem 0 0;
+    border-top: 1px solid var(--border-strong);
+  }
+  .hero-stats div { min-width: 0; }
+  .hero-stats dt { margin: 0 0 0.3rem; color: var(--text-primary); font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 900; line-height: 1.1; }
+  .hero-stats dd { margin: 0; color: var(--text-muted); font-size: 0.82rem; line-height: 1.5; }
+  @media (max-width: 640px) { .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .services-lede { max-width: 42rem; margin: 0.6rem 0 0; color: var(--text-muted); line-height: 1.7; }
+  .services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+  .services-track { padding-top: 1.2rem; border-top: 2px solid var(--border-strong); }
+  .services-track h3 { margin: 0 0 0.6rem; color: var(--text-primary); font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; }
+  .services-track p { margin: 0 0 1rem; color: var(--text-muted); line-height: 1.7; }
+  .services-track ul { margin: 0; padding: 0; list-style: none; }
+  .services-track li { border-bottom: 1px solid var(--divider); }
+  .services-track a { display: flex; align-items: center; min-height: 44px; padding: 0.5rem 0; color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+  .services-track a:hover, .services-track a:focus-visible { color: var(--link-hover); }
+  .services-all { margin: 1.5rem 0 0; }
+  .services-all a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 800px) { .services-grid { grid-template-columns: minmax(0, 1fr); } }
 
   .quiet-link {
     min-height: 44px;

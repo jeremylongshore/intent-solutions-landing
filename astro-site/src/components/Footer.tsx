@@ -16,6 +16,7 @@ const networkLinks = [
 ];
 
 const companyLinks = [
+  { label: 'Services', href: '/services/' },
   { label: 'Explore', href: '/projects/' },
   { label: 'The estate', href: '/estate/' },
   { label: 'Field notes', href: '/field-notes/' },
