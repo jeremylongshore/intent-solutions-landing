@@ -1,3 +1,14 @@
+# Release v4.25.0
+
+**Release Date**: 2026-12-10
+
+## Changes since v4.24.0
+
+- chore: release v4.25.0 [skip ci] (a7fe75a)
+- feat(nav): drop the estate bar from the company site and fix the bench wording (#118) (26b8ab6)
+
+---
+
 # Release v4.24.0
 
 **Release Date**: 2026-12-10
