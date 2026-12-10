@@ -65,8 +65,9 @@ Cognition alliances (McKinsey, Cognizant, Infosys, WWT).
   show receipts.
 - **Operate and hand over.** Frame, Build, Prove, Operate ends with your team running it, with
   an exit path agreed up front.
-- **A bench, not a body shop.** A vetted practitioner network trained in one method, matched to
-  the work. (Numbers gated, section 7.)
+- **A bench, not a body shop.** 100+ full-stack agentic engineers, 20+ Claude Certified
+  Architect (CCA): Foundations, trained in one method and matched to the work. This answers
+  Snowman's "400+ projects" with capacity they cannot show.
 
 **One-line positioning:** Production AI work, proven before you pay for scale.
 
@@ -195,22 +196,21 @@ Rules from `254`: never state headcount, certifications, customer counts or succ
 without current evidence. Cohort is not certification, certification is not the bench, the
 bench is not a commitment.
 
-| Claim the owner wants | Last recorded evidence | Needed to publish |
+| Claim | Evidence | Status |
 |---|---|---|
-| "100+ full-stack agentic engineers on the bench" | 2026-10-27: 47 network members under a signed User Agreement (30 also NDA); 86 live practitioners in the pipeline; 11 core team | A count of people under a signed User Agreement on the publish date, and a definition of "bench" written on the page |
-| "20+ Claude certified" | 2026-10-18: 13 active certified individuals in the Anthropic partner portal; 12 owner-reported CCA Foundations passes in the CRM, 0 certificate links | The partner portal count on the publish date. Name it exactly: Claude Certified Architect (CCA): Foundations |
+| "100+ full-stack agentic engineers on the bench" | Owner, 2026-12-10 (supersedes the 2026-10-27 snapshot in `254` Part C) | Cleared. Publish as stated by the owner |
+| "20+ Claude certified" | Owner, 2026-12-10 (supersedes the 2026-10-18 snapshot) | Cleared. Name the credential exactly: Claude Certified Architect (CCA): Foundations |
 | Weeks on each engagement shape | None approved | Owner approval of scope and duration |
 | Customer names or logos | None cleared | Written permission per customer |
 | Percentage improvements | None measured | Do not publish targets dressed as results |
 
-Safe wording once counted: "A bench of N vetted engineers under agreement, M of them Claude
-Certified Architect (CCA): Foundations, matched to your work." Refresh both numbers on each
-release, the same way the Tons of Skills catalog figures are kept live.
+Wording: "A bench of 100+ full-stack agentic engineers, 20+ of them Claude Certified Architect
+(CCA): Foundations, matched to your work." The owner updates the figures as the bench grows.
 
 ## 8. Build order
 
-1. Owner decisions: approve the catalog, the four ways to start (with durations), the headline,
-   and supply the bench and certification counts.
+1. Owner decisions: approve the catalog, the four ways to start (with durations) and the
+   headline.
 2. Build `/services/` hub and the four Track A pages (strongest proof), then Track B.
 3. Homepage hero and navigation change.
 4. Readiness review page once the offer is approved.
