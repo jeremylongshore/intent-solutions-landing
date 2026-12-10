@@ -11,7 +11,7 @@
     "astro": "astro",
     "audit:indexability": "node scripts/audit-indexability.mjs",
     "audit:site-map": "node scripts/audit-site-map.mjs",
-    "audit:estate-bar": "python3 ../estate-bar/check_estate_bar.py --site company --vendor ../estate-bar --glob 'dist/**/*.html'",
+    "audit:estate-bar": "python3 ../estate-bar/check_estate_bar.py --site company --vendor ../estate-bar --glob 'dist/**/*.html' --exempt 'dist/index.html' --exempt 'dist/**/index.html' --exempt 'dist/404.html'",
     "test": "bash scripts/design-qa.sh",
     "test:journeys": "bash scripts/design-qa.sh tests/journeys",
     "test:a11y": "bash scripts/design-qa.sh tests/a11y",

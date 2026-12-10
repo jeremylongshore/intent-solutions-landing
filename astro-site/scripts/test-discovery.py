@@ -17,7 +17,9 @@ with sync_playwright() as p:
         page.expose_function('recordMeasurement', lambda item: captured.append(item))
         page.add_init_script('window.measured=[];window.umami={track:(name,data)=>new Promise(resolve=>setTimeout(async()=>{window.measured.push({name,data});sessionStorage.setItem("measured",JSON.stringify(window.measured));await window.recordMeasurement({name,data});resolve();},50))};')
         page.goto(base + '/', wait_until='networkidle')
-        explore = page.locator('.is-estate-bar a').filter(has_text='Explore')
+        # The company site carries no estate bar (000-docs/088, 2026-12-10 addendum); Explore is
+        # reached from the page itself and must fit the viewport.
+        explore = page.get_by_role('link', name='Explore everything', exact=True)
         expect(explore).to_have_count(1)
         box = explore.bounding_box()
         assert box and box['x'] >= 0 and box['x'] + box['width'] <= width, (width, box)

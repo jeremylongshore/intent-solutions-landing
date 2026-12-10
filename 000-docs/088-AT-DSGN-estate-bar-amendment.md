@@ -43,3 +43,19 @@ floor tell (gate 67), and pages that carry the strip record a waiver citing this
 Why: the face was an explicit owner decision on 2026-09-19, the strip is a network directory rather
 than page content, and changing it means a version bump and a re-sync across every carrier for a
 cosmetic gain. Revisit only alongside a functional change to the strip.
+
+## Addendum: the company site drops the strip (December 10, 2026)
+
+Decided by the go-to-market lead on the owner's delegation ("act as gtm leader senior executive
+make the decisions", 2026-12-10), after the owner flagged two stacked bars at the top of
+intentsolutions.io as too much.
+
+- **intentsolutions.io pages built by Astro no longer carry the strip.** The company site is
+  where buyers arrive; one navigation bar, with Services first, does that job. The network
+  destinations stay in the company footer, which already reads `links.json`.
+- **Every other carrier keeps the strip unchanged** (Labs, Evals, Demos, Learn, Omarchy), and its
+  Intent Solutions link still points here.
+- **The standalone atlas pages** (`/estate-blueprint*.html`, `/financial-diagrams/*`) keep the
+  strip; they are network reading, not the buyer path. `npm run audit:estate-bar` now exempts
+  the Astro pages and still checks those files.
+- `estate-bar/` remains the single source; nothing in it changes.

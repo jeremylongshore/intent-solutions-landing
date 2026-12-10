@@ -1,16 +1,16 @@
 {
   "about@1440::gold-per-mille": 1,
-  "about@390::gold-per-mille": 4,
-  "bbb@1440::gold-per-mille": 7,
-  "bbb@390::gold-per-mille": 24,
-  "contact@1440::gold-per-mille": 2,
-  "contact@390::gold-per-mille": 3,
+  "about@390::gold-per-mille": 2,
+  "bbb@1440::gold-per-mille": 6,
+  "bbb@390::gold-per-mille": 23,
+  "contact@1440::gold-per-mille": 1,
+  "contact@390::gold-per-mille": 2,
   "economics@1440::gold-per-mille": 1,
-  "economics@390::gold-per-mille": 3,
+  "economics@390::gold-per-mille": 2,
   "estate@1440::gold-per-mille": 7,
-  "estate@390::gold-per-mille": 26,
+  "estate@390::gold-per-mille": 25,
   "field-note@1440::gold-per-mille": 1,
-  "field-note@390::gold-per-mille": 3,
+  "field-note@390::gold-per-mille": 2,
   "home@1440::gold-per-mille": 6,
-  "home@390::gold-per-mille": 25
+  "home@390::gold-per-mille": 24
 }
