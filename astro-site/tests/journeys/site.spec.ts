@@ -30,8 +30,8 @@ test('desktop navigation reaches each primary destination', async ({ page, trap 
   await settle(page, '/', desktop);
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
   for (const [label, target] of [
+    ['Services', '/services/'],
     ['Explore', '/projects/'],
-    ['The estate', '/estate/'],
     ['Field notes', '/field-notes/'],
     ['About', '/about/'],
   ] as const) {

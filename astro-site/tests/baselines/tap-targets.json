@@ -13,5 +13,7 @@
   "legacy@375::lt44": 4,
   "not-found@375::lt44": 4,
   "privacy@375::lt44": 7,
-  "projects@375::lt44": 4
+  "projects@375::lt44": 4,
+  "service@375::lt44": 4,
+  "services@375::lt44": 4
 }

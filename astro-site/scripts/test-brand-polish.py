@@ -40,7 +40,7 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={'width': width, 'height': 1000}, reduced_motion='reduce')
         page.goto(base, wait_until='networkidle')
         page.evaluate('document.fonts.ready')
-        expect(page.locator('#hero-title')).to_have_text('Bring us the work you need AI to do.')
+        expect(page.locator('#hero-title')).to_have_text('Your AI pilot works. We get it into production.')
         bounds = page.locator('#hero-title').evaluate('''el => {
           const range = document.createRange(); range.selectNodeContents(el);
           return [...range.getClientRects()].map(r => ({left:r.left,right:r.right}));

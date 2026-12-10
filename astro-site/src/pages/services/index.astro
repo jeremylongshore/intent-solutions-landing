@@ -1,0 +1,107 @@
+---
+// Services hub: two buyer tracks, one method, ways to start. Catalog and claims: 000-docs/100.
+import ExplainerLayout from '../../layouts/ExplainerLayout.astro';
+import { region } from '../../data/surfaces';
+import { tracks, servicesFor, servicePath, waysToStart, bench } from '../../data/services.mjs';
+
+const method = [
+  ['Frame', 'Agree the workflow, the baseline, what done looks like and which decisions stay with people.'],
+  ['Build', 'Build the integrations, context, tools and exception paths with the people who will use them.'],
+  ['Prove', 'Test real work against the agreed bar. Record failures and limits.'],
+  ['Operate', 'Monitoring, rollback and an owner. Hand over what your team needs to run it.'],
+];
+---
+
+<ExplainerLayout
+  title="Services | Intent Solutions"
+  description="Applied AI engineering services for engineering leaders and operators: agentic engineering, AI coding agent enablement, legacy modernization, governance and ROI, workflow automation, integration and owned software."
+  heading="AI work that reaches production, and proof you can check."
+  standfirst={`We take AI from pilot to daily use: built with your team, tested against your work, and handed over for you to run. Delivered by our core team and a bench of ${bench}.`}
+  status="Services"
+>
+  {tracks.map((track, t) => (
+    <section class="section" aria-labelledby={`track-${track.id}`} {...region(t % 2 === 0 ? 'section' : 'section-alt')}>
+      <div class="wrap section-layout">
+        <div class="section-head">
+          <h2 id={`track-${track.id}`}>{track.label}</h2>
+          <p>{track.summary}</p>
+        </div>
+        <ul class="ledger services-page">
+          {servicesFor(track.id).map((service) => (
+            <li>
+              <h3><a href={servicePath(service.slug)}>{service.label}</a></h3>
+              <p>{service.standfirst}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="method-title" {...region('section')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="method-title">One method for every engagement</h2>
+        <p>The tools change. The discipline stays. We are model-agnostic: the model follows the task, your data rules and the test it has to pass.</p>
+      </div>
+      <ol class="ledger steps">
+        {method.map(([title, text], i) => (
+          <li>
+            <span class="step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="start-title" {...region('section-alt')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="start-title">Ways to start</h2>
+        <p>Start small, prove it, then expand on the evidence.</p>
+      </div>
+      <ul class="ledger">
+        {waysToStart.map(([label, text]) => <li><p><strong>{label}.</strong> {text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="standing-title" {...region('section')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="standing-title">Who does the work</h2>
+      </div>
+      <div class="ledger">
+        <article>
+          <p>Our core team leads every engagement. Delivery draws on a bench of {bench}, matched to the work. Intent Solutions is a Select Services Partner in the Claude Partner Network and works across model providers.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="next-title" {...region('closing')}>
+    <div class="wrap">
+      <h2 id="next-title">Tell us the work</h2>
+      <div class="doors-grid">
+        <div class="door">
+          <h3>Start with the outcome</h3>
+          <p>Describe what your team does today and what a useful result would look like. We review the fit and answer either way.</p>
+          <a class="button primary" href="/contact/?door=outcome">Request an outcome</a>
+        </div>
+        <div class="door">
+          <h3>Check our work first</h3>
+          <p>Evaluation results, including the failures, are public.</p>
+          <a class="button secondary" href="https://labs.intentsolutions.io/">See Intent Labs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</ExplainerLayout>
+
+<style>
+  .services-page h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>

@@ -1,6 +1,7 @@
 # 100 · Buyer consensus and offerings positioning
 
-**Status:** Proposed. Owner direction 2026-12-10: "we sell everything Snowman Labs sells." This
+**Status:** Approved by the owner 2026-12-10 ("i approve it all"): catalog, ways to start with
+durations, headline and navigation. Built in the same pull request. Owner direction 2026-12-10: "we sell everything Snowman Labs sells." This
 document turns that into a service catalog, a page architecture and copy. Nothing here is
 published until the claims gate in section 7 is cleared.
 
@@ -77,7 +78,7 @@ Cognition alliances (McKinsey, Cognizant, Infosys, WWT).
 2. "Bring us the work you need AI to do. We'll show you the receipts." (Keeps the current line.)
 3. "Agentic engineering you can inspect before you buy."
 
-Recommendation: option 1 for the hero, current line kept as the subhead.
+Approved: option 1 for the hero, the current line kept in the lede.
 
 ## 4. Service catalog
 
@@ -104,8 +105,7 @@ and the evidence a visitor can inspect.
 
 ### Ways to start (engagement shapes)
 
-All four are **Proposed**. Scope, duration and price need owner approval before any is published
-(`254`: "No fixed package, price or duration approved").
+Durations approved by the owner 2026-12-10. Prices are not published.
 
 1. **AI Readiness Review.** Fixed scope. Output: current-state map, opportunities ranked by
    value, feasibility and risk, and a 90-day plan. Yours to keep whether or not you hire us.
@@ -200,7 +200,7 @@ bench is not a commitment.
 |---|---|---|
 | "100+ full-stack agentic engineers on the bench" | Owner, 2026-12-10 (supersedes the 2026-10-27 snapshot in `254` Part C) | Cleared. Publish as stated by the owner |
 | "20+ Claude certified" | Owner, 2026-12-10 (supersedes the 2026-10-18 snapshot) | Cleared. Name the credential exactly: Claude Certified Architect (CCA): Foundations |
-| Weeks on each engagement shape | None approved | Owner approval of scope and duration |
+| Weeks on each engagement shape | Owner, 2026-12-10 | Cleared |
 | Customer names or logos | None cleared | Written permission per customer |
 | Percentage improvements | None measured | Do not publish targets dressed as results |
 

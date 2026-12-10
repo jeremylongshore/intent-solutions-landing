@@ -1,0 +1,132 @@
+---
+// One service page per catalog entry in src/data/services.mjs. Same order on every page:
+// pains, what we deliver, method, proof you can inspect, ways to start, questions, action.
+import ExplainerLayout from '../../layouts/ExplainerLayout.astro';
+import { region } from '../../data/surfaces';
+import { services, tracks, waysToStart, bench } from '../../data/services.mjs';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const track = tracks.find((t) => t.id === service.track);
+const related = services.filter((s) => s.track === service.track && s.slug !== service.slug);
+const external = (href: string) => href.startsWith('http');
+---
+
+<ExplainerLayout
+  title={`${service.title} | Intent Solutions`}
+  description={service.description}
+  heading={service.heading}
+  standfirst={service.standfirst}
+  status={`Services · ${track?.label ?? ''}`}
+>
+  <section class="section" aria-labelledby="pains-title" {...region('section')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="pains-title">What we hear</h2>
+      </div>
+      <ul class="ledger">
+        {service.pains.map(([label, text]) => <li><p><strong>{label}</strong> {text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="deliver-title" {...region('section-alt')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="deliver-title">What you get</h2>
+        <p>Run through our method: Frame, Build, Prove, Operate. You own the result.</p>
+      </div>
+      <ol class="ledger steps">
+        {service.deliver.map((item, i) => (
+          <li>
+            <span class="step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div><p>{item}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="proof-title" {...region('section')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="proof-title">Proof you can inspect</h2>
+        <p>Check how we work before we work for you. Each item says what it shows and what it does not.</p>
+      </div>
+      <ul class="ledger services-page">
+        {service.proof.map((item) => (
+          <li>
+            <h3><a href={item.href} {...(external(item.href) ? { rel: 'noopener' } : {})}>{item.label}</a></h3>
+            <p>{item.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-title" {...region('section-alt')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="who-title">Who it is for and who does it</h2>
+      </div>
+      <div class="ledger">
+        <article>
+          <p>{track?.summary}</p>
+          <p>Our core team leads the work, drawing on a bench of {bench}. We are model-agnostic and a Select Services Partner in the Claude Partner Network.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="start-title" {...region('section')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="start-title">Ways to start</h2>
+      </div>
+      <ul class="ledger">
+        {waysToStart.map(([label, text]) => <li><p><strong>{label}.</strong> {text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title" {...region('section-alt')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <ul class="ledger">
+        {service.faq.map(([q, a]) => (
+          <li>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="next-title" {...region('closing')}>
+    <div class="wrap">
+      <h2 id="next-title">Tell us the work</h2>
+      <div class="doors-grid">
+        <div class="door">
+          <h3>Start with the outcome</h3>
+          <p>Describe what your team does today and what a useful result would look like. We review the fit and answer either way.</p>
+          <a class="button primary" href="/contact/?door=outcome">Request an outcome</a>
+        </div>
+        <div class="door">
+          <h3>See every service</h3>
+          <p>{related.map((s) => s.label).join(', ')} and more.</p>
+          <a class="button secondary" href="/services/">All services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</ExplainerLayout>
+
+<style>
+  .services-page h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
