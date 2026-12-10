@@ -1,3 +1,14 @@
+# Release v4.24.0
+
+**Release Date**: 2026-12-10
+
+## Changes since v4.23.4
+
+- chore: release v4.24.0 [skip ci] (2a8fb94)
+- feat(services): add a services section, eight buyer-led service pages and a new homepage hero (#117) (0bd10b2)
+
+---
+
 # Release v4.23.4
 
 **Release Date**: 2026-12-09
