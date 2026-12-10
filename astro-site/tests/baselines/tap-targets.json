@@ -1,19 +1,11 @@
 {
-  "about@375::lt44": 27,
-  "alliance@375::lt44": 5,
-  "bbb@375::lt44": 6,
-  "contact@375::lt44": 4,
-  "economics-chapter@375::lt44": 4,
-  "economics@375::lt44": 5,
-  "estate@375::lt44": 17,
-  "field-note@375::lt44": 7,
-  "field-notes@375::lt44": 4,
-  "home@375::lt44": 8,
-  "how-it-works@375::lt44": 9,
-  "legacy@375::lt44": 4,
-  "not-found@375::lt44": 4,
-  "privacy@375::lt44": 7,
-  "projects@375::lt44": 4,
-  "service@375::lt44": 4,
-  "services@375::lt44": 4
+  "about@375::lt44": 23,
+  "alliance@375::lt44": 1,
+  "bbb@375::lt44": 2,
+  "economics@375::lt44": 1,
+  "estate@375::lt44": 13,
+  "field-note@375::lt44": 3,
+  "home@375::lt44": 4,
+  "how-it-works@375::lt44": 5,
+  "privacy@375::lt44": 3
 }

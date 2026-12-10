@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { SEO } from 'astro-seo';
-import EstateBar from '../components/EstateBar.astro';
 import { region } from '../data/surfaces';
 
 interface Props {
@@ -105,7 +104,6 @@ const siteJsonLd = [
       data-website-id="474bce85-f97d-409c-aba5-1e1ff36ee571"
       data-domains="intentsolutions.io,oma.intentsolutions.io,learn.intentsolutions.io,demo.intentsolutions.io,demos.intentsolutions.io"
     ></script>
-    <link rel="stylesheet" href="/estate-bar/estate-bar.css" />
     <style is:global>
       /* Clip, not hide: a sideways overflow never scrolls the page, and sticky still works. */
       html, body { overflow-x: clip; }
@@ -113,7 +111,6 @@ const siteJsonLd = [
   </head>
   <body {...region('page')}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <EstateBar />
     <slot />
     <script>
       import '../scripts/discovery-measurement';

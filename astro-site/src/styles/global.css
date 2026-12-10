@@ -34,9 +34,9 @@
 
 input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
 input, select, textarea { caret-color: var(--focus-ring); min-width: 0; }
-/* The sticky navigation (4rem plus its 2px rule) sits under the 45px estate bar's scroll line;
-   a focused or targeted element must clear both. */
-html { scroll-padding-top: calc(4rem + 2px + 45px); }
+/* The sticky navigation is 4rem plus its 2px rule; a focused or targeted element must clear it.
+   The company pages carry no estate bar (000-docs/088, December 10, 2026 addendum). */
+html { scroll-padding-top: calc(4rem + 2px + 1rem); }
 ::selection { background: var(--accent); color: var(--surface-page); }
 
 /* The one focus style for the whole site. Components may change only the offset. */
