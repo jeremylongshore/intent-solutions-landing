@@ -1,3 +1,14 @@
+# Release v4.27.0
+
+**Release Date**: 2026-12-11
+
+## Changes since v4.26.0
+
+- chore: release v4.27.0 [skip ci] (7ae2510)
+- feat(contact): carry what a visitor was looking at into the contact form and the lead (#122) (de62374)
+
+---
+
 # Release v4.26.0
 
 **Release Date**: 2026-12-11
