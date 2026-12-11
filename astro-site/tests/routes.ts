@@ -112,7 +112,7 @@ export const MEASURED: Record<string, Cell[]> = {
 // ---------------------------------------------------------------------------
 
 const ENGINES = ['chromium', 'firefox', 'webkit'];
-const RELEASE_WIDTHS = [320, 375, 390, 430, 768, 1024, 1440, 1920];
+const RELEASE_WIDTHS = [320, 375, 390, 430, 768, 1024, 1366, 1440, 1920];
 
 /** Screenshot cells for one project. The emulated iPhone has a fixed viewport and takes none. */
 export function visualCells(project: string): Cell[] {

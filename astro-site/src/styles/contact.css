@@ -27,6 +27,10 @@
 }
 .contact-form { display: grid; gap: 1.25rem; }
 .contact-form-note { color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; margin: 0; }
+/* Shown only when a link said what the visitor was looking at (src/lib/lead-context.mjs). */
+.contact-context { border-left: 3px solid var(--accent); padding: 0.25rem 0 0.25rem 1rem; }
+.contact-context-title { margin: 0 0 0.5rem; line-height: 1.6; overflow-wrap: anywhere; }
+.contact-context .contact-hint { margin: 0 0 0.75rem; }
 .contact-field-pair { display: grid; gap: 1.25rem; }
 .contact-field label { display: block; font-size: 0.875rem; font-weight: 700; line-height: 1.5; margin-bottom: 0.5rem; }
 /* Format help sits under the label as text and is tied to the control by aria-describedby; no

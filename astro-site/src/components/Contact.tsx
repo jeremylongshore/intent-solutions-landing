@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useEffect, useRef, useState } from 'react';
 import '../styles/contact.css';
+import { captureLeadContext, describeContext, toPayload, writeLeadContext } from '../lib/lead-context.mjs';
 
 // Umami (self-hosted, loaded by Layout.astro) is the site's only analytics.
 declare global {
@@ -88,8 +89,13 @@ export function Field({ id, label, required, optional, hint, error, children }: 
   );
 }
 
-export default function Contact() {
+// The query keys a link uses to say where the visitor came from (src/lib/lead-context.mjs).
+const CONTEXT_PARAMS = ['src', 'art', 'slug', 'svc', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+
+export default function Contact({ serviceLabels = {} }: { serviceLabels?: Record<string, string> }) {
   const [ready, setReady] = useState(false);
+  // What the visitor was looking at when they followed a link here; empty for a direct visit.
+  const [leadContext, setLeadContext] = useState<Record<string, string>>({});
   const confirmationRef = useRef<HTMLDivElement>(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -131,7 +137,20 @@ export default function Contact() {
     const door = new URLSearchParams(window.location.search).get('door');
     if (door === 'outcome') setValue('interest', 'consulting');
     if (door === 'partner') setValue('interest', 'colab');
+    setLeadContext(captureLeadContext());
   }, [setValue]);
+
+  const about = describeContext(leadContext, serviceLabels);
+
+  // The visitor can drop the context. The link's own keys leave the address too, so a reload
+  // does not bring it back.
+  const removeLeadContext = () => {
+    writeLeadContext({});
+    setLeadContext({});
+    const url = new URL(window.location.href);
+    for (const key of CONTEXT_PARAMS) url.searchParams.delete(key);
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  };
 
   useEffect(() => {
     if (submitted) {
@@ -164,16 +183,29 @@ export default function Contact() {
           interest:    data.interest,
           message:     data.message,
           website:     data.website     || undefined,
+          // Optional: cleaned again by the form service, which drops anything it does not accept.
+          context:     toPayload(leadContext),
         }),
       });
 
+      // The service allows three requests an hour from one address. Say so; do not call it a fault.
+      if (response.status === 429) {
+        setSubmitError('You have sent several requests in the last hour, so this one was not sent. Email support@intentsolutions.io, or try again in an hour.');
+        return;
+      }
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(errorData.error || `Form submission failed with status ${response.status}`);
       }
 
       const door = new URLSearchParams(window.location.search).get('door') || 'none';
-      track('contact_submitted', { door, interest: data.interest });
+      // Fixed catalog and site identifiers only; never a form value.
+      track('contact_submitted', {
+        door,
+        interest: data.interest,
+        service: about.service ? leadContext.service : 'none',
+        source: leadContext.source_site ?? 'direct',
+      });
 
       setSubmitted(true);
       reset({ name: '', email: '', company: '', phone: '', message: '', website: '', interest: data.interest });
@@ -206,6 +238,18 @@ export default function Contact() {
             className="contact-form"
           >
             <p className="contact-form-note">We read every request and answer whether it is a fit. Fields marked * are required.</p>
+            {(about.service || about.artifact) && (
+              <div className="contact-context" role="group" aria-labelledby="contact-context-title">
+                <p id="contact-context-title" className="contact-context-title">
+                  {about.service ? <>You are asking about <strong>{about.service}</strong></> : <>You came here from <strong>{about.artifact}</strong></>}
+                  {about.service && about.artifact ? <>, after looking at {about.artifact}</> : null}.
+                </p>
+                <p className="contact-hint">We send this with your request so we know where to start. Remove it if it is not what you mean.</p>
+                <button type="button" className="contact-secondary contact-context-remove" onClick={removeLeadContext}>
+                  Remove this from my request
+                </button>
+              </div>
+            )}
             {/* One polite announcement for a refused submit, however many fields failed. */}
             <p className="contact-summary" role="status" aria-live="polite">
               {invalidCount > 0 && (

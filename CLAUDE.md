@@ -116,7 +116,9 @@ User submits the request form or the readiness assessment → POST /api/forms/co
 
 The assessment (`/assessment/`, `src/components/Assessment.tsx`) reuses the contact endpoint: `interest: 'consulting'` and a plain-text summary in `message` (scores, stage, goal, size, role, timeline, note, `source: assessment`), built by `summarizeForLead` in `src/data/assessment.mjs`. Scoring is deterministic and client-side; `npm run test:assessment` checks it. The result shows even when the post fails.
 
-Umami events: `contact_submitted {door, interest}`; `assessment_started`, `assessment_step {index}`, `assessment_completed {stage}`, `assessment_submitted {stage, goal}`. Inbound UTM from Tons of Skills: `utm_source=tonsofskills&utm_campaign=services`.
+**Lead context** (`astro-site/src/lib/lead-context.mjs`): a link into the site may say what the visitor was looking at (`?src=tos&art=pack&slug=<slug>` on any page, `&svc=<service-slug>` on the contact link; each service page's "Request an outcome" button adds its own `svc`). `Layout.astro` folds those keys into `sessionStorage` on every page, the contact form shows them as "You are asking about …" with a remove button, and both forms send them as an optional `context` object. Only fixed enums and slugs are read: no URL, referrer or free text. The form service cleans the same fields again and never refuses a request over them (intent-os `ops/host/services/forms-api/lead-context.mjs`; keep the two rule sets in step). Contract checks: `npm run test:lead-context` (part of `qa:static`).
+
+Umami events: `contact_submitted {door, interest, service, source}` (catalog slug or `none`; site host or `direct`); `assessment_started`, `assessment_step {index}`, `assessment_completed {stage}`, `assessment_submitted {stage, goal}`. Inbound UTM from Tons of Skills: `utm_source=tonsofskills&utm_campaign=services`.
 
 Caddy block in `/etc/caddy/Caddyfile`:
 - `handle /api/forms/* { reverse_proxy 127.0.0.1:8090 }` (must come BEFORE the static `handle { ... }` block — see runbook `tonsofskills-forms-api.md` for the directive-ordering gotcha).

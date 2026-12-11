@@ -167,7 +167,100 @@ test('contact form sends a valid request once, as the form service expects it', 
   });
   // The honeypot must not be sent with a value.
   expect(requests[0].body.website ?? '').toBe('');
+  // A direct visit has no context to send.
+  expect(requests[0].body.context).toBeUndefined();
+  await expect(page.locator('.contact-context')).toHaveCount(0);
   expect(new URL(page.url()).origin).toBe(origin);
+  expect(trap.problems).toEqual([]);
+});
+
+// Where the visitor came from travels with the request: a Tons of Skills pack page links to a
+// service page, the service page's button leads to the form, and the form says what it will send.
+test('a visitor arriving from a Tons of Skills pack carries that context to the request', async ({ page, trap }, testInfo) => {
+  test.setTimeout(120_000);
+  const origin = new URL(testInfo.project.use.baseURL!).origin;
+  const bodies: Record<string, unknown>[] = [];
+  await page.route((url) => url.origin === origin && url.pathname === '/api/forms/contact', async (route) => {
+    bodies.push(route.request().postDataJSON() ?? {});
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'ok' }) });
+  });
+  await settle(page, '/services/ai-coding-agent-enablement/?src=tos&art=pack&slug=supabase-pack&utm_source=tonsofskills&utm_campaign=services', wide(testInfo));
+  const action = page.locator('main').getByRole('link', { name: 'Request an outcome' }).first();
+  await expect(action).toHaveAttribute('href', '/contact/?door=outcome&svc=ai-coding-agent-enablement');
+  await action.click();
+  await expect(page).toHaveURL(/\/contact\/\?door=outcome&svc=ai-coding-agent-enablement$/);
+  await page.waitForLoadState('networkidle');
+
+  const about = page.locator('.contact-context');
+  await expect(about).toBeVisible();
+  await expect(about.locator('.contact-context-title')).toHaveText(
+    'You are asking about AI coding agent enablement, after looking at the supabase-pack pack on Tons of Skills.',
+  );
+  await page.locator('#name').fill('Test Visitor');
+  await page.locator('#email').fill('visitor@example.com');
+  await page.locator('#message').fill('We want coding agents rolled out to twelve engineers with review gates.');
+  await page.locator('button.contact-submit').click();
+  await expect(page.locator('.contact-confirmation')).toBeVisible();
+  expect(bodies.length, 'exactly one submission').toBe(1);
+  expect(bodies[0].context).toEqual({
+    v: 1,
+    source_site: 'tonsofskills.com',
+    artifact_type: 'pack',
+    artifact_slug: 'supabase-pack',
+    service: 'ai-coding-agent-enablement',
+    utm_source: 'tonsofskills',
+    utm_campaign: 'services',
+  });
+  expect(trap.problems).toEqual([]);
+});
+
+test('the visitor can remove the context, and a hostile link adds none', async ({ page, trap }, testInfo) => {
+  const origin = new URL(testInfo.project.use.baseURL!).origin;
+  const bodies: Record<string, unknown>[] = [];
+  await page.route((url) => url.origin === origin && url.pathname === '/api/forms/contact', async (route) => {
+    bodies.push(route.request().postDataJSON() ?? {});
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'ok' }) });
+  });
+  // Values that are not catalog slugs or known sources are never shown or stored.
+  await settle(page, '/contact/?door=outcome&svc=%3Cb%3Efree%20money%3C%2Fb%3E&src=evil&art=pack&slug=https%3A%2F%2Fevil.example', wide(testInfo));
+  await expect(page.locator('#interest')).toHaveValue('consulting');
+  await expect(page.locator('.contact-context')).toHaveCount(0);
+
+  await settle(page, '/contact/?door=outcome&svc=legacy-rescue', wide(testInfo));
+  const about = page.locator('.contact-context');
+  await expect(about.locator('.contact-context-title')).toHaveText('You are asking about Legacy rescue.');
+  await about.getByRole('button', { name: 'Remove this from my request' }).click();
+  await expect(about).toHaveCount(0);
+  // The link's key leaves the address, so a reload does not bring the context back.
+  await expect(page).toHaveURL(/\/contact\/\?door=outcome$/);
+  await page.locator('#name').fill('Test Visitor');
+  await page.locator('#email').fill('visitor@example.com');
+  await page.locator('#message').fill('We need a failing billing system stabilised before quarter end.');
+  await page.locator('button.contact-submit').click();
+  await expect(page.locator('.contact-confirmation')).toBeVisible();
+  expect(bodies.length).toBe(1);
+  expect(bodies[0].context).toBeUndefined();
+  expect(trap.problems).toEqual([]);
+});
+
+test('a rate-limited request says so and keeps what the visitor typed', async ({ page, trap }, testInfo) => {
+  const origin = new URL(testInfo.project.use.baseURL!).origin;
+  await page.route((url) => url.origin === origin && url.pathname === '/api/forms/contact', (route) =>
+    route.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ error: 'rate limited' }) }));
+  trap.allow(/HTTP 429: \/api\/forms\/contact/);
+  // Chromium and WebKit also log a refused request to the console; the form itself logs nothing.
+  trap.allow(/console\.error: Failed to load resource.*429/);
+  await settle(page, '/contact/?door=outcome', wide(testInfo));
+  const message = 'We need invoices matched to purchase orders, checked against last quarter.';
+  await page.locator('#name').fill('Test Visitor');
+  await page.locator('#email').fill('visitor@example.com');
+  await page.locator('#message').fill(message);
+  await page.locator('button.contact-submit').click();
+  const alert = page.locator('.contact-form [role="alert"]');
+  await expect(alert).toContainText('You have sent several requests in the last hour');
+  await expect(alert).not.toContainText('Something went wrong');
+  await expect(page.locator('#message')).toHaveValue(message);
+  await expect(page.locator('.contact-confirmation')).toHaveCount(0);
   expect(trap.problems).toEqual([]);
 });
 
