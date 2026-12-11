@@ -1,3 +1,14 @@
+# Release v4.25.1
+
+**Release Date**: 2026-12-11
+
+## Changes since v4.25.0
+
+- chore: release v4.25.1 [skip ci] (a1c8f40)
+- fix(brand): give phones and browsers a real site icon, and retire the old root favicon (#119) (fe80dd7)
+
+---
+
 # Release v4.25.0
 
 **Release Date**: 2026-12-10
