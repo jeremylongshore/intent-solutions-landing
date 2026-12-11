@@ -51,6 +51,9 @@ const siteJsonLd = [
     url: `${siteUrl}/`,
   },
 ];
+import brandKit from '../styles/brand/colors.json';
+// Browser chrome colour comes from the kit, never retyped: Night.
+const themeColor = brandKit.colors.find((colour) => colour.name === 'Night')?.hex;
 ---
 
 <!doctype html>
@@ -59,6 +62,10 @@ const siteJsonLd = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/images/brand/icon-tile.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={themeColor} />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Fonts: Overpass, self-hosted; the @font-face is in global.css -->

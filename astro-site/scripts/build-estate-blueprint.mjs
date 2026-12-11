@@ -10,7 +10,7 @@ const estateStyle = readFileSync(join(root, '../estate-bar/estate-bar.css'), 'ut
   'url("fonts/JetBrainsMono-Medium.woff2")',
   `url("data:font/woff2;base64,${readFileSync(join(root, '../estate-bar/fonts/JetBrainsMono-Medium.woff2')).toString('base64')}")`,
 );
-const brandMark = readFileSync(join(root,'public/favicon.svg'),'utf8').replace('<svg ', '<svg class="atlas-brand-mark" role="img" aria-label="Intent Solutions mark" ');
+const brandMark = readFileSync(join(root,'public/images/brand/icon-tile.svg'),'utf8').replace('<svg ', '<svg class="atlas-brand-mark" role="img" aria-label="Intent Solutions mark" ');
 const stylesheet = readFileSync(join(root, 'src/diagrams/operating-atlas.css'), 'utf8');
 const graph = {schema_version:'1',name:'Intent Solutions operating atlas',date:atlasDate,scope:'Company operating model; mixed existing and proposed capabilities',nodes:[],edges:[],pages:atlasPages.map(({mermaid,...page})=>page)};
 function toMermaid(page) {
