@@ -1,3 +1,14 @@
+# Release v4.26.0
+
+**Release Date**: 2026-12-11
+
+## Changes since v4.25.1
+
+- chore: release v4.26.0 [skip ci] (8ee9c13)
+- feat(assessment): add a five-minute AI readiness self-assessment that sends a scored lead (#121) (0ed3a0d)
+
+---
+
 # Release v4.25.1
 
 **Release Date**: 2026-12-11
