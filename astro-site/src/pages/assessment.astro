@@ -1,0 +1,51 @@
+---
+// AI readiness self-assessment. Six steps, scored in the browser by fixed rules
+// (src/data/assessment.mjs); the answers go to the team through the contact form service.
+// Entry points: the service pages' "Ways to start", the homepage hero and tonsofskills.com.
+import ExplainerLayout from '../layouts/ExplainerLayout.astro';
+import Assessment from '../components/Assessment';
+import { region } from '../data/surfaces';
+import { dimensions } from '../data/assessment.mjs';
+---
+
+<ExplainerLayout
+  title="AI Readiness Assessment | Intent Solutions"
+  description="A five-minute AI readiness self-assessment: rate your people, process, platform, governance and measurement, and get your stage, three places to start and a 90-day direction."
+  heading="How ready is your company for AI?"
+  standfirst="Fifteen statements across five areas, about five minutes. You get your stage, a score for each area, three places to start and a 90-day direction."
+  status="Directional self-assessment, not an audit"
+>
+  <section class="section" aria-label="Assessment" {...region('section')}>
+    <div class="wrap">
+      <noscript><p>The assessment needs JavaScript. You can <a href="/contact/?door=outcome">request a readiness review</a> instead.</p></noscript>
+      <div class="assess-panel">
+        <Assessment client:load />
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="covers-title" {...region('section-alt')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="covers-title">What it covers</h2>
+        <p>Three statements in each area, each rated Not yet, Starting, In place or Proven.</p>
+      </div>
+      <ul class="ledger">
+        {dimensions.map((d) => <li><p><strong>{d.label}.</strong> {d.intro}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="answers-title" {...region('section')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="answers-title">What happens to your answers</h2>
+      </div>
+      <ul class="ledger">
+        <li><p><strong>Scored in your browser.</strong> Fixed rules turn your answers into scores. No model reads them and nothing is decided about you.</p></li>
+        <li><p><strong>Sent to our team.</strong> When you ask for your result, your answers and contact details are emailed to us so we can reply. We keep them as described in our <a href="/data-retention/">data retention notice</a>.</p></li>
+        <li><p><strong>Directional.</strong> A self-assessment reflects how you see things today. A <a href="/services/">readiness review</a> checks the real work.</p></li>
+      </ul>
+    </div>
+  </section>
+</ExplainerLayout>

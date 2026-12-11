@@ -1,0 +1,85 @@
+/* AI readiness self-assessment (/assessment/). Semantic tokens only (DESIGN.md); the field,
+   error and summary styles come from contact.css, buttons from global.css. */
+.assess-panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface-raised);
+  border: 2px solid var(--border-strong); border-radius: 0.6rem;
+}
+.assess-form, .assess-context, .assess-questions { display: grid; gap: 1.25rem; }
+.assess-progress { display: grid; gap: 0.5rem; margin: 0; color: var(--text-muted); font-size: 0.875rem; font-weight: 700; }
+.assess-progress-track, .assess-bar {
+  display: block; height: 0.5rem; overflow: hidden;
+  background: var(--surface-inset); border: 1px solid var(--border); border-radius: 0.25rem;
+}
+.assess-progress-track > span, .assess-bar > span { display: block; height: 100%; background: var(--text-secondary); }
+.assess-panel .assess-step-title, .assess-panel .assess-result h2 {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -0.02em;
+  outline-offset: 5px;
+  /* A heading that takes focus on a step change stays clear of the sticky navigation. */
+  scroll-margin-top: 7rem;
+}
+.assess-step-intro, .assess-overall { margin: 0; color: var(--text-secondary); line-height: 1.65; max-width: 46rem; }
+.assess-question { margin: 0; padding: 1rem 0 0; border: 0; border-top: 1px solid var(--divider); min-width: 0; }
+.assess-question legend { float: left; width: 100%; padding: 0; margin: 0 0 0.75rem; font-weight: 700; line-height: 1.5; }
+.assess-scale { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.assess-option {
+  position: relative;
+  display: flex; align-items: center; min-height: 48px; padding: 0.5rem 0.75rem;
+  background: var(--surface-inset); border: 1px solid var(--border); border-radius: 0.5rem;
+  cursor: pointer; line-height: 1.3;
+}
+.assess-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* The native radio covers the whole option, so the target is the 48px box; the dot is drawn. */
+.assess-option span::before {
+  content: ''; display: inline-block; flex: 0 0 auto; box-sizing: border-box;
+  width: 1.15rem; height: 1.15rem; margin-right: 0.6rem; vertical-align: -0.2rem;
+  border: 2px solid var(--text-secondary); border-radius: 50%; background: var(--surface-inset);
+}
+.assess-option input:checked + span::before {
+  border-color: var(--text-primary); background: var(--text-primary); box-shadow: inset 0 0 0 3px var(--surface-inset);
+}
+.assess-option:has(input:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.assess-option:has(input:checked) { border: 2px solid var(--border-strong); padding: calc(0.5rem - 1px) calc(0.75rem - 1px); font-weight: 700; }
+.assess-option:has(input[aria-invalid="true"]) { border-color: var(--status-error); }
+.assess-consent { margin: 0; color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; }
+.assess-consent a, .assess-send a, .assess-opportunities a {
+  color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere;
+}
+.assess-consent a:hover, .assess-send a:hover, .assess-opportunities a:hover { color: var(--link-hover); }
+.assess-nav, .assess-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.assess-nav .button, .assess-actions .button { min-height: 48px; }
+.assess-result { display: grid; gap: 1rem; }
+.assess-panel .assess-result h3 { margin: 1rem 0 0; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.3; }
+.assess-send { margin: 0; padding: 0.75rem 1rem; border-left: 3px solid var(--border-strong); background: var(--surface-inset); line-height: 1.6; }
+.assess-send:empty { display: none; }
+.assess-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.assess-bars li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 6.5rem; gap: 0.75rem; align-items: center; }
+.assess-bar-label { font-weight: 700; }
+.assess-bar-value { color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; }
+.assess-opportunities, .assess-plan { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.75rem; line-height: 1.6; }
+.assess-opportunities a { font-weight: 700; }
+.assess-opportunities p { margin: 0.15rem 0 0; color: var(--text-muted); }
+.assess-plan li { color: var(--text-secondary); }
+.assess-plan strong { color: var(--text-primary); }
+.assess-disclaimer { margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+.assess-link-button {
+  min-height: 44px; padding: 0 0.25rem; background: none; border: 0; cursor: pointer;
+  color: var(--link); font: inherit; text-decoration: underline; text-underline-offset: 0.2em;
+}
+.assess-link-button:hover { color: var(--link-hover); }
+@media (min-width: 640px) {
+  .assess-scale { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .assess-bars li { grid-template-columns: minmax(0, 1fr) auto; }
+  .assess-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+@media print {
+  .site-nav, .estate-bar, footer, .assess-actions, .assess-page-intro a { display: none !important; }
+  .assess-panel { border: 0; padding: 0; background: none; }
+  .assess-result, .assess-result p, .assess-result li { color: var(--print-ink) !important; }
+}
+@media (forced-colors: active) {
+  .assess-option input:checked + span::before { background: CanvasText; }
+}

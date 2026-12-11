@@ -103,15 +103,20 @@ Pages are static Astro files; interactive sections use React islands with `clien
 ### Form Submission Flow (VPS forms-api)
 
 ```
-User submits form → POST /api/forms/contact (or /api/forms/partner)
+User submits the request form or the readiness assessment → POST /api/forms/contact (or /api/forms/partner)
   → Caddy reverse_proxy on the VPS to 127.0.0.1:8090
   → forms-api.service (Node, /srv/forms-api/server.mjs)
-  → Honeypot check + lightweight enum validation + per-IP rate limit (3/hr on lead forms)
-  → Slack webhook (#operation-hired) with all submitted fields formatted as a block
+  → Honeypot check + validation (message 10 to 4,000 characters, interest enum) + per-IP rate limit (3/hr, shared by contact and partner)
+  → Lead email to the owner's inbox over SMTP (lead-delivery.mjs)
+  → If delivery fails: dead letter /srv/forms-api/data/business-leads.ndjson for replay
   → Return JSON response
 ```
 
-**Slack-only by design.** No Resend email auto-reply, no Firestore persistence, no Cloud Functions — Slack is the source of truth for lead notifications. The submitter sees a thank-you message in the form UI; Jeremy gets the structured Slack ping.
+**Email, not Slack** (since INC-2026-11-22; Slack and Buzz are retired for leads). No auto-reply to the submitter, no Firestore, no Cloud Functions. The submitter sees an inline confirmation; the owner gets the lead email, marked "email unverified". Source of truth for the service: intent-os `ops/host/services/forms-api/README.md`.
+
+The assessment (`/assessment/`, `src/components/Assessment.tsx`) reuses the contact endpoint: `interest: 'consulting'` and a plain-text summary in `message` (scores, stage, goal, size, role, timeline, note, `source: assessment`), built by `summarizeForLead` in `src/data/assessment.mjs`. Scoring is deterministic and client-side; `npm run test:assessment` checks it. The result shows even when the post fails.
+
+Umami events: `contact_submitted {door, interest}`; `assessment_started`, `assessment_step {index}`, `assessment_completed {stage}`, `assessment_submitted {stage, goal}`. Inbound UTM from Tons of Skills: `utm_source=tonsofskills&utm_campaign=services`.
 
 Caddy block in `/etc/caddy/Caddyfile`:
 - `handle /api/forms/* { reverse_proxy 127.0.0.1:8090 }` (must come BEFORE the static `handle { ... }` block — see runbook `tonsofskills-forms-api.md` for the directive-ordering gotcha).
@@ -167,6 +172,7 @@ Identity on screen: Night & Gold, night-led (the Night & Gold amendment to `000-
 |-------|---------|
 | `/` | Customer outcome, inspectable work, method, accountable team, request |
 | `/contact/` | Request and inline success/error state |
+| `/assessment/` | Five-minute AI readiness self-assessment; result with stage, three service links and a 90-day direction |
 | `/about/` | Team and operating responsibilities |
 | `/how-it-works/` | Engineers door: the joining process in order (CPN copy doc 056) |
 | `/alliance/` | Firms door: proposed alliance FAQ, labelled Proposed until the agreement is final (CPN copy doc 054) |

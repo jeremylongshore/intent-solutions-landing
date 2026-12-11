@@ -214,7 +214,15 @@ Wording: "A bench of 100+ full-stack agentic engineers, 20+ of them Claude Certi
 2. Build `/services/` hub and the four Track A pages (strongest proof), then Track B.
 3. Homepage hero and navigation change.
 4. Readiness review page once the offer is approved.
-5. Later: self-serve assessment, comparison articles on intentsolutions.io.
+5. Self-serve assessment at `/assessment/` (built December 11, 2026): six steps, deterministic
+   scoring, result linking to three service pages, lead sent through the contact endpoint.
+6. Tons of Skills → services (December 11, 2026): every plugin, skill, listing, blog and docs
+   page links to `/services/` with `utm_source=tonsofskills`, and `services_click` counts the
+   clicks per template (tons-of-skills-marketplace #1956). Baseline: 20 referred visits in the
+   30 days to December 11, 2026; review after 30 days, target 200 or more a month.
+7. Deferred, owner decision December 11, 2026: moving Demos (multiple owners, live dev-box
+   apps, private client pages and 95+ references, for 52 visitors a month). Buyer and
+   comparison articles are held and will borrow from the blog backfill later.
 
 ## Sources
 
