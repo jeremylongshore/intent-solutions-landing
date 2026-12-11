@@ -87,7 +87,7 @@ const external = (href: string) => href.startsWith('http');
         <h2 id="start-title">Ways to start</h2>
       </div>
       <ul class="ledger">
-        {waysToStart.map(([label, text]) => <li><p><strong>{label}.</strong> {text}</p></li>)}
+        {waysToStart.map(([label, text, link]) => <li><p><strong>{label}.</strong> {text}</p>{link && <p><a class="follow-link" href={link[0]}>{link[1]}</a></p>}</li>)}
       </ul>
     </div>
   </section>

@@ -69,6 +69,8 @@ const { title, description, heading, standfirst, status, proposed = false } = As
   .explainer .door h3 { margin: 0; }
   .explainer .door p { margin: 0; color: var(--text-muted); line-height: 1.7; }
   .explainer .mailbox { color: var(--text-primary); font-size: 1.15rem; font-weight: 700; user-select: all; overflow-wrap: anywhere; }
+  /* A link on its own line under a ledger item: a full 44px target, not a link in a sentence. */
+  .explainer .follow-link { display: inline-flex; align-items: center; min-height: 44px; }
   .explainer .related { margin: 2rem 0 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
   @media (max-width: 800px) {
     .explainer .section-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }

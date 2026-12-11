@@ -206,3 +206,120 @@ test('analytics is configured for the estate hosts', async ({ page, trap }) => {
   await expect(page.locator('script[data-website-id]')).toHaveAttribute('data-domains', /oma\.intentsolutions\.io/);
   expect(trap.problems).toEqual([]);
 });
+
+// The readiness assessment (/assessment/): five question steps, then context and contact.
+// The form service is mocked on the site's own origin; nothing leaves the browser.
+const ANSWERS = [[0, 1, 1], [1, 2, 1], [0, 0, 1], [2, 2, 3], [1, 1, 0]];
+
+async function mockAssessmentPost(page: import('@playwright/test').Page, origin: string, status = 200) {
+  const posts: Record<string, unknown>[] = [];
+  await page.route((url) => url.origin === origin && url.pathname === '/api/forms/contact', async (route) => {
+    posts.push(route.request().postDataJSON() ?? {});
+    return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ ok: status === 200 }) });
+  });
+  return posts;
+}
+
+// Answer one question step with the keyboard only: Tab into each radio group, Space to
+// choose the first answer, arrows to move to the intended one, then Tab to Next and Enter.
+async function answerStepByKeyboard(page: import('@playwright/test').Page, values: number[]) {
+  for (const value of values) {
+    await page.keyboard.press('Tab');
+    await expect(page.locator('input[type=radio]:focus')).toHaveCount(1);
+    await page.keyboard.press('Space');
+    for (let i = 0; i < value; i++) await page.keyboard.press('ArrowRight');
+  }
+  for (let i = 0; i < 4; i++) {
+    if (await page.evaluate(() => document.activeElement?.textContent === 'Next')) break;
+    await page.keyboard.press('Tab');
+  }
+  await expect(page.getByRole('button', { name: 'Next' })).toBeFocused();
+  await page.keyboard.press('Enter');
+}
+
+async function fillAssessmentContact(page: import('@playwright/test').Page) {
+  await page.locator('#assess-size').selectOption('50-249');
+  await page.locator('#assess-role').selectOption('engineering-leader');
+  await page.locator('#assess-goal').selectOption('automate-workflow');
+  await page.locator('#assess-timeline').selectOption('now');
+  await page.locator('#assess-name').fill('Test Visitor');
+  await page.locator('#assess-email').fill('visitor@example.com');
+  await page.locator('#assess-company').fill('Example Co');
+}
+
+test('assessment walks every step by keyboard and sends one lead', async ({ page, trap }, testInfo) => {
+  test.setTimeout(90_000);
+  const origin = new URL(testInfo.project.use.baseURL!).origin;
+  await settle(page, '/assessment/', wide(testInfo));
+  const posts = await mockAssessmentPost(page, origin);
+  const next = page.getByRole('button', { name: 'Next' });
+  await expect(next).toBeEnabled();
+  await page.locator('.assess-step-title').focus();
+  for (const [index, values] of ANSWERS.entries()) {
+    await expect(page.locator('.assess-progress')).toContainText(`Step ${index + 1} of 6`);
+    await answerStepByKeyboard(page, values);
+    // The new step's heading takes focus, so a screen reader hears where it is.
+    await expect(page.locator('.assess-step-title')).toBeFocused();
+  }
+  await expect(page.locator('.assess-step-title')).toHaveText('About you and your company');
+  // Reaching the last step must not submit it.
+  await expect(page.locator('.contact-summary')).toHaveText('');
+  expect(posts.length).toBe(0);
+  await fillAssessmentContact(page);
+  await page.getByRole('button', { name: 'See my result' }).click();
+  const heading = page.locator('#assess-result-title');
+  await expect(heading).toHaveText('Your stage: Piloting');
+  await expect(heading).toBeFocused();
+  await expect(page.locator('.assess-send')).toHaveText('We have your answers and will reply to visitor@example.com.');
+  expect(posts.length, 'exactly one submission').toBe(1);
+  expect(posts[0]).toMatchObject({ name: 'Test Visitor', email: 'visitor@example.com', company: 'Example Co', interest: 'consulting' });
+  const message = String(posts[0].message);
+  expect(message).toContain('source: assessment');
+  expect(message).toContain('Stage: Piloting (overall 35/100)');
+  expect(message).toContain('Scores: People 22, Process 44, Platform 11, Governance 78, Measurement 22');
+  expect(message.length).toBeLessThanOrEqual(4000);
+  expect(posts[0].website ?? '').toBe('');
+  // Three opportunities, the goal's service first, each a live service page.
+  const links = page.locator('.assess-opportunities a');
+  await expect(links).toHaveCount(3);
+  const hrefs = await links.evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href')));
+  expect(hrefs).toEqual(['/services/ai-workflows/', '/services/systems-integration/', '/services/ai-coding-agent-enablement/']);
+  for (const href of hrefs) expect((await page.request.get(href!)).status(), href!).toBe(200);
+  await expect(page.getByRole('link', { name: 'Book a readiness review (2 weeks)' })).toHaveAttribute('href', '/contact/?door=outcome');
+  expect(trap.problems).toEqual([]);
+});
+
+test('assessment will not move on until every statement is answered', async ({ page, trap }, testInfo) => {
+  await settle(page, '/assessment/', wide(testInfo));
+  const next = page.getByRole('button', { name: 'Next' });
+  await expect(next).toBeEnabled();
+  await next.click();
+  await expect(page.locator('.contact-summary')).toHaveText('3 answers need attention.');
+  await expect(page.locator('input[name="people-1"]').first()).toBeFocused();
+  await expect(page.locator('#people-1-error')).toHaveText(/^Error: /);
+  await expect(page.locator('.assess-progress')).toContainText('Step 1 of 6');
+  expect(trap.problems).toEqual([]);
+});
+
+test('assessment still shows the result when sending fails', async ({ page, trap }, testInfo) => {
+  test.setTimeout(90_000);
+  trap.allow(/HTTP 500: \/api\/forms\/contact/);
+  trap.allow(/console\.error: (Failed to load resource.*500|Failed to send the assessment)/);
+  const origin = new URL(testInfo.project.use.baseURL!).origin;
+  await settle(page, '/assessment/', wide(testInfo));
+  const posts = await mockAssessmentPost(page, origin, 500);
+  await expect(page.getByRole('button', { name: 'Next' })).toBeEnabled();
+  for (let step = 0; step < 5; step++) {
+    const groups = page.locator('fieldset.assess-question');
+    for (let i = 0; i < 3; i++) await groups.nth(i).locator('label.assess-option').nth(3).click();
+    await page.getByRole('button', { name: 'Next' }).click();
+  }
+  await fillAssessmentContact(page);
+  await page.getByRole('button', { name: 'See my result' }).click();
+  await expect(page.locator('#assess-result-title')).toHaveText('Your stage: Operating');
+  await expect(page.locator('.assess-send')).toContainText('We could not send your answers');
+  await expect(page.locator('.assess-send a[href="mailto:support@intentsolutions.io"]')).toBeVisible();
+  await expect(page.locator('.assess-bars li')).toHaveCount(5);
+  expect(posts.length).toBe(1);
+  expect(trap.problems).toEqual([]);
+});

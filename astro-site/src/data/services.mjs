@@ -266,7 +266,8 @@ export const services = [
 ];
 
 export const waysToStart = [
-  ['Readiness review · 2 weeks', 'A fixed-scope look at your work: where AI saves time and cost, what it should not touch, and a ranked plan. Yours to keep whether or not you hire us.'],
+  // An optional third item is a follow-on link: [href, text].
+  ['Readiness review · 2 weeks', 'A fixed-scope look at your work: where AI saves time and cost, what it should not touch, and a ranked plan. Yours to keep whether or not you hire us.', ['/assessment/', 'Or start with the 5-minute self-assessment']],
   ['Production pilot · 4 to 6 weeks', 'One workflow or backlog slice, a test agreed up front, and a first result in production.'],
   ['Enablement program · up to 12 weeks', 'Your team learns to run agents with standards, review and metrics, on its own work.'],
   ['Embedded team · ongoing', 'Engineers from our bench inside your organization, under a written agreement.'],

@@ -140,8 +140,9 @@ with sync_playwright() as p:
     # Each policy must survive disabled JavaScript and an unavailable policy CDN.
     # Digests are the whitespace-normalized bodies of the published GetTerms documents
     # (provenance: 000-docs/090 and 091; company name and dates revised per the 091 addenda).
+    # Privacy revised 2026-12-11: website inquiries and self-assessment paragraph, new date.
     policies = [
-        ('/privacy/', 'Privacy Policy', 'Contact Us', 'a4038ac66678331ac52c5563271f808a7a1a39e99c59804cd1b7ab18a86c9044'),
+        ('/privacy/', 'Privacy Policy', 'Contact Us', 'abf9189a471ac4b1d8906f9f82afa13ef8a57fdfab5b51af249a4fec0bd2ef57'),
         ('/terms/', 'Terms of Service', 'Contact Information', '693aa279208e3ae87b761e546b50de44b218e5091d8e3311c48681e404fe07aa'),
         ('/acceptable-use/', 'Acceptable Use Policy', 'About This Policy', '5fba5b61efb99d92f68a7dbf3c5e1ad986a58903f08bc4a9c15dbc4f1d020514'),
     ]

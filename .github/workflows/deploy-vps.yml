@@ -70,6 +70,9 @@ jobs:
       - name: Financial teaching models reconcile
         run: npm run test:economics
 
+      - name: Readiness assessment scoring rules hold
+        run: npm run test:assessment
+
       - name: Build Astro site
         run: npm run build
 

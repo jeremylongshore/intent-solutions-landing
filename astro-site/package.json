@@ -21,6 +21,7 @@
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report tests/reports/playwright-html",
     "test:economics": "node scripts/test-economics.mjs",
+    "test:assessment": "node scripts/test-assessment.mjs",
     "audit:discovery": "node scripts/audit-discovery.mjs",
     "audit:discovery:live": "node scripts/audit-discovery.mjs --live",
     "test:discovery": "python3 scripts/test-discovery.py",

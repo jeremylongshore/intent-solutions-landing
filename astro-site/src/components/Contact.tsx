@@ -4,10 +4,16 @@ import { z } from 'zod';
 import { useEffect, useRef, useState } from 'react';
 import '../styles/contact.css';
 
+// Umami (self-hosted, loaded by Layout.astro) is the site's only analytics.
 declare global {
   interface Window {
-    gtag?: (command: string, eventName: string, params?: Record<string, unknown>) => void;
+    umami?: { track: (eventName: string, data?: Record<string, unknown>) => void };
   }
+}
+
+/** Send a custom Umami event; analytics must never break a form. */
+export function track(eventName: string, data?: Record<string, unknown>) {
+  try { window.umami?.track(eventName, data); } catch { /* ignore */ }
 }
 
 const contactSchema = z.object({
@@ -41,7 +47,7 @@ const steps = [
 const fieldOrder = ['name', 'email', 'interest', 'message'] as const;
 
 // A mark beside every error message, so an error is never signalled by colour alone.
-function ErrorMark() {
+export function ErrorMark() {
   return (
     <svg className="contact-error-mark" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16">
       <path
@@ -54,10 +60,10 @@ function ErrorMark() {
 }
 
 // The ids a control is described by: its format hint, then its error message when it has one.
-const describedBy = (id: string, hint: boolean, error: boolean) =>
+export const describedBy = (id: string, hint: boolean, error: boolean) =>
   [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
 
-function Field({ id, label, required, optional, hint, error, children }: {
+export function Field({ id, label, required, optional, hint, error, children }: {
   id: string;
   label: string;
   required?: boolean;
@@ -166,10 +172,8 @@ export default function Contact() {
         throw new Error(errorData.error || `Form submission failed with status ${response.status}`);
       }
 
-      window.gtag?.('event', 'form_submit', {
-        form_name: 'enhanced_contact',
-        interest:  data.interest,
-      });
+      const door = new URLSearchParams(window.location.search).get('door') || 'none';
+      track('contact_submitted', { door, interest: data.interest });
 
       setSubmitted(true);
       reset({ name: '', email: '', company: '', phone: '', message: '', website: '', interest: data.interest });
