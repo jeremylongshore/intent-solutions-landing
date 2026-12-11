@@ -5,6 +5,10 @@ import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import '../styles/contact.css';
 import { region } from '../data/surfaces';
+import { services } from '../data/services.mjs';
+
+// The form names the service a visitor arrived from; only catalog entries are ever shown.
+const serviceLabels = Object.fromEntries(services.map((service) => [service.slug, service.label]));
 ---
 
 <Layout
@@ -20,7 +24,7 @@ import { region } from '../data/surfaces';
         <p>Tell us what must change, where the system must run, and what evidence would make you trust the result.</p>
       </header>
       <noscript><p class="contact-nojs">The form needs JavaScript to submit. You can email <a href="mailto:support@intentsolutions.io">support@intentsolutions.io</a> instead.</p></noscript>
-      <Contact client:load />
+      <Contact client:load serviceLabels={serviceLabels} />
     </div>
   </main>
   <Footer />

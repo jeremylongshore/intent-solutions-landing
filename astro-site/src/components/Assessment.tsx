@@ -9,6 +9,7 @@ import {
 } from '../data/assessment.mjs';
 import '../styles/contact.css';
 import '../styles/assessment.css';
+import { captureLeadContext, toPayload } from '../lib/lead-context.mjs';
 
 // Five question steps (one per dimension), then context and contact. Questions come first and
 // contact details are the gate before results. Scoring is deterministic and runs here; the
@@ -117,6 +118,8 @@ export default function Assessment() {
           message: summarizeForLead(scored, {
             goal: values.goal!, size: values.size!, role: values.role!, timeline: values.timeline!, note: values.note,
           }),
+          // Where the visitor came from, when a link said so; cleaned again by the form service.
+          context: toPayload(captureLeadContext()),
         }),
       });
       if (!response.ok) throw new Error(`Assessment submission failed with status ${response.status}`);

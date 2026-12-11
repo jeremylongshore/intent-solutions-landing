@@ -61,7 +61,7 @@ not-found page; five of them are key routes.
 | Journeys | Chromium, Firefox, WebKit, emulated iPhone | navigation, forms, 404, legal | 1440 and 390; the emulated iPhone keeps its own screen |
 | Screenshots, CI matrix (committed), full page | Chromium | 15 | 375, 768, 1440 |
 | Screenshots, CI matrix (committed), first screen | Firefox, WebKit | 5 key | 390, 1440 |
-| Screenshots, release matrix (not committed), full page | Chromium, Firefox, WebKit | 15 | 320, 375, 390, 430, 768, 1024, 1440, 1920 |
+| Screenshots, release matrix (not committed), full page | Chromium, Firefox, WebKit | 15 | 320, 375, 390, 430, 768, 1024, 1366, 1440, 1920 |
 | axe | Chromium | 15 | 375, 1440 |
 | Overflow | Chromium | 15 | 320, 375, 768, 1440 |
 | Tap targets | Chromium | 15 | 375 |
@@ -198,7 +198,7 @@ unless the person directing the work asked for that change.
 ## The release matrix
 
 Used before a release that changes how pages look, and to prove a refactor changes nothing.
-It renders 15 routes at 8 widths in 3 engines (360 screenshots) and compares them with the
+It renders 15 routes at 9 widths in 3 engines (405 screenshots) and compares them with the
 same render of a base commit. Nothing is committed.
 
 ```bash

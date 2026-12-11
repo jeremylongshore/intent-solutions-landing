@@ -121,6 +121,9 @@ const themeColor = brandKit.colors.find((colour) => colour.name === 'Night')?.he
     <slot />
     <script>
       import '../scripts/discovery-measurement';
+      // Remember what a link said the visitor was looking at, for the contact form.
+      import { captureLeadContext } from '../lib/lead-context.mjs';
+      captureLeadContext();
     </script>
   </body>
 </html>
