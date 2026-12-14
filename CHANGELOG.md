@@ -1,3 +1,14 @@
+# Release v4.27.1
+
+**Release Date**: 2026-12-14
+
+## Changes since v4.27.0
+
+- chore: release v4.27.1 [skip ci] (e06dac6)
+- content(field-notes): add hybrid-search-frozen-embedding-index-coverage-gate (c0447dd)
+
+---
+
 # Release v4.27.0
 
 **Release Date**: 2026-12-11
