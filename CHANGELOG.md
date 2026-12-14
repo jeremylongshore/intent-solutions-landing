@@ -1,3 +1,14 @@
+# Release v4.27.2
+
+**Release Date**: 2026-12-14
+
+## Changes since v4.27.1
+
+- chore: release v4.27.2 [skip ci] (82ec935)
+- content(field-notes): add llm-judge-eval-alert-floor-sample-size-standard-error (f3b1baa)
+
+---
+
 # Release v4.27.1
 
 **Release Date**: 2026-12-14
