@@ -47,7 +47,7 @@ b3a3b7fb078eb7cb54dc4f33270ea665c43a6294c343b5ecc1cc4ad8ea931d62  astro-site/tes
 7414fecbc951d2ec6faafe60c78277f449bfdf047131b4e8325229d5b5c87788  astro-site/tests/support/global-setup.ts
 a353c318941fc04bb13fe9d2d397fc7569de0a7412753f663fa68787b5e6c274  astro-site/tests/support/pngjs.d.ts
 05d15058bafb61849ced3f8685577ea94cac40bc59d8d84f97f11d57d1995384  astro-site/tests/support/ratchet.ts
-d11df63b2cb057c6703d7426de397d9b92674a67dbbcf9448df7e6bf449af48a  astro-site/tests/visual/BASELINE-LOG.md
+237c544c541542c079872f6d5c1a539ed97c6f350102ff4146101cba65a84675  astro-site/tests/visual/BASELINE-LOG.md
 405fdd0ebf69871a6425e64ee9dc9d28f0e64091934ba2926c64c7ddfbcbd4d3  astro-site/tests/visual/__screenshots__/ci/chromium/about-1440.png
 09602461aa140f59038d2ea6e65a3fc0179f4ee13c2de0e25a86cba2477d35d5  astro-site/tests/visual/__screenshots__/ci/chromium/about-375.png
 40894b73cfd041f6660f81a890d488c72019d76a12d1017957584c36fda8ac76  astro-site/tests/visual/__screenshots__/ci/chromium/about-768.png
@@ -82,7 +82,7 @@ d24c004c9f5332f59460190d4b857056f78f86d94e506a611c4ef121a582c121  astro-site/tes
 6302d5e96caf4e91f4927b045f33d7b54c4bdb5fdf4f93146af3be5fc3969b20  astro-site/tests/visual/__screenshots__/ci/chromium/home-375.png
 7ead2056ad0f37948ce039e6318339bf4a5506a26a5fa7ae0c2fad5751e9819d  astro-site/tests/visual/__screenshots__/ci/chromium/home-768.png
 69faad72fb72b2da25367c371b285b5ea2edaa69ea4c72df5a262e6d8e2fa24a  astro-site/tests/visual/__screenshots__/ci/chromium/how-it-works-1440.png
-3f0817f3f3604c12ded3e979d051b8c5c7079944a334fb24c84f88cb5ffeae88  astro-site/tests/visual/__screenshots__/ci/chromium/how-it-works-375.png
+40ad2b38b712d5a9f2e78a97d0332710b719999ff51f34398ff31a4fd2869c3a  astro-site/tests/visual/__screenshots__/ci/chromium/how-it-works-375.png
 5f9db480918e9937c529863d4edc1ec6dedb7622b3f198f19d4b7a413477211a  astro-site/tests/visual/__screenshots__/ci/chromium/how-it-works-768.png
 b14076f1321cfbaa4ad746d4fb889b392fae6f00d9c536e3ce4debe9bba06c97  astro-site/tests/visual/__screenshots__/ci/chromium/legacy-1440.png
 512cccd585496da797cdff40f0737f0030f1f951e1af8c1947124d68d9f9ed24  astro-site/tests/visual/__screenshots__/ci/chromium/legacy-375.png
@@ -97,11 +97,11 @@ f734db9e628742a899b44e56d6f0198179727cd598fb66c473831c810e135dcf  astro-site/tes
 4e23fb2f906cb246ea5d2f839063eb9b0d2acf81ab4b4a9dff9f77b339db3fb5  astro-site/tests/visual/__screenshots__/ci/chromium/projects-375.png
 80fd8b757f692d1a30804b465b782d233070177539ef1c991bb6824c267ec300  astro-site/tests/visual/__screenshots__/ci/chromium/projects-768.png
 1d9ecea0053613303a451e54f60ec19aca7fb97f2ac484f6f541ac2593d3d094  astro-site/tests/visual/__screenshots__/ci/chromium/service-1440.png
-6f2e53ad1c496bb69cc696576ddb0c68bf81c73a38f7ed23f84e1b80c6ab6539  astro-site/tests/visual/__screenshots__/ci/chromium/service-375.png
+6d7e6e66f8e6a679737b8475768d13add1eed74c0a425a9e56e87085fdf5e40e  astro-site/tests/visual/__screenshots__/ci/chromium/service-375.png
 9567d7ea32194fd1eac942856a0e92d5510d1ca993497745d38c107461980b84  astro-site/tests/visual/__screenshots__/ci/chromium/service-768.png
-38123334295163f779e5b5619325d89f39b0de5b203765df3117f395e76cb9c8  astro-site/tests/visual/__screenshots__/ci/chromium/services-1440.png
-1eb60392471f74374c200bdf864bfca4da86bfdc989a305289403f1f7c7393dd  astro-site/tests/visual/__screenshots__/ci/chromium/services-375.png
-39778ee8e6b522142a69aca85ec7261dde45d6a0a51fddd9bb3e5c5f4048e60b  astro-site/tests/visual/__screenshots__/ci/chromium/services-768.png
+4eae76d80743bd2c8a7121dacfd556428835e99e198b3ecf7a3f80d21f8b1fbf  astro-site/tests/visual/__screenshots__/ci/chromium/services-1440.png
+ec5c2e4276bca55a3e8e4ed37587833b15f3f46697cc5ccfce76209961280625  astro-site/tests/visual/__screenshots__/ci/chromium/services-375.png
+2536becfc9a8964512e0126372c1f7cedcb3ae4677d717bfc8fa0b2ca6688537  astro-site/tests/visual/__screenshots__/ci/chromium/services-768.png
 905c7e828c993510d7b7ee1d6c77311ec494b441463d4895a02cba1fba84343b  astro-site/tests/visual/__screenshots__/ci/firefox/about-1440.png
 b29bb62088fae90c1a5bd7ec257f20fdf32963f321b587ef42d90dabd2bcd77e  astro-site/tests/visual/__screenshots__/ci/firefox/about-390.png
 f43c297ffe9f244bbf2fe0c60fe0ec6c5ee2e2faba1a3bc2f8d779188b5af87e  astro-site/tests/visual/__screenshots__/ci/firefox/contact-1440.png
