@@ -15,7 +15,7 @@
       "type": "architecture",
       "caseId": null,
       "downside": false,
-      "sha256": "7ba0904d3b24d45d10d9134ccfbbc6a425f30f8637387e51ba96e9077a8723a8"
+      "sha256": "b119d4e4fde5b5f7e6869b0ba42f3f6ac8a9df6400e441c4f83e9e4c1cd4468d"
     },
     {
       "id": "financial-atlas-entry",
@@ -24,7 +24,7 @@
       "type": "architecture",
       "caseId": null,
       "downside": false,
-      "sha256": "2224df7251ffec44511f4b1838e5889895858338871d39037b6a99217abfa5b0"
+      "sha256": "f330ccff1698c714811c913dae828bcf6070df3f5da970ba27320cee0939836b"
     },
     {
       "id": "opportunity-routes",
@@ -33,7 +33,7 @@
       "type": "architecture",
       "caseId": null,
       "downside": false,
-      "sha256": "2380495499e1467ca68869d85beab77f0b1a95e20db96e198f6aa11ce549561e"
+      "sha256": "a7faa71345bbcacb203b9d1c225aab506db9b0dfb1e70eab0222621ab41aa66e"
     },
     {
       "id": "earning-authority",
@@ -42,7 +42,7 @@
       "type": "layers",
       "caseId": null,
       "downside": false,
-      "sha256": "9ff7e51a39dd3cfb0942c54ffea344241aab9f33e672b921cf09047ac49a84a2"
+      "sha256": "8b4f1dcefe24e776c2f851105dbd24c7a42d135571ddf3257fe270b25e186017"
     },
     {
       "id": "customer-value",
@@ -51,7 +51,7 @@
       "type": "bar",
       "caseId": null,
       "downside": false,
-      "sha256": "16ba82733d251bead9882a9a3647bd6bc17c6c64f2090b28c5068386b485369c"
+      "sha256": "5d904dea74332252f934b2b0e17189ca5ae22fa9c8021bad65732b0c7cc62d23"
     },
     {
       "id": "pursuit-cost",
@@ -60,7 +60,7 @@
       "type": "bar",
       "caseId": null,
       "downside": false,
-      "sha256": "59f31c4816872995139aab7c9188a717cd77299808084a37561fe4c99af6a04f"
+      "sha256": "18a4b659bd337b48af8173afd8be2f9111eed239042dfaf35bea6ccf2d37f687"
     },
     {
       "id": "cash-comparison",
@@ -69,7 +69,7 @@
       "type": "line",
       "caseId": null,
       "downside": false,
-      "sha256": "57be89c5d01db5913f46bdac38d24fdd6551bb94037efcc5784a5c9cb354e53c"
+      "sha256": "bee68549ce019f79417a376e86c0e4141bbe0cc1819c72f17455ad3f065b7c1b"
     },
     {
       "id": "company-bridge",
@@ -78,7 +78,7 @@
       "type": "waterfall",
       "caseId": null,
       "downside": false,
-      "sha256": "ad76b5b0a2862a928007bccab3ef8aaa8686568ecbf3ffe2f112872107bbd6da"
+      "sha256": "6f3720175014a5fe3bb594ed53d9b507717db10ef763f661027eea8fe5563c44"
     },
     {
       "id": "relationship-led-project-base-bridge",
@@ -87,7 +87,7 @@
       "type": "waterfall",
       "caseId": "relationship-led-project",
       "downside": false,
-      "sha256": "1f144ec4ec4e4dc28968c16f5d3d2169a0765ec0bec0970307f52caa7593431f"
+      "sha256": "539e6de8493f758b8b97f430e6d22d4a3f8fe85da6d67337ffe997ddde35ad09"
     },
     {
       "id": "relationship-led-project-downside-bridge",
@@ -96,7 +96,7 @@
       "type": "waterfall",
       "caseId": "relationship-led-project",
       "downside": true,
-      "sha256": "6f6c0c0e108b5bcbaead537de118b8e9fa43fc181d3c098507234531ac422337"
+      "sha256": "1a8ff3b602857947bdc0c55727f816c065241d63b127dd018c0c0cf297b19b25"
     },
     {
       "id": "independent-prime-base-bridge",
@@ -105,7 +105,7 @@
       "type": "waterfall",
       "caseId": "independent-prime",
       "downside": false,
-      "sha256": "b12cfb4590dc8c037cd1f51048599afe333aad1570655e87b0e7c4a200bde7f7"
+      "sha256": "2654ff2f505db26adbc1daf1053823b14a59a2c05d59d96df244123d0bab0999"
     },
     {
       "id": "independent-prime-downside-bridge",
@@ -114,7 +114,7 @@
       "type": "waterfall",
       "caseId": "independent-prime",
       "downside": true,
-      "sha256": "9376eaab9c0150605f5f658fba02de7688c34cb63d4dc2edf31b00bc128cd55d"
+      "sha256": "73b6e740cf022313a9c4b88fa2ffc5981fb5c7d8eaf566d79a585ec25a85e333"
     },
     {
       "id": "integrator-prime-base-bridge",
@@ -123,7 +123,7 @@
       "type": "waterfall",
       "caseId": "integrator-prime",
       "downside": false,
-      "sha256": "4aec43094e2b4e37c1ac48cdf889c3b2ac6a37579117580c4e05cfa2e28c4b90"
+      "sha256": "595a1a973a2669095d8e0e42e6770a5a66989f08e48c712fe9e5f8d2828b697b"
     },
     {
       "id": "integrator-prime-downside-bridge",
@@ -132,7 +132,7 @@
       "type": "waterfall",
       "caseId": "integrator-prime",
       "downside": true,
-      "sha256": "5e54152c78d9a07739b9232351a148c33d3ea9c342d731ab8d7a44473e2c519b"
+      "sha256": "d212e368e1110036d4382b53e930ff67f49c3b5fdf6f78986baf63abb2300542"
     },
     {
       "id": "paid-discovery-no-build-base-bridge",
@@ -141,7 +141,7 @@
       "type": "waterfall",
       "caseId": "paid-discovery-no-build",
       "downside": false,
-      "sha256": "0c6876dd575fd7d26df7a3925247b35752afc206613d95e6b3519024a2a8eb3f"
+      "sha256": "c359150b61508cc1069be9498639654aec28be3bd8e3ecf3a2c200493a89dae4"
     },
     {
       "id": "paid-discovery-no-build-downside-bridge",
@@ -150,7 +150,7 @@
       "type": "waterfall",
       "caseId": "paid-discovery-no-build",
       "downside": true,
-      "sha256": "8111e0b391bee27dd1c65441b8c2eb2764af66820f0655ab34b65811f3beb0b7"
+      "sha256": "a364f1bca42436ad74d59f37d85c9e5e19e21d7b87f02b374e28e786281585f3"
     },
     {
       "id": "recurring-assurance-base-bridge",
@@ -159,7 +159,7 @@
       "type": "waterfall",
       "caseId": "recurring-assurance",
       "downside": false,
-      "sha256": "e134b63a395bf35baf261a1b321199af8f0b4c47cf2713d9c26fd84d252b3eae"
+      "sha256": "8d830a43aa3f3ee2d4c476236fc180e0a8df064be7663a7f7a9c9f770da1dba4"
     },
     {
       "id": "recurring-assurance-downside-bridge",
@@ -168,7 +168,7 @@
       "type": "waterfall",
       "caseId": "recurring-assurance",
       "downside": true,
-      "sha256": "c29237dc5f7984568eca4f11a4ccaca65240aa88e7cb4a6f3c0367063ff018fe"
+      "sha256": "4b8b4a0c9514246f99eec4dd780f37026d7e927b2794f7aabd28a6d56c2bb369"
     },
     {
       "id": "maintained-skills-base-bridge",
@@ -177,7 +177,7 @@
       "type": "waterfall",
       "caseId": "maintained-skills",
       "downside": false,
-      "sha256": "af75a2f10e08ad3eb0c0912e850295cc077006ebf0f191eada0a4e3658c2f04c"
+      "sha256": "fb854445e11581362837f1253b782a0169971e75932fa2e37d0315b9e93a86e6"
     },
     {
       "id": "maintained-skills-downside-bridge",
@@ -186,7 +186,7 @@
       "type": "waterfall",
       "caseId": "maintained-skills",
       "downside": true,
-      "sha256": "1218a75bad18c54c7fedfd5ddd04f5d81b3799e220c9f1f39b9f92719b433c41"
+      "sha256": "0c4cb74e9c622d188fe1bf014a6ce7b36faa3f3a60602cddb67f463ee56e6931"
     },
     {
       "id": "software-subscription-base-bridge",
@@ -195,7 +195,7 @@
       "type": "waterfall",
       "caseId": "software-subscription",
       "downside": false,
-      "sha256": "2170a4b0e3f4c7dc95b0652688e2e30b1d1357f389eeeef784ec04b5fd3737a1"
+      "sha256": "811c3d1e5abe2be89f616af5b0b50065e4960398d9fdd60faa1d086c4348ed98"
     },
     {
       "id": "software-subscription-downside-bridge",
@@ -204,7 +204,7 @@
       "type": "waterfall",
       "caseId": "software-subscription",
       "downside": true,
-      "sha256": "6336cf7a3a069616d1c10a5cde471ce6b1123571e8005e18cb4b91663ac0d044"
+      "sha256": "25553070a18edf2a83c597ac2e406c05d97eb88a2145f6aa93153bd0c26feb3e"
     },
     {
       "id": "employer-workshop-base-bridge",
@@ -213,7 +213,7 @@
       "type": "waterfall",
       "caseId": "employer-workshop",
       "downside": false,
-      "sha256": "a24c6f6bc465d642d6117d20c167535ac3eaf0df223beee9be77377928656604"
+      "sha256": "6e410d3d58dd8bcbe8608eb96b90b8f3e564dd462308981254cde975111c8b03"
     },
     {
       "id": "employer-workshop-downside-bridge",
@@ -222,7 +222,7 @@
       "type": "waterfall",
       "caseId": "employer-workshop",
       "downside": true,
-      "sha256": "12a784447462b0dd511c61d96cd607dc9ed8c219145bd1b641af474ce426815a"
+      "sha256": "8330a1ef084d313b373582612278c9d4fd9c93f661d76d17bd425196b7283eac"
     },
     {
       "id": "shared-component-base-bridge",
@@ -231,7 +231,7 @@
       "type": "waterfall",
       "caseId": "shared-component",
       "downside": false,
-      "sha256": "1ff5003b5446a4265be133698566bf9e5b92eef38a2975276c069d5791a7e67c"
+      "sha256": "a3d44e740d7bc5f7c93416714a9e9e43f0aade3e45a652ac56244ba6dfbeb04c"
     },
     {
       "id": "shared-component-downside-bridge",
@@ -240,7 +240,7 @@
       "type": "waterfall",
       "caseId": "shared-component",
       "downside": true,
-      "sha256": "ad9e15206f52bf5d826baf41bc2ce77a930df39f6118023f71d5d196866e027f"
+      "sha256": "3d52159aacd3ef653ba9d5714f2ffabc37ae1cdfa99990cf72d08c63c01efa8e"
     },
     {
       "id": "outcome-hybrid-base-bridge",
@@ -249,7 +249,7 @@
       "type": "waterfall",
       "caseId": "outcome-hybrid",
       "downside": false,
-      "sha256": "554a3ac75b6bfd0fbfdde22eccef5062c929f744f27468193c9deba3461e0cfd"
+      "sha256": "e2f0c65e1bca4e90a25e4dc4b1108a58166d49878ad56ce750a7e51765d2893f"
     },
     {
       "id": "outcome-hybrid-downside-bridge",
@@ -258,7 +258,7 @@
       "type": "waterfall",
       "caseId": "outcome-hybrid",
       "downside": true,
-      "sha256": "4bd9efb8ef2e3a2e9fc56f96266c442111f1db12321830461945fb12bf95733f"
+      "sha256": "68be1a69f2715ca99dbaa99bd338489db917655e91f0e9329404ed9a450f9a7e"
     },
     {
       "id": "referral-only-base-bridge",
@@ -267,7 +267,7 @@
       "type": "waterfall",
       "caseId": "referral-only",
       "downside": false,
-      "sha256": "9de117126a36473f774be17abc92c5f931b46440175f6f35164b37874399b066"
+      "sha256": "0b74a6eb699df63aa287081bf6811d80c3470d8327ed2bbb4709a0ec3604a895"
     },
     {
       "id": "referral-only-downside-bridge",
@@ -276,7 +276,7 @@
       "type": "waterfall",
       "caseId": "referral-only",
       "downside": true,
-      "sha256": "f6da443338866c957234cc3cd290b2640237c08fef86cc3a7e737ac7590a959c"
+      "sha256": "cd0dae2b29c79cc4292ae4b6add3f9e37f9982277f85866490df96ae87f8a47b"
     },
     {
       "id": "vendor-operating-costs-base-bridge",
@@ -285,7 +285,7 @@
       "type": "waterfall",
       "caseId": "vendor-operating-costs",
       "downside": false,
-      "sha256": "81f4e129c6906cdf29a0d6d4fa6e06a6f09d9be405c66648f8bafff8fb5feeaa"
+      "sha256": "7ec187527d2f6ba35a8b0d7adc277f347ed471f6a42c48ec3daaa93f24a23de6"
     },
     {
       "id": "vendor-operating-costs-downside-bridge",
@@ -294,7 +294,7 @@
       "type": "waterfall",
       "caseId": "vendor-operating-costs",
       "downside": true,
-      "sha256": "8e3524d9cccb5f02d6f73970c9f4a7ea29ba52946213d9612de3031b859eb4e8"
+      "sha256": "179b9039b43029cea78427384b9be1a2a7f5b0671bc0bdbd1b99c6234fc71bab"
     },
     {
       "id": "relationship-led-project-allocation",
@@ -303,7 +303,7 @@
       "type": "sankey",
       "caseId": "relationship-led-project",
       "downside": false,
-      "sha256": "9c45259c21ac026d1debca84c758b583e935b55d5119429ac98280a11e16da2a"
+      "sha256": "a217f8fcb3047f1f23ad0d7bfff7449dd8ce95aba358a5ca46940d98f42606c7"
     }
   ],
   "byChartId": {
@@ -314,7 +314,7 @@
       "type": "architecture",
       "caseId": null,
       "downside": false,
-      "sha256": "7ba0904d3b24d45d10d9134ccfbbc6a425f30f8637387e51ba96e9077a8723a8"
+      "sha256": "b119d4e4fde5b5f7e6869b0ba42f3f6ac8a9df6400e441c4f83e9e4c1cd4468d"
     },
     "financial-atlas-entry": {
       "id": "financial-atlas-entry",
@@ -323,7 +323,7 @@
       "type": "architecture",
       "caseId": null,
       "downside": false,
-      "sha256": "2224df7251ffec44511f4b1838e5889895858338871d39037b6a99217abfa5b0"
+      "sha256": "f330ccff1698c714811c913dae828bcf6070df3f5da970ba27320cee0939836b"
     },
     "opportunity-routes": {
       "id": "opportunity-routes",
@@ -332,7 +332,7 @@
       "type": "architecture",
       "caseId": null,
       "downside": false,
-      "sha256": "2380495499e1467ca68869d85beab77f0b1a95e20db96e198f6aa11ce549561e"
+      "sha256": "a7faa71345bbcacb203b9d1c225aab506db9b0dfb1e70eab0222621ab41aa66e"
     },
     "earning-authority": {
       "id": "earning-authority",
@@ -341,7 +341,7 @@
       "type": "layers",
       "caseId": null,
       "downside": false,
-      "sha256": "9ff7e51a39dd3cfb0942c54ffea344241aab9f33e672b921cf09047ac49a84a2"
+      "sha256": "8b4f1dcefe24e776c2f851105dbd24c7a42d135571ddf3257fe270b25e186017"
     },
     "customer-value": {
       "id": "customer-value",
@@ -350,7 +350,7 @@
       "type": "bar",
       "caseId": null,
       "downside": false,
-      "sha256": "16ba82733d251bead9882a9a3647bd6bc17c6c64f2090b28c5068386b485369c"
+      "sha256": "5d904dea74332252f934b2b0e17189ca5ae22fa9c8021bad65732b0c7cc62d23"
     },
     "pursuit-cost": {
       "id": "pursuit-cost",
@@ -359,7 +359,7 @@
       "type": "bar",
       "caseId": null,
       "downside": false,
-      "sha256": "59f31c4816872995139aab7c9188a717cd77299808084a37561fe4c99af6a04f"
+      "sha256": "18a4b659bd337b48af8173afd8be2f9111eed239042dfaf35bea6ccf2d37f687"
     },
     "cash-comparison": {
       "id": "cash-comparison",
@@ -368,7 +368,7 @@
       "type": "line",
       "caseId": null,
       "downside": false,
-      "sha256": "57be89c5d01db5913f46bdac38d24fdd6551bb94037efcc5784a5c9cb354e53c"
+      "sha256": "bee68549ce019f79417a376e86c0e4141bbe0cc1819c72f17455ad3f065b7c1b"
     },
     "company-bridge": {
       "id": "company-bridge",
@@ -377,7 +377,7 @@
       "type": "waterfall",
       "caseId": null,
       "downside": false,
-      "sha256": "ad76b5b0a2862a928007bccab3ef8aaa8686568ecbf3ffe2f112872107bbd6da"
+      "sha256": "6f3720175014a5fe3bb594ed53d9b507717db10ef763f661027eea8fe5563c44"
     },
     "relationship-led-project-base-bridge": {
       "id": "relationship-led-project-base-bridge",
@@ -386,7 +386,7 @@
       "type": "waterfall",
       "caseId": "relationship-led-project",
       "downside": false,
-      "sha256": "1f144ec4ec4e4dc28968c16f5d3d2169a0765ec0bec0970307f52caa7593431f"
+      "sha256": "539e6de8493f758b8b97f430e6d22d4a3f8fe85da6d67337ffe997ddde35ad09"
     },
     "relationship-led-project-downside-bridge": {
       "id": "relationship-led-project-downside-bridge",
@@ -395,7 +395,7 @@
       "type": "waterfall",
       "caseId": "relationship-led-project",
       "downside": true,
-      "sha256": "6f6c0c0e108b5bcbaead537de118b8e9fa43fc181d3c098507234531ac422337"
+      "sha256": "1a8ff3b602857947bdc0c55727f816c065241d63b127dd018c0c0cf297b19b25"
     },
     "independent-prime-base-bridge": {
       "id": "independent-prime-base-bridge",
@@ -404,7 +404,7 @@
       "type": "waterfall",
       "caseId": "independent-prime",
       "downside": false,
-      "sha256": "b12cfb4590dc8c037cd1f51048599afe333aad1570655e87b0e7c4a200bde7f7"
+      "sha256": "2654ff2f505db26adbc1daf1053823b14a59a2c05d59d96df244123d0bab0999"
     },
     "independent-prime-downside-bridge": {
       "id": "independent-prime-downside-bridge",
@@ -413,7 +413,7 @@
       "type": "waterfall",
       "caseId": "independent-prime",
       "downside": true,
-      "sha256": "9376eaab9c0150605f5f658fba02de7688c34cb63d4dc2edf31b00bc128cd55d"
+      "sha256": "73b6e740cf022313a9c4b88fa2ffc5981fb5c7d8eaf566d79a585ec25a85e333"
     },
     "integrator-prime-base-bridge": {
       "id": "integrator-prime-base-bridge",
@@ -422,7 +422,7 @@
       "type": "waterfall",
       "caseId": "integrator-prime",
       "downside": false,
-      "sha256": "4aec43094e2b4e37c1ac48cdf889c3b2ac6a37579117580c4e05cfa2e28c4b90"
+      "sha256": "595a1a973a2669095d8e0e42e6770a5a66989f08e48c712fe9e5f8d2828b697b"
     },
     "integrator-prime-downside-bridge": {
       "id": "integrator-prime-downside-bridge",
@@ -431,7 +431,7 @@
       "type": "waterfall",
       "caseId": "integrator-prime",
       "downside": true,
-      "sha256": "5e54152c78d9a07739b9232351a148c33d3ea9c342d731ab8d7a44473e2c519b"
+      "sha256": "d212e368e1110036d4382b53e930ff67f49c3b5fdf6f78986baf63abb2300542"
     },
     "paid-discovery-no-build-base-bridge": {
       "id": "paid-discovery-no-build-base-bridge",
@@ -440,7 +440,7 @@
       "type": "waterfall",
       "caseId": "paid-discovery-no-build",
       "downside": false,
-      "sha256": "0c6876dd575fd7d26df7a3925247b35752afc206613d95e6b3519024a2a8eb3f"
+      "sha256": "c359150b61508cc1069be9498639654aec28be3bd8e3ecf3a2c200493a89dae4"
     },
     "paid-discovery-no-build-downside-bridge": {
       "id": "paid-discovery-no-build-downside-bridge",
@@ -449,7 +449,7 @@
       "type": "waterfall",
       "caseId": "paid-discovery-no-build",
       "downside": true,
-      "sha256": "8111e0b391bee27dd1c65441b8c2eb2764af66820f0655ab34b65811f3beb0b7"
+      "sha256": "a364f1bca42436ad74d59f37d85c9e5e19e21d7b87f02b374e28e786281585f3"
     },
     "recurring-assurance-base-bridge": {
       "id": "recurring-assurance-base-bridge",
@@ -458,7 +458,7 @@
       "type": "waterfall",
       "caseId": "recurring-assurance",
       "downside": false,
-      "sha256": "e134b63a395bf35baf261a1b321199af8f0b4c47cf2713d9c26fd84d252b3eae"
+      "sha256": "8d830a43aa3f3ee2d4c476236fc180e0a8df064be7663a7f7a9c9f770da1dba4"
     },
     "recurring-assurance-downside-bridge": {
       "id": "recurring-assurance-downside-bridge",
@@ -467,7 +467,7 @@
       "type": "waterfall",
       "caseId": "recurring-assurance",
       "downside": true,
-      "sha256": "c29237dc5f7984568eca4f11a4ccaca65240aa88e7cb4a6f3c0367063ff018fe"
+      "sha256": "4b8b4a0c9514246f99eec4dd780f37026d7e927b2794f7aabd28a6d56c2bb369"
     },
     "maintained-skills-base-bridge": {
       "id": "maintained-skills-base-bridge",
@@ -476,7 +476,7 @@
       "type": "waterfall",
       "caseId": "maintained-skills",
       "downside": false,
-      "sha256": "af75a2f10e08ad3eb0c0912e850295cc077006ebf0f191eada0a4e3658c2f04c"
+      "sha256": "fb854445e11581362837f1253b782a0169971e75932fa2e37d0315b9e93a86e6"
     },
     "maintained-skills-downside-bridge": {
       "id": "maintained-skills-downside-bridge",
@@ -485,7 +485,7 @@
       "type": "waterfall",
       "caseId": "maintained-skills",
       "downside": true,
-      "sha256": "1218a75bad18c54c7fedfd5ddd04f5d81b3799e220c9f1f39b9f92719b433c41"
+      "sha256": "0c4cb74e9c622d188fe1bf014a6ce7b36faa3f3a60602cddb67f463ee56e6931"
     },
     "software-subscription-base-bridge": {
       "id": "software-subscription-base-bridge",
@@ -494,7 +494,7 @@
       "type": "waterfall",
       "caseId": "software-subscription",
       "downside": false,
-      "sha256": "2170a4b0e3f4c7dc95b0652688e2e30b1d1357f389eeeef784ec04b5fd3737a1"
+      "sha256": "811c3d1e5abe2be89f616af5b0b50065e4960398d9fdd60faa1d086c4348ed98"
     },
     "software-subscription-downside-bridge": {
       "id": "software-subscription-downside-bridge",
@@ -503,7 +503,7 @@
       "type": "waterfall",
       "caseId": "software-subscription",
       "downside": true,
-      "sha256": "6336cf7a3a069616d1c10a5cde471ce6b1123571e8005e18cb4b91663ac0d044"
+      "sha256": "25553070a18edf2a83c597ac2e406c05d97eb88a2145f6aa93153bd0c26feb3e"
     },
     "employer-workshop-base-bridge": {
       "id": "employer-workshop-base-bridge",
@@ -512,7 +512,7 @@
       "type": "waterfall",
       "caseId": "employer-workshop",
       "downside": false,
-      "sha256": "a24c6f6bc465d642d6117d20c167535ac3eaf0df223beee9be77377928656604"
+      "sha256": "6e410d3d58dd8bcbe8608eb96b90b8f3e564dd462308981254cde975111c8b03"
     },
     "employer-workshop-downside-bridge": {
       "id": "employer-workshop-downside-bridge",
@@ -521,7 +521,7 @@
       "type": "waterfall",
       "caseId": "employer-workshop",
       "downside": true,
-      "sha256": "12a784447462b0dd511c61d96cd607dc9ed8c219145bd1b641af474ce426815a"
+      "sha256": "8330a1ef084d313b373582612278c9d4fd9c93f661d76d17bd425196b7283eac"
     },
     "shared-component-base-bridge": {
       "id": "shared-component-base-bridge",
@@ -530,7 +530,7 @@
       "type": "waterfall",
       "caseId": "shared-component",
       "downside": false,
-      "sha256": "1ff5003b5446a4265be133698566bf9e5b92eef38a2975276c069d5791a7e67c"
+      "sha256": "a3d44e740d7bc5f7c93416714a9e9e43f0aade3e45a652ac56244ba6dfbeb04c"
     },
     "shared-component-downside-bridge": {
       "id": "shared-component-downside-bridge",
@@ -539,7 +539,7 @@
       "type": "waterfall",
       "caseId": "shared-component",
       "downside": true,
-      "sha256": "ad9e15206f52bf5d826baf41bc2ce77a930df39f6118023f71d5d196866e027f"
+      "sha256": "3d52159aacd3ef653ba9d5714f2ffabc37ae1cdfa99990cf72d08c63c01efa8e"
     },
     "outcome-hybrid-base-bridge": {
       "id": "outcome-hybrid-base-bridge",
@@ -548,7 +548,7 @@
       "type": "waterfall",
       "caseId": "outcome-hybrid",
       "downside": false,
-      "sha256": "554a3ac75b6bfd0fbfdde22eccef5062c929f744f27468193c9deba3461e0cfd"
+      "sha256": "e2f0c65e1bca4e90a25e4dc4b1108a58166d49878ad56ce750a7e51765d2893f"
     },
     "outcome-hybrid-downside-bridge": {
       "id": "outcome-hybrid-downside-bridge",
@@ -557,7 +557,7 @@
       "type": "waterfall",
       "caseId": "outcome-hybrid",
       "downside": true,
-      "sha256": "4bd9efb8ef2e3a2e9fc56f96266c442111f1db12321830461945fb12bf95733f"
+      "sha256": "68be1a69f2715ca99dbaa99bd338489db917655e91f0e9329404ed9a450f9a7e"
     },
     "referral-only-base-bridge": {
       "id": "referral-only-base-bridge",
@@ -566,7 +566,7 @@
       "type": "waterfall",
       "caseId": "referral-only",
       "downside": false,
-      "sha256": "9de117126a36473f774be17abc92c5f931b46440175f6f35164b37874399b066"
+      "sha256": "0b74a6eb699df63aa287081bf6811d80c3470d8327ed2bbb4709a0ec3604a895"
     },
     "referral-only-downside-bridge": {
       "id": "referral-only-downside-bridge",
@@ -575,7 +575,7 @@
       "type": "waterfall",
       "caseId": "referral-only",
       "downside": true,
-      "sha256": "f6da443338866c957234cc3cd290b2640237c08fef86cc3a7e737ac7590a959c"
+      "sha256": "cd0dae2b29c79cc4292ae4b6add3f9e37f9982277f85866490df96ae87f8a47b"
     },
     "vendor-operating-costs-base-bridge": {
       "id": "vendor-operating-costs-base-bridge",
@@ -584,7 +584,7 @@
       "type": "waterfall",
       "caseId": "vendor-operating-costs",
       "downside": false,
-      "sha256": "81f4e129c6906cdf29a0d6d4fa6e06a6f09d9be405c66648f8bafff8fb5feeaa"
+      "sha256": "7ec187527d2f6ba35a8b0d7adc277f347ed471f6a42c48ec3daaa93f24a23de6"
     },
     "vendor-operating-costs-downside-bridge": {
       "id": "vendor-operating-costs-downside-bridge",
@@ -593,7 +593,7 @@
       "type": "waterfall",
       "caseId": "vendor-operating-costs",
       "downside": true,
-      "sha256": "8e3524d9cccb5f02d6f73970c9f4a7ea29ba52946213d9612de3031b859eb4e8"
+      "sha256": "179b9039b43029cea78427384b9be1a2a7f5b0671bc0bdbd1b99c6234fc71bab"
     },
     "relationship-led-project-allocation": {
       "id": "relationship-led-project-allocation",
@@ -602,7 +602,7 @@
       "type": "sankey",
       "caseId": "relationship-led-project",
       "downside": false,
-      "sha256": "9c45259c21ac026d1debca84c758b583e935b55d5119429ac98280a11e16da2a"
+      "sha256": "a217f8fcb3047f1f23ad0d7bfff7449dd8ce95aba358a5ca46940d98f42606c7"
     }
   }
 }

@@ -273,7 +273,7 @@ export const waysToStart = [
   ['Embedded team · ongoing', 'Engineers from our bench inside your organization, under a written agreement.'],
 ];
 
-export const bench = '100+ full-stack agentic engineers, 20+ of them Claude Certified Architect (CCA): Foundations';
+export const bench = '100+ full-stack agentic engineers, 20+ of them Claude Certified Architects (CCA)';
 
 export const servicePath = (slug) => `/services/${slug}/`;
 export const servicesFor = (track) => services.filter((service) => service.track === track);

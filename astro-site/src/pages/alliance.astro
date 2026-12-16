@@ -1,7 +1,6 @@
 ---
 // Firms door from the home page. Copy: CPN 054 v0.3 (2026-12-09), tracking the Alliance
-// Agreement v5 and Contractor MSA v6 drafts (2026-11-18) under counsel review. The page stays labelled Proposed until that agreement
-// is final. No dollar figures, schedules or fee defaults belong here (054 publishing notes).
+// Agreement and Contractor MSA, final per the owner on 2026-12-16 (no status banner since). No dollar figures, schedules or fee defaults belong here (054 publishing notes).
 import ExplainerLayout from '../layouts/ExplainerLayout.astro';
 import { region } from '../data/surfaces';
 
@@ -92,11 +91,9 @@ const documents = [
 
 <ExplainerLayout
   title="Working with Intent Solutions as a Firm | Intent Solutions"
-  description="Proposed: how independent engineering and consulting firms would work with Intent Solutions through the Intent Solutions Alliance. Plain-language answers on payment, customers, exclusivity, IP and leaving. Not an offer."
+  description="How independent engineering and consulting firms work with Intent Solutions through the Intent Solutions Alliance. Plain-language answers on payment, customers, exclusivity, IP and leaving."
   heading="Working with Intent Solutions as a firm"
-  standfirst="Independent engineering and consulting firms work with Intent Solutions through the Intent Solutions Alliance: a non-exclusive arrangement for referrals, subcontracting and joint delivery. This page answers the questions firms ask before they read the agreement. It describes a program in development; the agreement is in legal review and nothing here is an offer."
-  status="Proposed: the Alliance Agreement is in legal review"
-  proposed
+  standfirst="Independent engineering and consulting firms work with Intent Solutions through the Intent Solutions Alliance: a non-exclusive arrangement for referrals, subcontracting and joint delivery. Here are the answers firms ask for before they sign."
 >
   <section class="section" aria-labelledby="for-title" {...region('section')}>
     <div class="wrap section-layout">
@@ -114,7 +111,7 @@ const documents = [
     <div class="wrap section-layout">
       <div class="section-head">
         <h2 id="questions-title">The questions</h2>
-        <p>Every answer tracks the Alliance Agreement draft under legal review. The signed documents control.</p>
+        <p>Every answer summarizes the Alliance Agreement.</p>
       </div>
       <div class="ledger">
         {questions.map((item, i) => (
@@ -150,7 +147,7 @@ const documents = [
       </div>
       <div class="ledger">
         <article>
-          <p>This page is a plain-language summary. The signed documents control; nothing on this website is part of the agreement. It is not an offer, a price list, a promise of work or a statement that any firm has been admitted. Intent Solutions does not sell partner-program membership, exam access or certification.</p>
+          <p>This page summarizes the Alliance Agreement. The signed agreement governs. Work is agreed project by project.</p>
         </article>
       </div>
     </div>
@@ -162,7 +159,7 @@ const documents = [
       <div class="doors-grid">
         <div class="door">
           <h3>Firms</h3>
-          <p>Write to <span class="mailbox">{mailbox}</span> with your legal entity name, services and the kind of work you have in mind. We reply with the current draft agreement and a short call.</p>
+          <p>Email <span class="mailbox">{mailbox}</span> with your company name, what you do and the work you have in mind. We’ll send the agreement and set up a short call.</p>
           <a class="button primary" href={`mailto:${mailbox}?subject=Firm%20inquiry`}>Email {mailbox}</a>
         </div>
         <div class="door">

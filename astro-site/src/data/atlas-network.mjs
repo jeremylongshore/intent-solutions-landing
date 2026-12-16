@@ -118,7 +118,7 @@ export const networkPages = [
       { title: 'What still needs validation', body: 'The network is a business model being developed. Repeatable customer acquisition, committed capacity, workable incentives and sustainable delivery economics must be established through actual engagements.', items: ['Choose a narrow initial offer and customer segment.', 'Prove one complete engagement and its operating responsibility.', 'Measure margin after delivery, coordination, support and risk costs.', 'Expand only from evidence about demand, delivery and contribution.'] },
       { title: 'Who holds the customer contract', body: contractRoute, items: [contractRouteStatus, 'Each engagement still records who contracts, who delivers and who answers for the outcome.'] },
     ],
-    door: { kicker: 'FOR FIRMS · PROPOSED', title: 'Working with Intent Solutions as a firm', body: 'Payment, customers you introduce, exclusivity, intellectual property and how to leave, answered in plain language. The alliance agreement is in legal review; nothing on that page is an offer.', href: '/alliance/', label: 'Firms: work with us' },
+    door: { kicker: 'FOR FIRMS', title: 'Working with Intent Solutions as a firm', body: 'Payment, customers you introduce, exclusivity, intellectual property and how to leave, in plain language.', href: '/alliance/', label: 'Firms: work with us' },
     tables: [{
       title: 'Commercial hypotheses to test',
       description: 'These are possible arrangements, not published offers or agreed terms. A signed engagement must identify the payer, deliverer, responsibility, costs and acceptance conditions.',
