@@ -12,7 +12,7 @@ export const economicsDisclaimer =
   'specified event. Supplier receipts are gross business invoices, not individual take-home ' +
   'pay. Contribution is fees less the listed direct costs, before central overhead and tax; ' +
   'a reserve is a proposed holdback, not an additional expense. Amounts are USD. Program ' +
-  'sources explain mechanisms, not Intent enrollment, guaranteed opportunities or payment ' +
+  'sources explain mechanisms, not guaranteed opportunities or payment ' +
   'rights. Credits are not cash. Each real engagement needs its own agreed scope and terms.';
 
 export const economicsCostCategories = {
@@ -37,7 +37,7 @@ export const economicsSources = [
     url: 'https://openai.com/business/partners/',
     evidenceRole: 'Shows an official build, co-sell and delivery program.',
     claim: 'OpenAI describes co-selling, enablement and delivery support with an application route.',
-    limits: 'No claim of Intent enrollment, procurement approval, referral rate or awarded work.',
+    limits: 'Does not establish procurement approval, a referral rate or awarded work.',
     checkedAt: '2026-10-12',
   },
   {
