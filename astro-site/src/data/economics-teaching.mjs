@@ -1,10 +1,10 @@
 // Public teaching material: illustrative examples, not offers or compensation policy.
 export const disclaimer = 'Illustrative examples only. These are possible commercial arrangements, not current offers, agreed pay, promised work, forecasts, or evidence of customer results. All amounts are USD, before tax.';
 // One statement of who holds the customer contract, reused by economics chapters 3, 5 and 6
-// and atlas chapter 07 so the public copy cannot drift. It tracks the alliance agreement draft,
-// which is in legal review; keep the proposed label beside it until that agreement is final.
+// and atlas chapter 07 so the public copy cannot drift. It tracks the Alliance Agreement
+// (final per the owner, 2026-12-16).
 export const contractRoute = 'By default, Intent holds the customer contract and engages the firm under a services agreement. Where both agree, the firm holds the contract and Intent supports or refers. The firm that introduced a customer stays its originator.';
-export const contractRouteStatus = 'Proposed: the alliance agreement that sets this default is in legal review.';
+export const contractRouteStatus = 'The Alliance Agreement sets this default.';
 export const chapters = [
  {id:'network-economy',title:'The proposed network economy',question:'How can independent businesses create and earn together without giving up their independence?',summary:'See the institution: participation, delegated authority, shared assets, project teams, earning rights and exit.',cases:[]},
  {id:'customer-value',title:'Why a customer pays',question:'The customer needs a better outcome. Where does the value actually come from?',summary:'Separate measurable business benefit, freed capacity and the costs of adopting a system.',cases:[]},

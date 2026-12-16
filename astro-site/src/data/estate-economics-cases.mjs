@@ -37,7 +37,7 @@ export const economicsSources = [
     url: 'https://openai.com/business/partners/',
     evidenceRole: 'Shows an official build, co-sell and delivery program.',
     claim: 'OpenAI describes co-selling, enablement and delivery support with an application route.',
-    limits: 'Does not establish procurement approval, a referral rate or awarded work.',
+    limits: 'Does not establish procurement approval, a referral rate or awarded work. Intent’s own standing is a separate fact: Registered member of the OpenAI Partner Network.',
     checkedAt: '2026-10-12',
   },
   {
