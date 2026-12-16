@@ -140,7 +140,7 @@ const method = [
       <div class="wrap">
         <div class="section-head left">
           <h2 id="services-title">What we do</h2>
-          <p class="services-lede">One method, two kinds of buyer. Pick the problem that sounds like yours.</p>
+          <p class="services-lede">One method, from small businesses to enterprise engineering teams. Pick the problem that sounds like yours.</p>
         </div>
         <div class="services-grid">
           {tracks.map((track) => (
@@ -386,7 +386,7 @@ const method = [
   @media (max-width: 640px) { .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .services-lede { max-width: 42rem; margin: 0.6rem 0 0; color: var(--text-muted); line-height: 1.7; }
-  .services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
   .services-track { padding-top: 1.2rem; border-top: 2px solid var(--border-strong); }
   .services-track h3 { margin: 0 0 0.6rem; color: var(--text-primary); font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; }
   .services-track p { margin: 0 0 1rem; color: var(--text-muted); line-height: 1.7; }
@@ -396,7 +396,7 @@ const method = [
   .services-track a:hover, .services-track a:focus-visible { color: var(--link-hover); }
   .services-all { margin: 1.5rem 0 0; }
   .services-all a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
-  @media (max-width: 800px) { .services-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1000px) { .services-grid { grid-template-columns: minmax(0, 1fr); } }
 
   .quiet-link {
     min-height: 44px;

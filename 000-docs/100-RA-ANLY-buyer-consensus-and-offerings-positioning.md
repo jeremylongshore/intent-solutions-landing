@@ -135,6 +135,8 @@ serve the network, not buyers.
 /services/legacy-modernization/
 /services/ai-governance-and-roi/
 /services/grok-bot-systems/                 track B (added 2026-12-16)
+/services/claude-cowork-setup/              track B (added 2026-12-16)
+/services/chatgpt-workspace-agents/         track B (added 2026-12-16)
 /services/ai-team-setup/                    track B (added 2026-12-16)
 /services/ai-workflows/                     track B
 /services/systems-integration/              track B
