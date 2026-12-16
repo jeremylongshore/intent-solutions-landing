@@ -1,18 +1,23 @@
 // Service catalog: one entry per /services/<slug>/ page. Positioning and claims: 000-docs/100.
-// Two buyer tracks share one method. Every page ends in proof a visitor can inspect, with a line
+// Three buyer tracks share one method. Every page ends in proof a visitor can inspect, with a line
 // on what that proof does and does not show. No prices, durations or customer names until the
 // owner approves them (100, section 7).
 
 export const tracks = [
   {
-    id: 'engineering',
-    label: 'For engineering leaders',
-    summary: 'CIOs, CTOs and VPs of Engineering whose roadmap outruns the team, whose legacy systems eat senior time, or whose AI tools have not moved a delivery metric.',
+    id: 'small-business',
+    label: 'For small and mid-sized businesses',
+    summary: 'You run the business. You know AI should be helping, and you don’t have an IT department to figure it out. We set it up on the tools you already use, build it around your real work, and teach your team to run it.',
   },
   {
     id: 'operations',
-    label: 'For owners and operators',
+    label: 'For growing companies',
     summary: 'CEOs, COOs and operators of growing companies with real work running on rented, aging or disconnected software, and no engineering team to fix it.',
+  },
+  {
+    id: 'engineering',
+    label: 'For engineering leaders',
+    summary: 'CIOs, CTOs and VPs of Engineering whose roadmap outruns the team, whose legacy systems eat senior time, or whose AI tools have not moved a delivery metric.',
   },
 ];
 
@@ -159,6 +164,122 @@ export const services = [
       ['Do you only measure your own work?', 'No. We can baseline and evaluate AI work your team or another vendor built.'],
       ['Will governance slow us down?', 'Clear rules usually speed teams up, because people stop guessing what is allowed.'],
       ['Do you publish our results?', 'Only with your permission. Our own results are public, including the failures.'],
+    ],
+  },
+  {
+    slug: 'grok-bot-systems',
+    track: 'small-business',
+    label: 'Grok Bot systems',
+    title: 'Grok Bot Systems: Setup, Routines and Team Bots',
+    heading: 'You have Grok. Now make it run part of the business.',
+    standfirst: 'Grok Bot can read your email, work in your documents, run routines on a schedule and act in the apps your team already uses. We design and build the bots, connect them to your tools, set what they may do without asking, and hand your team a system that keeps running.',
+    description: 'Grok Bot systems for businesses: bots and Team Bots designed, connected to email, documents and chat, given scheduled routines and approval rules, and handed over with training.',
+    pains: [
+      ['Everyone knows it exists. Nobody has built with it.', 'Someone tried a few prompts, and nothing runs on its own yet.'],
+      ['One person’s bot is not a team system.', 'Bots live in personal accounts, with no shared rules, owner or audit trail.'],
+      ['Letting it act feels risky.', 'Sending email, posting or buying on your behalf needs limits you trust.'],
+    ],
+    deliver: [
+      'The bots your work needs, designed first: what each one does, what it reads and what it may do on its own.',
+      'Connections to your email, documents, chat and business apps, with an approval rule on every action.',
+      'Routines that run on a schedule or when something happens, such as a new email, a form or a message.',
+      'Team Bots with an owner, sharing and spending limits, so the system does not depend on one person.',
+      'Training for the people who use it, and a written playbook for changing it.',
+    ],
+    proof: [proof.demos, proof.fieldNotes, proof.labs],
+    faq: [
+      ['Do we need a Grok plan?', 'Yes. Grok Bot runs on your own Grok account. We recommend the plan that fits your team before we build.'],
+      ['Can it send email or post without us?', 'Only where you say so. Every action is set to run, ask first or stay blocked.'],
+      ['What kind of work fits?', 'Content production, follow-ups, inbox triage, reports, scheduling and research: repeated work with a clear result.'],
+      ['Who owns the bots?', 'You do. They live in your account, and your team can change them after handover.'],
+      ['What if Grok is not the right tool?', 'We say so. We are not tied to any AI vendor and will set you up on what fits.'],
+    ],
+  },
+  {
+    slug: 'claude-cowork-setup',
+    track: 'small-business',
+    label: 'Claude Cowork setup',
+    title: 'Claude Cowork Setup for Teams: Rollout, Connectors and Governance',
+    heading: 'Claude Cowork does real work. Roll it out so your whole team does.',
+    standfirst: 'Claude Cowork works through documents, files and the apps your team uses. We switch it on for the right people, connect it to your tools, build the first workflows around your real work, and set the budgets and monitoring your leadership will ask about.',
+    description: 'Claude Cowork setup for Team and Enterprise plans: access by team, connectors to Slack, Google Workspace and Microsoft 365, first workflows built on real work, budgets, monitoring and training.',
+    pains: [
+      ['A few people love it. Most never open it.', 'Without workflows built for their jobs, Cowork stays a power-user tool.'],
+      ['Nobody has decided who gets what.', 'Access, connectors and spending are set once, by whoever got there first.'],
+      ['Leadership wants to know what it is doing.', 'There is no view of usage, cost or which work it actually moved.'],
+    ],
+    deliver: [
+      'An access plan: who gets Cowork first, which teams pilot it, and who champions it inside each team.',
+      'Connectors to the tools your team works in, such as Slack, Google Workspace or Microsoft 365, with rules on what each may touch.',
+      'The first workflows built and tested on your real work, saved as skills the whole team can reuse.',
+      'Budgets, usage reporting and monitoring wired into what your IT team already watches.',
+      'Hands-on training, and a playbook for adding the next workflow yourselves.',
+    ],
+    proof: [proof.tonsOfSkills, proof.labs, proof.fieldNotes],
+    faq: [
+      ['Which Claude plan do we need?', 'Cowork runs on Claude Team and Enterprise plans. Enterprise adds per-team access and budgets; we recommend the plan that fits before we start.'],
+      ['What about Claude Duet?', 'Duet is Anthropic’s personal assistant that messages you first. It is in research preview, so we set it up for individuals where it fits and keep team work in Cowork.'],
+      ['Is our data safe?', 'We agree which connectors Cowork may use, and what goes into them, before anyone starts.'],
+      ['Do you work with Anthropic?', 'Intent Solutions is a Select Services Partner in the Claude Partner Network. We are not tied to any one AI vendor.'],
+      ['Who maintains it?', 'Your team. The skills and settings live in your organization, and we hand over how to change them.'],
+    ],
+  },
+  {
+    slug: 'chatgpt-workspace-agents',
+    track: 'small-business',
+    label: 'ChatGPT workspace agents',
+    title: 'ChatGPT Workspace Agents Setup: Build, Connect and Govern',
+    heading: 'Your team has ChatGPT. Give it agents that do the work.',
+    standfirst: 'Workspace agents are shared agents in ChatGPT Business and Enterprise. They connect to your apps, start on their own when work arrives, and follow rules your admins set. We design them, build them, connect them and hand them to your team.',
+    description: 'ChatGPT workspace agents setup for Business and Enterprise: shared agents designed and built, connected to your apps, started by triggers, governed by admin rules, with training and handover.',
+    pains: [
+      ['Everyone has their own GPT.', 'Useful prompts and custom GPTs live in personal accounts and never become a team system.'],
+      ['Agents that act need limits.', 'Connecting ChatGPT to your apps is powerful only if you trust what it may change.'],
+      ['Nobody knows which agent to build first.', 'The list of ideas is long; nothing has shipped.'],
+    ],
+    deliver: [
+      'The first agents chosen and designed: what each one does, what it reads and what it may do on its own.',
+      'Agents built and connected to your apps, with a rule on every action they can take.',
+      'Triggers so work starts when it arrives, not when someone remembers.',
+      'Admin settings for who may build, run and publish agents.',
+      'Existing custom GPTs reviewed and moved over where they earn it, plus training and a playbook.',
+    ],
+    proof: [proof.demos, proof.labs, proof.fieldNotes],
+    faq: [
+      ['Which ChatGPT plan do we need?', 'Workspace agents run on ChatGPT Business and Enterprise. Usage is billed by OpenAI in credits; we estimate it with you before we build.'],
+      ['We already have custom GPTs. Are they wasted?', 'No. We review them and move the ones worth keeping into workspace agents.'],
+      ['Can it change records in our systems?', 'Only where you allow it. Every action is set to run, ask first or stay blocked.'],
+      ['Who owns the agents?', 'You do. They live in your workspace, and your team can change them after handover.'],
+      ['What if ChatGPT is not the right tool?', 'We say so. We are not tied to any AI vendor and will set you up on what fits.'],
+    ],
+  },
+  {
+    slug: 'ai-team-setup',
+    track: 'small-business',
+    label: 'AI setup for your team',
+    title: 'AI Setup for Teams: ChatGPT, Claude, Grok and Copilot',
+    heading: 'You know AI matters. You don’t know where to start.',
+    standfirst: 'We set your team up on the AI tools you already pay for, whether that is ChatGPT, Claude, Grok or Copilot, and build the first assistants around the work you actually do. Your people use it every day, and you know where it pays.',
+    description: 'AI setup for teams: ChatGPT, Claude, Grok or Copilot configured with shared instructions, document connections and data rules, first assistants built for real tasks, and hands-on training.',
+    pains: [
+      ['“We’re behind on AI and nobody here owns it.”', 'Everyone agrees it matters; nobody has time to work out what to do first.'],
+      ['The licences are paid for. Nobody uses them.', 'A few people experiment; most of the team never opens it.'],
+      ['Company data is going into personal accounts.', 'People use whatever tool they like, with no rules on what goes in.'],
+    ],
+    deliver: [
+      'A short review of where AI saves your team time, ranked by payoff.',
+      'Your workspace set up: shared instructions, projects, connections to your documents and tools, and rules on what data goes in.',
+      'The first two or three assistants or agents, built for real tasks such as proposals, customer replies or content.',
+      'Hands-on training for the people who use them, and a one-page playbook.',
+      'A recommendation on what to automate next, and what not to.',
+    ],
+    proof: [proof.demos, proof.fieldNotes, proof.labs],
+    faq: [
+      ['Which AI should we use?', 'The one that fits your work and the tools you already have. We do not sell any of them.'],
+      ['We’re not a tech company. Is this for us?', 'Yes. We start from your team’s day, not from the tool.'],
+      ['Do we need an IT team?', 'No. We set it up so the people who use it can run it.'],
+      ['Is our data safe?', 'We agree what may go into the tools, and which accounts they use, before anyone starts.'],
+      ['What happens after?', 'You run it yourselves, or the best candidate becomes a production workflow we build and operate.'],
     ],
   },
   {
