@@ -5913,15 +5913,15 @@
           "title": "Who holds the customer contract",
           "body": "By default, Intent holds the customer contract and engages the firm under a services agreement. Where both agree, the firm holds the contract and Intent supports or refers. The firm that introduced a customer stays its originator.",
           "items": [
-            "Proposed: the alliance agreement that sets this default is in legal review.",
+            "The Alliance Agreement sets this default.",
             "Each engagement still records who contracts, who delivers and who answers for the outcome."
           ]
         }
       ],
       "door": {
-        "kicker": "FOR FIRMS · PROPOSED",
+        "kicker": "FOR FIRMS",
         "title": "Working with Intent Solutions as a firm",
-        "body": "Payment, customers you introduce, exclusivity, intellectual property and how to leave, answered in plain language. The alliance agreement is in legal review; nothing on that page is an offer.",
+        "body": "Payment, customers you introduce, exclusivity, intellectual property and how to leave, in plain language.",
         "href": "/alliance/",
         "label": "Firms: work with us"
       },
