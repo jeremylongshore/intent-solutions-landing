@@ -1,3 +1,14 @@
+# Release v4.27.3
+
+**Release Date**: 2026-12-16
+
+## Changes since v4.27.2
+
+- chore: release v4.27.3 [skip ci] (7b96778)
+- fix(site): drop "Foundations" from the CCA count and the "not on our bench" line (#124) (162b6a7)
+
+---
+
 # Release v4.27.2
 
 **Release Date**: 2026-12-14
