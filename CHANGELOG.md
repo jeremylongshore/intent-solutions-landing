@@ -1,3 +1,14 @@
+# Release v4.28.0
+
+**Release Date**: 2026-12-16
+
+## Changes since v4.27.3
+
+- chore: release v4.28.0 [skip ci] (f7af6ac)
+- feat(services): add a small and mid-sized business track with Grok Bot, Claude Cowork, ChatGPT workspace agents and AI setup (#125) (46e5f43)
+
+---
+
 # Release v4.27.3
 
 **Release Date**: 2026-12-16
