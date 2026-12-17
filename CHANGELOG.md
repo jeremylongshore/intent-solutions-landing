@@ -1,3 +1,14 @@
+# Release v4.28.1
+
+**Release Date**: 2026-12-17
+
+## Changes since v4.28.0
+
+- chore: release v4.28.1 [skip ci] (09fb50f)
+- Add customer stories: Kobiton, Gotham City Limit and Nixtla, with homepage cards (#126) (3d0c8ad)
+
+---
+
 # Release v4.28.0
 
 **Release Date**: 2026-12-16
