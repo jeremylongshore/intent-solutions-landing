@@ -1,0 +1,54 @@
+---
+// Customer stories hub. Entries come from src/data/customers.mjs; each result on a story page
+// names its source and date.
+import ExplainerLayout from '../../layouts/ExplainerLayout.astro';
+import { region } from '../../data/surfaces';
+import { publishedCustomers as customers, customerPath } from '../../data/customers.mjs';
+---
+
+<ExplainerLayout
+  title="Customer Stories | Intent Solutions"
+  description="Customer stories from Intent Solutions: a mobile app testing company in Atlanta, a comic shop in Jacksonville, a forecasting software company in San Francisco and a trucking company in Foley, Alabama. What we built, what changed and how to check it."
+  heading="Real work for real businesses, and how to check it."
+  standfirst="From a comic shop in Jacksonville and a trucking company in Alabama to software companies, here is what we built, what changed and where each number comes from."
+  status="Customer stories"
+>
+  <section class="section" aria-labelledby="stories-title" {...region('section')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="stories-title">The stories</h2>
+        <p>Written for anyone, not just engineers. Each story ends with links you can check.</p>
+      </div>
+      <ul class="ledger services-page">
+        {customers.map((customer) => (
+          <li>
+            <h3><a href={customerPath(customer.slug)}>{customer.name}</a></h3>
+            <p><strong>{customer.industry}, {customer.location}.</strong> {customer.card}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="next-title" {...region('closing')}>
+    <div class="wrap">
+      <h2 id="next-title">Your business could be next</h2>
+      <div class="doors-grid">
+        <div class="door">
+          <h3>Tell us the work</h3>
+          <p>Describe what your team does today and what a useful result would look like. We review the fit and answer either way.</p>
+          <a class="button primary" href="/contact/?door=outcome">Request an outcome</a>
+        </div>
+        <div class="door">
+          <h3>See every service</h3>
+          <p>From AI setup for small businesses to engineering teams shipping AI in production.</p>
+          <a class="button secondary" href="/services/">All services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</ExplainerLayout>
+
+<style>
+  .services-page h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>

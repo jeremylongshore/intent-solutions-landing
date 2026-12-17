@@ -1,0 +1,147 @@
+---
+// One customer story per entry in src/data/customers.mjs. Written for a general reader:
+// the challenge, what we did, what changed (with its source), then links to check it.
+import ExplainerLayout from '../../layouts/ExplainerLayout.astro';
+import { region } from '../../data/surfaces';
+import { publishedCustomers as customers } from '../../data/customers.mjs';
+import { services, servicePath } from '../../data/services.mjs';
+
+export function getStaticPaths() {
+  return customers.map((customer) => ({ params: { slug: customer.slug }, props: { customer } }));
+}
+
+const { customer } = Astro.props;
+const related = customer.services.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean);
+const others = customers.filter((c) => c.slug !== customer.slug);
+const external = (href: string) => href.startsWith('http');
+---
+
+<ExplainerLayout
+  title={`${customer.title} | Intent Solutions`}
+  description={customer.description}
+  heading={customer.heading}
+  standfirst={customer.standfirst}
+  status={`Customer story · ${customer.location} · ${customer.period}`}
+>
+  <section class="section" aria-labelledby="glance-title" {...region('section')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        {customer.logo && (
+          <p class="customer-logo"><img src={customer.logo.src} width={customer.logo.width} height={customer.logo.height} alt={`${customer.name} logo`} loading="eager" decoding="async" /></p>
+        )}
+        <h2 id="glance-title">At a glance</h2>
+      </div>
+      <dl class="ledger glance">
+        <div><dt>Who</dt><dd>{customer.glance.who}</dd></div>
+        <div><dt>The problem</dt><dd>{customer.glance.problem}</dd></div>
+        <div><dt>What we did</dt><dd>{customer.glance.did}</dd></div>
+        <div><dt>The result</dt><dd>{customer.glance.result}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="challenge-title" {...region('section-alt')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="challenge-title">The challenge</h2>
+      </div>
+      <ul class="ledger">
+        {customer.challenge.map(([label, text]) => <li><p><strong>{label}</strong> {text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-title" {...region('section')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="work-title">What we did</h2>
+        {customer.disclosure && <p>{customer.disclosure}</p>}
+      </div>
+      <ol class="ledger steps">
+        {customer.work.map((item, i) => (
+          <li>
+            <span class="step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div><p>{item}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="results-title" {...region('section-alt')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="results-title">What changed</h2>
+        <p>{customer.source}</p>
+      </div>
+      <ul class="ledger">
+        {customer.results.map(([label, text]) => <li><p><strong>{label}</strong> {text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {customer.estimate && (
+    <section class="section" aria-labelledby="estimate-title" {...region('section')}>
+      <div class="wrap section-layout">
+        <div class="section-head">
+          <h2 id="estimate-title">What this could save a business like yours</h2>
+          <p>{customer.estimate.basis}</p>
+          {customer.estimate.sources.length > 0 && <p class="estimate-source">{customer.estimate.sources.map((src, i) => <>{i > 0 && ' · '}Source: <a href={src.href} rel="noopener">{src.label}</a></>)}</p>}
+        </div>
+        <ul class="ledger">
+          {customer.estimate.lines.map(([label, text]) => <li><p><strong>{label}</strong> {text}</p></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {customer.proof.length > 0 && (
+  <section class="section" aria-labelledby="proof-title" {...region('section-alt')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="proof-title">Check it yourself</h2>
+        <p>Each link says what it shows. The technical ones are marked.</p>
+      </div>
+      <ul class="ledger services-page">
+        {customer.proof.map((item) => (
+          <li>
+            <h3><a href={item.href} {...(external(item.href) ? { rel: 'noopener' } : {})}>{item.label}</a></h3>
+            <p>{item.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  )}
+
+  <section class="section surface" aria-labelledby="next-title" {...region('closing')}>
+    <div class="wrap">
+      <h2 id="next-title">Want something like this?</h2>
+      <div class="doors-grid">
+        <div class="door">
+          <h3>Tell us the work</h3>
+          <p>Describe what your team does today and what a useful result would look like. Related services: {related.map((s) => s.label).join(', ')}.</p>
+          <a class="button primary" href={`/contact/?door=outcome&svc=${related[0]?.slug ?? ''}`}>Request an outcome</a>
+        </div>
+        <div class="door">
+          <h3>More customer stories</h3>
+          <p>{others.map((c) => c.name).join(', ')}.</p>
+          <a class="button secondary" href="/customers/">All customer stories</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</ExplainerLayout>
+
+<style>
+  .estimate-source a { display: inline-flex; align-items: center; min-height: 44px; }
+  .glance { margin: 0; }
+  .glance div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--divider); }
+  .glance div:first-child { padding-top: 0; }
+  .glance dt { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .glance dd { margin: 0; color: var(--text-primary); font-size: 1.05rem; line-height: 1.55; }
+  @media (max-width: 640px) { .glance div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; } }
+  .customer-logo { display: inline-block; margin: 0 0 1.5rem; padding: 1rem 1.25rem; background: var(--surface-raised); border: 1px solid var(--divider); }
+  .customer-logo img { display: block; width: auto; max-width: 11rem; height: 2rem; }
+  .services-page h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
