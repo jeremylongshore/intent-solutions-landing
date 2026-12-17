@@ -205,7 +205,8 @@ bench is not a commitment.
 | "100+ full-stack agentic engineers on the bench" | Owner, 2026-12-10 (supersedes the 2026-10-27 snapshot in `254` Part C) | Cleared. Publish as stated by the owner |
 | "20+ Claude certified" | Owner, 2026-12-10 (supersedes the 2026-10-18 snapshot) | Cleared. Name the credential exactly: Claude Certified Architect (CCA): Foundations |
 | Weeks on each engagement shape | Owner, 2026-12-10 | Cleared |
-| Customer names or logos | None cleared | Written permission per customer |
+| Customer names or logos | Kobiton, Gotham City Limit and Nixtla: owner states each customer agreed (2026-12-17); logos are each company's own published mark | Cleared for `/customers/`. SAP Transport story written but off (`published: false`) until its owner approves in writing. Any new customer needs the same |
+| Money figures in customer stories | Labeled estimates with stated assumptions and a public wage source (BLS, Florida minimum wage) | Allowed only as estimates, never as measured results (owner, 2026-12-17) |
 | Percentage improvements | None measured | Do not publish targets dressed as results |
 
 Wording: "A bench of 100+ full-stack agentic engineers, 20+ of them Claude Certified Architect

@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import team from '../data/team.json';
 import { region } from '../data/surfaces';
 import { tracks, servicesFor, servicePath } from '../data/services.mjs';
+import { publishedCustomers as customers, customerPath } from '../data/customers.mjs';
 
 const receipts = [
   {
@@ -156,6 +157,33 @@ const method = [
           ))}
         </div>
         <p class="services-all"><a href="/services/">All services and ways to start</a></p>
+      </div>
+    </section>
+
+    <section id="customers" class="customers section" aria-labelledby="customers-title" {...region('section-alt')}>
+      <div class="wrap">
+        <div class="section-head left">
+          <h2 id="customers-title">Work for real businesses</h2>
+          <p>From a Jacksonville comic shop to software companies: what we built and what changed.</p>
+        </div>
+        <ul class="story-grid">
+          {customers.map((customer) => (
+            <li>
+              <a class="story" href={customerPath(customer.slug)}>
+                <span class="story-mark">
+                  {customer.logo
+                    ? <img src={customer.logo.src} width={customer.logo.width} height={customer.logo.height} alt="" loading="lazy" decoding="async" />
+                    : <span class="story-wordmark">{customer.name}</span>}
+                </span>
+                <h3>{customer.name}</h3>
+                <span class="story-industry">{customer.industry} · {customer.location}</span>
+                <p>{customer.card}</p>
+                <strong>Read the story</strong>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="field-note-link"><a href="/customers/">All customer stories</a></p>
       </div>
     </section>
 
@@ -485,6 +513,30 @@ const method = [
   .demo-actions > a:not(.button):hover,
   .demo-actions > a:not(.button):focus-visible { color: var(--link-hover); }
   @media (max-width: 768px) { .featured-demo { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+  .story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .story-grid li { display: flex; }
+  .story {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 1.5rem;
+    color: inherit;
+    text-decoration: none;
+    background: var(--surface-raised);
+    border: 1px solid var(--divider);
+    transition: border-color 160ms ease;
+  }
+  .story:hover,
+  .story:focus-visible { border-color: var(--border-strong); }
+  .story-mark { display: flex; align-items: center; height: 2.5rem; margin-bottom: 1.25rem; }
+  .story-mark img { width: auto; max-width: 10rem; height: 1.75rem; }
+  .story-wordmark { color: var(--text-primary); font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .story h3 { margin: 0 0 0.25rem; color: var(--text-primary); font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; }
+  .story-industry { color: var(--text-muted); font-size: 0.82rem; }
+  .story p { flex: 1; margin: 0.9rem 0 1.2rem; color: var(--text-primary); font-size: 0.95rem; line-height: 1.55; }
+  .story strong { color: var(--link); font-size: 0.86rem; text-decoration: underline; text-underline-offset: 0.2em; }
+  .story:hover strong,
+  .story:focus-visible strong { color: var(--link-hover); }
   .receipt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .receipt {
     min-height: 14rem;
@@ -594,6 +646,7 @@ const method = [
     .map-pair,
     .proof-specimen,
     .receipt-grid { grid-template-columns: minmax(0, 1fr); }
+    .story-grid { grid-template-columns: minmax(0, 1fr); }
     .section-head { margin-bottom: 2rem; }
     .proof-intro { margin-bottom: 2rem; }
     .featured-demo { margin: 2.5rem 0; }
@@ -623,5 +676,6 @@ const method = [
     .map-node,
     .quiet-link,
     .receipt { transition: none; }
+    .story { transition: none; }
   }
 </style>
