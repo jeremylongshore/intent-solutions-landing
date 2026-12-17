@@ -1,3 +1,14 @@
+# Release v4.28.2
+
+**Release Date**: 2026-12-17
+
+## Changes since v4.28.1
+
+- chore: release v4.28.2 [skip ci] (efc1e83)
+- content(field-notes): add claude-code-allowedtools-needs-dontask-headless-agents (d2105b1)
+
+---
+
 # Release v4.28.1
 
 **Release Date**: 2026-12-17
