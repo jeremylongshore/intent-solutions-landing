@@ -86,7 +86,7 @@ const external = (href: string) => href.startsWith('http');
         <div class="section-head">
           <h2 id="estimate-title">What this could save a business like yours</h2>
           <p>{customer.estimate.basis}</p>
-          {customer.estimate.sources.length > 0 && <p>{customer.estimate.sources.map((src, i) => <>{i > 0 && ' · '}Source: <a href={src.href} rel="noopener">{src.label}</a></>)}</p>}
+          {customer.estimate.sources.length > 0 && <p class="estimate-source">{customer.estimate.sources.map((src, i) => <>{i > 0 && ' · '}Source: <a href={src.href} rel="noopener">{src.label}</a></>)}</p>}
         </div>
         <ul class="ledger">
           {customer.estimate.lines.map(([label, text]) => <li><p><strong>{label}</strong> {text}</p></li>)}
@@ -134,6 +134,7 @@ const external = (href: string) => href.startsWith('http');
 </ExplainerLayout>
 
 <style>
+  .estimate-source a { display: inline-flex; align-items: center; min-height: 44px; }
   .glance { margin: 0; }
   .glance div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--divider); }
   .glance div:first-child { padding-top: 0; }

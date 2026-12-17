@@ -161,9 +161,8 @@ export const customers = [
   {
     slug: 'sap-transport',
     location: 'Foley, Alabama',
-    // Off until SAP's owner approves naming the company and its numbers in public (owner rule,
-    // 2026-12-17). Turning this on is the only change needed to publish.
-    published: false,
+    // Owner confirmed SAP's owner approves naming the company and its numbers (2026-12-17).
+    published: true,
     glance: {
       who: 'SAP Transport, Foley, Alabama. A three-truck flatbed trucking company with one person in the office.',
       problem: 'Loads, pay and expenses were spread across paper, texts and phone bills, with no view of cost per mile.',
@@ -193,13 +192,14 @@ export const customers = [
       'Worked out the dispatch math: cost per mile, a minimum rate and the break-even point, then built a 2027 budget on industry cost benchmarks.',
     ],
     results: [
+      ['The weekly routine is running.', 'The office enters loads and expenses itself, with Claude doing the typing, in two 15-minute slots a week.'],
       ['One source of truth', 'for every truck’s revenue, miles and expenses.'],
       ['October, the first month on the new system:', '7 loads and $24,300 gross for the first truck, at $3.04 a mile all-in, tracked per truck.'],
       ['A known break-even of about $2.78 a loaded mile,', 'so dispatch can turn down loads that would lose money.'],
       ['An early warning.', 'The 2027 budget showed a projected shortfall while there is still time to act on it.'],
       ['SAP owns everything.', 'Every account and file is the company’s own, so it can carry on without us.'],
     ],
-    source: 'Figures from SAP Transport’s own books, December 2026. We leave out driver names and pay.',
+    source: 'Figures from SAP Transport’s own books, December 2026. The routine is reported by SAP’s office. We leave out driver names and pay.',
     estimate: {
       lines: [
         ['Example: $280 on one load.', 'A 1,000-mile load offered at $2.50 a mile pays $280 less than it costs to run at a $2.78 break-even. Knowing that number turns the load into an easy no.'],
@@ -208,8 +208,9 @@ export const customers = [
       basis: 'An illustration using SAP’s break-even, not a load SAP took. Not a measured result.',
       sources: [],
     },
-    disclosure: 'A member of our team also drives and dispatches for SAP Transport, so we know this work from the inside.',
-    proof: [],
+    proof: [
+      { label: 'SAP Transport', href: 'https://sapcarrier.com', note: 'The company’s own website. Its books are private, so the figures above come from its owner.' },
+    ],
     services: ['claude-cowork-setup', 'ai-team-setup'],
   },
 ];

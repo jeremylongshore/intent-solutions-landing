@@ -164,7 +164,7 @@ const method = [
       <div class="wrap">
         <div class="section-head left">
           <h2 id="customers-title">Work for real businesses</h2>
-          <p>From a Jacksonville comic shop to software companies: what we built and what changed.</p>
+          <p>From a comic shop in Florida and a trucking company in Alabama to software companies: what we built and what changed.</p>
         </div>
         <ul class="story-grid">
           {customers.map((customer) => (
@@ -183,7 +183,7 @@ const method = [
             </li>
           ))}
         </ul>
-        <p class="field-note-link"><a href="/customers/">All customer stories</a></p>
+        <p class="field-note-link stories-all"><a href="/customers/">All customer stories</a></p>
       </div>
     </section>
 
@@ -513,7 +513,8 @@ const method = [
   .demo-actions > a:not(.button):hover,
   .demo-actions > a:not(.button):focus-visible { color: var(--link-hover); }
   @media (max-width: 768px) { .featured-demo { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
-  .story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .stories-all a { display: inline-flex; align-items: center; min-height: 44px; }
+  .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
   .story-grid li { display: flex; }
   .story {
     display: flex;
