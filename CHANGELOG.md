@@ -1,3 +1,14 @@
+# Release v4.28.4
+
+**Release Date**: 2026-12-19
+
+## Changes since v4.28.3
+
+- chore: release v4.28.4 [skip ci] (4fab484)
+- content(field-notes): add off-host-backup-check-mount-type-mountinfo (6038ac6)
+
+---
+
 # Release v4.28.3
 
 **Release Date**: 2026-12-19
