@@ -1,3 +1,14 @@
+# Release v4.28.3
+
+**Release Date**: 2026-12-19
+
+## Changes since v4.28.2
+
+- chore: release v4.28.3 [skip ci] (41cb9dc)
+- content(field-notes): add fail-closed-search-empty-result-negative-check (7272cd7)
+
+---
+
 # Release v4.28.2
 
 **Release Date**: 2026-12-17
