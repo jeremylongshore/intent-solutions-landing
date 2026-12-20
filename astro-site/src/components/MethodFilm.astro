@@ -1,0 +1,140 @@
+---
+// The home page film: how an engagement runs (Frame, Build, Prove, Operate), about 75 seconds.
+// Inline, click to play, nothing loads before the click (preload="none"); full screen stays in
+// the native controls. Captions are a sidecar track, off by default, because every spoken claim
+// is also on screen as type. Self-hosted MP4 only.
+import { region } from '../data/surfaces';
+import film from '../data/method-film.json';
+
+const v = `?v=${film.version}`;
+---
+
+<section id="film" class="film-band" aria-labelledby="film-title" {...region('band')}>
+  <div class="film-inner">
+    <div class="film-head">
+      <h2 id="film-title">How an engagement runs</h2>
+      <p class="film-runtime">{film.runtime}</p>
+    </div>
+    <figure class="film-frame">
+      <div class="film-screen">
+      <video
+        controls
+        playsinline
+        preload="none"
+        width="1920"
+        height="1080"
+        poster={`/media/method-film/poster.jpg${v}`}
+        data-film-version={film.version}
+        aria-describedby="film-transcript"
+      >
+        <source src={`/media/method-film/web.mp4${v}`} type="video/mp4" />
+        <track kind="captions" src={`/media/method-film/captions.vtt${v}`} srclang="en" label="English" />
+        <a href={`/media/method-film/web.mp4${v}`}>Download the film (MP4, {film.runtime})</a>
+      </video>
+      <button class="film-play" type="button" hidden aria-label={`Play the film, ${film.runtime}`}>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+      </button>
+      </div>
+      <figcaption>
+        <details id="film-transcript">
+          <summary>Read the transcript</summary>
+          {film.transcript.map((p) => <p>{p}</p>)}
+          <p class="film-note">Illustrated diagrams, not customer results or recordings of a product running. Narrated with a synthetic stock voice.</p>
+        </details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  // Click to play on the page, and cookieless Umami events: film-play, film-progress (25, 50,
+  // 75), film-complete, each once per page view, carrying only the render version.
+  const video = document.querySelector<HTMLVideoElement>('video[data-film-version]');
+  const button = document.querySelector<HTMLButtonElement>('.film-play');
+  if (video) {
+    const version = video.dataset.filmVersion;
+    const sent: Record<string, boolean> = {};
+    const track = (key: string, name: string, data: Record<string, unknown>) => {
+      if (sent[key]) return;
+      sent[key] = true;
+      const u = (window as unknown as { umami?: { track?: (n: string, d: unknown) => void } }).umami;
+      if (u && typeof u.track === 'function') u.track(name, data);
+    };
+    if (button) {
+      button.hidden = false;
+      button.addEventListener('click', () => { void video.play(); });
+      // Keyboard focus inside the player hands over to the native controls, so the overlay
+      // never covers a focused control. It comes back if focus leaves before any playback.
+      video.addEventListener('focusin', () => { button.hidden = true; });
+      video.addEventListener('focusout', () => { if (video.paused && video.currentTime === 0) button.hidden = false; });
+    }
+    video.addEventListener('play', () => {
+      if (button) button.hidden = true;
+      track('play', 'film-play', { version });
+    });
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration || !Number.isFinite(video.duration)) return;
+      const pct = (video.currentTime / video.duration) * 100;
+      for (const mark of [25, 50, 75]) {
+        if (pct >= mark) track(`p${mark}`, 'film-progress', { pct: mark, version });
+      }
+    });
+    video.addEventListener('ended', () => track('complete', 'film-complete', { version }));
+  }
+</script>
+
+<style>
+  .film-band { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--divider); }
+  /* Same column as the home page wrap (index.astro), capped narrower for the player. */
+  .film-inner { width: min(72rem, calc(100% - 2.5rem)); margin: 0 auto; }
+  .film-frame, .film-head { max-width: 60rem; }
+  .film-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .film-head h2 { margin: 0; color: var(--text-primary); font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; line-height: 1.15; }
+  .film-runtime { margin: 0; color: var(--text-muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .film-frame { margin: 1.25rem 0 0; }
+  .film-screen { position: relative; }
+  .film-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: var(--surface-page);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .film-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 88px;
+    height: 88px;
+    padding: 0 0 0 6px;
+    border: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: var(--action-primary-bg);
+    color: var(--action-primary-fg);
+    transition: transform 0.15s ease-out, background-color 0.15s ease-out;
+  }
+  .film-play:hover { background: var(--action-primary-bg-hover); transform: translate(-50%, -50%) scale(1.05); }
+  .film-play:active { background: var(--action-primary-bg-active); }
+  .film-play:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
+  .film-play[hidden] { display: none; }
+  .film-frame figcaption { margin-top: 0.9rem; }
+  .film-frame summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+  .film-frame summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+  .film-frame details p { max-width: 68ch; color: var(--text-secondary); line-height: 1.65; margin: 0.6rem 0 0; }
+  .film-frame details .film-note { color: var(--text-muted); font-size: 0.85rem; }
+  @media (max-width: 640px) {
+    .film-play { width: 56px; height: 56px; padding-left: 4px; }
+    .film-play svg { width: 22px; height: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .film-play { transition: none; }
+    .film-play:hover { transform: translate(-50%, -50%); }
+  }
+</style>
