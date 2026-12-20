@@ -1,3 +1,14 @@
+# Release v4.28.5
+
+**Release Date**: 2026-12-20
+
+## Changes since v4.28.4
+
+- chore: release v4.28.5 [skip ci] (1536bac)
+- content(field-notes): add rag-citation-precision-not-resolution (60b1e0b)
+
+---
+
 # Release v4.28.4
 
 **Release Date**: 2026-12-19
