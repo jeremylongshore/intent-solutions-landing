@@ -1,3 +1,14 @@
+# Release v4.30.0
+
+**Release Date**: 2026-12-20
+
+## Changes since v4.29.0
+
+- chore: release v4.30.0 [skip ci] (d9b89b9)
+- feat(home): retarget the home film to non-technical business owners (#128) (4903c13)
+
+---
+
 # Release v4.29.0
 
 **Release Date**: 2026-12-20
