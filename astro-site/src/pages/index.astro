@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
+import MethodFilm from '../components/MethodFilm.astro';
 import Footer from '../components/Footer';
 import team from '../data/team.json';
 import { region } from '../data/surfaces';
@@ -135,6 +136,7 @@ const method = [
         </aside>
       </div>
     </section>
+    <MethodFilm />
     <div class="lane-line" aria-hidden="true" {...region('band')}><span></span></div>
 
     <section id="services" class="services section" aria-labelledby="services-title" {...region('section')}>
