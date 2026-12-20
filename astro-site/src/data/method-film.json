@@ -1,15 +1,15 @@
 {
- "version": "r2-2026-12-20",
- "runtime": "1 min 12 s",
+ "version": "r3-2026-12-20",
+ "runtime": "1 min 24 s",
  "transcript": [
-  "Your AI pilot works. In the demo.",
-  "Then it meets your real data, the exceptions nobody planned for, and the people who have to trust it. And nobody owns what happens next.",
-  "Here is how we take it the rest of the way.",
-  "Frame. Before we build anything, we agree on what done means: the workflow, the baseline, and who makes which decisions.",
-  "Build. We connect your systems, handle the exceptions, and keep a person in charge of the calls that matter.",
-  "Prove. We test it on real work, against the test we agreed. When something fails, you see it fail. We fix it, and the record stays.",
-  "Operate. Monitoring, a way to roll back, and an owner. Your team gets the documentation, the access, and the knowledge to run it.",
+  "Everyone is talking about AI agents and automations. ChatGPT, Claude, Grok. But what would they actually do in your business?",
+  "Most tools look great in a demo. Then they meet your real customers, your messy files, and the way your team actually works. And nobody is there to keep them running.",
+  "We put AI to work in your business, in four steps.",
+  "Frame. We sit down with you and pick one job to automate, like answering emails, sending quotes or chasing invoices. Then we agree what good looks like.",
+  "Build. We set it up on the tools you already use, with ChatGPT, Claude or whatever fits the job. And you stay in charge of the decisions that matter.",
+  "Prove. We test it on your real work. If something goes wrong, you see it. We fix it, and the record stays.",
+  "Operate. We keep an eye on it, and there is always a way back. Then we teach your team to run it.",
   "Frame. Build. Prove. Operate.",
-  "Tell us the outcome you need. Intent Solutions."
+  "Tell us what you need done. Intent Solutions."
  ]
 }
