@@ -1,3 +1,14 @@
+# Release v4.29.0
+
+**Release Date**: 2026-12-20
+
+## Changes since v4.28.5
+
+- chore: release v4.29.0 [skip ci] (182dd0a)
+- feat(home): add a 72-second "How an engagement runs" film under the hero (#127) (b9c8dde)
+
+---
+
 # Release v4.28.5
 
 **Release Date**: 2026-12-20
