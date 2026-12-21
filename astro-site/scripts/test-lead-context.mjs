@@ -3,7 +3,7 @@
 // shape sent to the form service. Run: npm run test:lead-context
 import assert from 'node:assert/strict';
 import {
-  STORAGE_KEY, captureLeadContext, cleanContext, contextFromSearch, describeContext, mergeContext,
+  STORAGE_KEY, outcomeOrigin, captureLeadContext, cleanContext, contextFromSearch, describeContext, mergeContext,
   readLeadContext, toPayload, writeLeadContext,
 } from '../src/lib/lead-context.mjs';
 import { services } from '../src/data/services.mjs';
@@ -113,5 +113,17 @@ eq(describeContext({ artifact_type: 'skill', artifact_slug: 'pdf-tools' }, label
 for (const service of services) {
   eq(describeContext(contextFromSearch(`?door=outcome&svc=${service.slug}`), labels), { service: service.label }, `service link: ${service.slug}`);
 }
+
+for (const channel of ['linkedin', 'x', 'medium', 'substack', 'devto', 'hashnode']) {
+  const win = fakeWindow(`?src=sat&art=post&slug=demo&utm_source=${channel}&utm_campaign=demo`);
+  captureLeadContext(win);
+  win.location.search = '?svc=ai-workflows';
+  const ctx = captureLeadContext(win);
+  eq(outcomeOrigin(ctx, 'demo other'), `startaitools.com:${channel}:demo`, 'attributed article');
+  eq(outcomeOrigin(ctx, ''), `startaitools.com:${channel}:unknown`, 'reject arbitrary slugs');
+  win.location.search = '?src=sat&art=post&slug=second';
+  eq(outcomeOrigin(captureLeadContext(win), 'second'), 'startaitools.com:unattributed:second', 'clear stale channel');
+}
+eq(outcomeOrigin({utm_source:'private'}, ''), 'unattributed:unattributed:unknown', 'reject arbitrary campaigns');
 
 console.log(`lead-context: ${checks} checks passed`);
