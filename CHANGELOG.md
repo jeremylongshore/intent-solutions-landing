@@ -1,3 +1,14 @@
+# Release v4.30.2
+
+**Release Date**: 2026-12-21
+
+## Changes since v4.30.1
+
+- chore: release v4.30.2 [skip ci] (dc9f006)
+- fix(analytics): preserve known campaign origins for contact and assessment outcomes (#129) (ce70827)
+
+---
+
 # Release v4.30.1
 
 **Release Date**: 2026-12-21
