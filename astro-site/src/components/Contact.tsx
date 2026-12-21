@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useEffect, useRef, useState } from 'react';
 import '../styles/contact.css';
-import { captureLeadContext, describeContext, toPayload, writeLeadContext } from '../lib/lead-context.mjs';
+import { outcomeOrigin, captureLeadContext, describeContext, toPayload, writeLeadContext } from '../lib/lead-context.mjs';
 
 // Umami (self-hosted, loaded by Layout.astro) is the site's only analytics.
 declare global {
@@ -205,6 +205,7 @@ export default function Contact({ serviceLabels = {} }: { serviceLabels?: Record
         interest: data.interest,
         service: about.service ? leadContext.service : 'none',
         source: leadContext.source_site ?? 'direct',
+        origin: outcomeOrigin(leadContext),
       });
 
       setSubmitted(true);

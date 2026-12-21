@@ -87,7 +87,11 @@ export function contextFromSearch(search) {
 export function mergeContext(stored, incoming) {
   const before = cleanContext(stored);
   const after = cleanContext(incoming);
-  const merged = after.source_site && after.source_site !== before.source_site
+  const changed = (after.source_site && after.source_site !== before.source_site)
+    || (after.utm_source && after.utm_source !== before.utm_source)
+    || (after.utm_campaign && after.utm_campaign !== before.utm_campaign)
+    || (after.artifact_type === 'post' && after.artifact_slug !== before.artifact_slug);
+  const merged = changed
     ? { ...(before.service ? { service: before.service } : {}), ...after }
     : { ...before, ...after };
   return cleanContext(merged);
@@ -148,4 +152,16 @@ export function describeContext(context, serviceLabels = {}) {
     described.artifact = SITE_NAMES[clean.source_site];
   }
   return described;
+}
+
+// One bounded value preserves the source/channel/article relationship in aggregate
+// reports. Never copy arbitrary URL fields or form values into analytics.
+export function outcomeOrigin(context, published = globalThis.document?.querySelector('meta[name="published-posts"]')?.content ?? '') {
+  const clean = cleanContext(context);
+  const site = clean.source_site ?? 'unattributed';
+  const channel = ['linkedin', 'x', 'medium', 'substack', 'devto', 'hashnode'].includes(clean.utm_source)
+    ? clean.utm_source : 'unattributed';
+  const article = clean.artifact_type === 'post' && site === 'startaitools.com' &&
+    published.split(' ').includes(clean.artifact_slug) ? clean.artifact_slug : 'unknown';
+  return [site, channel, article].join(':');
 }
