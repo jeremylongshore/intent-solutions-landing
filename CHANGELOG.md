@@ -1,3 +1,14 @@
+# Release v4.30.1
+
+**Release Date**: 2026-12-21
+
+## Changes since v4.30.0
+
+- chore: release v4.30.1 [skip ci] (0abb390)
+- content(field-notes): add dolt-push-writes-task-database-into-git-refs (965ef8a)
+
+---
+
 # Release v4.30.0
 
 **Release Date**: 2026-12-20
