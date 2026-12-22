@@ -1,3 +1,14 @@
+# Release v4.31.0
+
+**Release Date**: 2026-12-22
+
+## Changes since v4.30.3
+
+- chore: release v4.31.0 [skip ci] (4403843)
+- feat(about): replace the silent company film with the narrated film and add video structured data (#131) (43cd93a)
+
+---
+
 # Release v4.30.3
 
 **Release Date**: 2026-12-22
