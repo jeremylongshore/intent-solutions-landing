@@ -77,6 +77,12 @@ export function contextFromSearch(search) {
   const sourceKey = params.get('src');
   if (sourceKey && Object.hasOwn(SOURCE_SITES, sourceKey)) raw.source_site = SOURCE_SITES[sourceKey];
   else if (raw.utm_source && Object.hasOwn(UTM_SOURCE_SITES, raw.utm_source)) raw.source_site = UTM_SOURCE_SITES[raw.utm_source];
+  // Only compress after checking the complete pair. Never join on the prefix.
+  if (raw.source_site === 'startaitools.com' && raw.artifact_type === 'post' &&
+      matching(raw.artifact_slug, ARTIFACT_SLUG_RE)) {
+    if (raw.utm_campaign === raw.artifact_slug) raw.utm_campaign = raw.artifact_slug.slice(0, 80);
+    else delete raw.utm_content;
+  }
   return cleanContext(raw);
 }
 
@@ -88,9 +94,9 @@ export function mergeContext(stored, incoming) {
   const before = cleanContext(stored);
   const after = cleanContext(incoming);
   const changed = (after.source_site && after.source_site !== before.source_site)
-    || (after.utm_source && after.utm_source !== before.utm_source)
-    || (after.utm_campaign && after.utm_campaign !== before.utm_campaign)
-    || (after.artifact_type === 'post' && after.artifact_slug !== before.artifact_slug);
+    || after.utm_source
+    || after.utm_campaign
+    || after.artifact_type === 'post';
   const merged = changed
     ? { ...(before.service ? { service: before.service } : {}), ...after }
     : { ...before, ...after };
@@ -124,6 +130,16 @@ export function writeLeadContext(context, win = globalThis.window) {
 export function captureLeadContext(win = globalThis.window) {
   if (!win?.location) return {};
   const incoming = contextFromSearch(win.location.search);
+  const params = new URLSearchParams(win.location.search);
+  // Explicit campaign arrivals and cross-origin entrances start a fresh acquisition.
+  // With no referrer or tags an internal continuation and a return are ambiguous.
+  let external = false;
+  try {
+    external = !!win.document?.referrer && new URL(win.document.referrer).origin !== win.location.origin;
+  } catch { /* no usable referrer */ }
+  if (external || UTM_KEYS.some(key => params.has(key)) || params.get('art') === 'post') {
+    return writeLeadContext(incoming, win);
+  }
   const stored = readLeadContext(win);
   if (Object.keys(incoming).length === 0) return stored;
   return writeLeadContext(mergeContext(stored, incoming), win);
@@ -163,5 +179,10 @@ export function outcomeOrigin(context, published = globalThis.document?.querySel
     ? clean.utm_source : 'unattributed';
   const article = clean.artifact_type === 'post' && site === 'startaitools.com' &&
     published.split(' ').includes(clean.artifact_slug) ? clean.artifact_slug : 'unknown';
-  return [site, channel, article].join(':');
+  const parts = [site, channel, article];
+  const placements = channel === 'linkedin' ? ['li_personal', 'li_company']
+    : channel === 'x' ? ['x', 'x_article'] : [channel];
+  if (article !== 'unknown' && channel !== 'unattributed' && clean.utm_campaign === article.slice(0, 80)
+      && placements.includes(clean.utm_content)) parts.push(clean.utm_content);
+  return parts.join(':');
 }

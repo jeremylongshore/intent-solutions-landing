@@ -97,16 +97,19 @@ export default function Assessment() {
     setStep((s) => Math.max(s - 1, 0));
   };
 
+  const submittedOnce = useRef(false);
   const onValid = async (values: Values) => {
+    if (submittedOnce.current) return;
+    submittedOnce.current = true;
     const answers = Object.fromEntries(questionIds.map((id) => [id, Number(values[id])]));
     const scored = scoreAssessment(answers, values.goal!);
     const context = captureLeadContext();
     const origin = outcomeOrigin(context);
-    track('assessment_completed', { stage: scored.stage.id, origin });
     setEmail(values.email!);
     setResult(scored);
     // A filled honeypot is treated as spam: show the result, send nothing.
     if (values.website) { setSendState('held'); return; }
+    track('assessment_completed', { stage: scored.stage.id, origin });
     setSendState('sending');
     try {
       const response = await fetch('/api/forms/contact', {
@@ -147,6 +150,7 @@ export default function Assessment() {
     reset();
     started.current = false;
     moved.current = true;
+    submittedOnce.current = false;
     setResult(null);
     setStep(0);
   };
