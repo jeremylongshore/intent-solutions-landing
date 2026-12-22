@@ -1,3 +1,14 @@
+# Release v4.32.0
+
+**Release Date**: 2026-12-22
+
+## Changes since v4.31.0
+
+- chore: release v4.32.0 [skip ci] (e0bece2)
+- feat(seo): publish llms.txt so AI search tools can read the site map (#132) (f1d03c3)
+
+---
+
 # Release v4.31.0
 
 **Release Date**: 2026-12-22
