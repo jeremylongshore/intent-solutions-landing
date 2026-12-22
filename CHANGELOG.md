@@ -1,3 +1,14 @@
+# Release v4.30.3
+
+**Release Date**: 2026-12-22
+
+## Changes since v4.30.2
+
+- chore: release v4.30.3 [skip ci] (5644af4)
+- fix(forms): retain verified article placements and reset returning sources (#130) (45a6d47)
+
+---
+
 # Release v4.30.2
 
 **Release Date**: 2026-12-21
