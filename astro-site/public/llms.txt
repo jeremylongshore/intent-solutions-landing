@@ -1,0 +1,56 @@
+# Intent Solutions
+
+> Intent Solutions is an applied AI engineering company. We help businesses turn AI capability into dependable production workflows: we build with your team, test on real work, and hand over the knowledge to run it. Model-agnostic (ChatGPT, Claude, Grok and others). Select Services Partner in the Claude Partner Network. Company name for correspondence: intentsolutions.io LLC.
+
+Our method has four steps: Frame (pick one job and agree what good looks like), Build (on the tools you already use, with people in charge of key decisions), Prove (test on real work and keep the record), Operate (monitor it, keep a way back, train your team). A 1 min 24 s narrated film explains it on the home page; its transcript is on the page under "Read the transcript".
+
+## Start here
+
+- [Home](https://intentsolutions.io/): What we do, the method film and how an engagement runs.
+- [Services](https://intentsolutions.io/services/): Applied AI engineering services for small and mid-sized businesses, growing companies and engineering leaders.
+- [Customer stories](https://intentsolutions.io/customers/): What we built, what changed and how to check it.
+- [Request an outcome](https://intentsolutions.io/contact/): Tell us what must change, where the system must run, and what evidence would prove the outcome.
+- [About](https://intentsolutions.io/about/): How applied AI engineering, evaluation, education, open source and products fit together.
+
+## Services
+
+- [Agentic engineering](https://intentsolutions.io/services/agentic-engineering/): Senior engineers directing AI coding agents on your real backlog, with working software and delivery metrics every sprint.
+- [AI coding agent enablement](https://intentsolutions.io/services/ai-coding-agent-enablement/): Claude Code, Codex, Devin and Cursor configured with standards, permissions, skills and review rules, plus training and metrics.
+- [AI governance, evaluation and ROI](https://intentsolutions.io/services/ai-governance-and-roi/): Evaluation suites before release, review gates for AI-written code, and delivery metrics leadership can defend.
+- [AI setup for teams](https://intentsolutions.io/services/ai-team-setup/): ChatGPT, Claude, Grok or Copilot configured with shared instructions, document connections and data rules, plus hands-on training.
+- [AI workflow automation](https://intentsolutions.io/services/ai-workflows/): Manual re-keying, approvals and reconciliation run in production with AI, with people in charge of key decisions.
+- [ChatGPT workspace agents setup](https://intentsolutions.io/services/chatgpt-workspace-agents/): Shared agents for Business and Enterprise, connected to your apps and governed by admin rules.
+- [Claude Cowork setup](https://intentsolutions.io/services/claude-cowork-setup/): Access by team, connectors to Slack, Google Workspace and Microsoft 365, first workflows built on real work.
+- [Grok Bot systems](https://intentsolutions.io/services/grok-bot-systems/): Bots and Team Bots connected to email, documents and chat, with scheduled routines and approval rules.
+- [Legacy modernization](https://intentsolutions.io/services/legacy-modernization/): System mapping, documentation, test coverage and incremental refactoring without a big-bang rewrite.
+- [Legacy software rescue](https://intentsolutions.io/services/legacy-rescue/): Recover source and knowledge from the system only one person understands, and make it safe to change.
+- [Own your software](https://intentsolutions.io/services/own-your-software/): Replace rented SaaS with custom software you own, sequenced to your renewal dates.
+- [Systems integration](https://intentsolutions.io/services/systems-integration/): ERP, CRM, warehouse and e-commerce connected so data flows without re-typing.
+
+## Customer stories
+
+- [Kobiton](https://intentsolutions.io/customers/kobiton/): Testing an AI testing tool; 25 problems reported in public, 10 fixes accepted into the product.
+- [Nixtla](https://intentsolutions.io/customers/nixtla/): Open-source plugins and skills that let AI coding assistants run Nixtla's forecasting software.
+- [Gotham City Limit](https://intentsolutions.io/customers/gotham-city-limit/): Longbox, a phone app that turns a photo of a comic into a draft store listing.
+- [SAP Transport](https://intentsolutions.io/customers/sap-transport/): A trucking back office on Microsoft 365 and Claude, with per-truck books and a known break-even rate.
+
+## Working with us
+
+- [How joining works](https://intentsolutions.io/how-it-works/): How engineers join the practitioner community: free to apply, reviewed, a mutual NDA and User Agreement, a company mailbox, and the path to the Claude certification exams.
+- [Firms and the Alliance](https://intentsolutions.io/alliance/): How independent engineering and consulting firms work with Intent Solutions, with plain answers on payment, customers, exclusivity, IP and leaving.
+- [AI readiness assessment](https://intentsolutions.io/assessment/): A five-minute self-assessment with your stage, three places to start and a 90-day direction.
+- [Learn](https://learn.intentsolutions.io/): The front door for engineers and firms, with plain-English guides to each agreement.
+
+## Products and open source
+
+- [Bob's Big Brain](https://intentsolutions.io/bbb/): A governed memory for Claude Code and Cowork; answers cite the exact memory and changes leave verifiable receipts. Beta.
+- [Tons of Skills](https://tonsofskills.com/): Open-source skills and plugins for AI coding agents.
+- [Explore projects](https://intentsolutions.io/projects/): Tools, games, workflows and how we build.
+
+## Optional
+
+- [The Estate](https://intentsolutions.io/estate/): Eight connected views of the company, its delivery, evidence and people.
+- [Financial Atlas](https://intentsolutions.io/estate/economics/): How customer value, relationships and independent specialists could become sustainable paid work. Amounts are illustrative teaching examples.
+- [Field notes](https://intentsolutions.io/field-notes/): Architecture decisions and production systems from shipping AI infrastructure.
+- [Support](https://intentsolutions.io/support/): The right channel for an existing engagement or an open-source tool.
+- [Privacy policy](https://intentsolutions.io/privacy/), [Terms of service](https://intentsolutions.io/terms/), [Acceptable use](https://intentsolutions.io/acceptable-use/), [Data retention](https://intentsolutions.io/data-retention/)
