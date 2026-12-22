@@ -161,7 +161,10 @@ export default function Contact({ serviceLabels = {} }: { serviceLabels?: Record
     }
   }, [submitted]);
 
+  const submittedOnce = useRef(false);
   const onSubmit = async (data: ContactForm) => {
+    if (submittedOnce.current) return;
+    submittedOnce.current = true;
     // A filled honeypot is treated as spam: show the success state without posting, so a browser
     // that autofills the hidden field never leaves a person stuck with no message.
     if (data.website) {
@@ -190,6 +193,7 @@ export default function Contact({ serviceLabels = {} }: { serviceLabels?: Record
 
       // The service allows three requests an hour from one address. Say so; do not call it a fault.
       if (response.status === 429) {
+        submittedOnce.current = false;
         setSubmitError('You have sent several requests in the last hour, so this one was not sent. Email support@intentsolutions.io, or try again in an hour.');
         return;
       }
@@ -201,7 +205,7 @@ export default function Contact({ serviceLabels = {} }: { serviceLabels?: Record
       const door = new URLSearchParams(window.location.search).get('door') || 'none';
       // Fixed catalog and site identifiers only; never a form value.
       track('contact_submitted', {
-        door,
+        door: ['partner', 'outcome'].includes(door) ? door : 'none',
         interest: data.interest,
         service: about.service ? leadContext.service : 'none',
         source: leadContext.source_site ?? 'direct',
@@ -211,6 +215,7 @@ export default function Contact({ serviceLabels = {} }: { serviceLabels?: Record
       setSubmitted(true);
       reset({ name: '', email: '', company: '', phone: '', message: '', website: '', interest: data.interest });
     } catch (error) {
+      submittedOnce.current = false;
       console.error('Failed to submit contact form', error);
       setSubmitError('Something went wrong. Please email support@intentsolutions.io directly.');
     }
@@ -223,7 +228,7 @@ export default function Contact({ serviceLabels = {} }: { serviceLabels?: Record
           <div className="contact-confirmation" role="status" tabIndex={-1} ref={confirmationRef}>
             <h2>Request received.</h2>
             <p>We will answer whether it is a fit.</p>
-            <button type="button" className="contact-secondary" onClick={() => { focusFirstField.current = true; setSubmitted(false); }}>
+            <button type="button" className="contact-secondary" onClick={() => { focusFirstField.current = true; submittedOnce.current = false; setSubmitted(false); }}>
               Send another request
             </button>
           </div>

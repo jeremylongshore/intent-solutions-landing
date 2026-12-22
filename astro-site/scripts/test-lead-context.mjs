@@ -126,4 +126,27 @@ for (const channel of ['linkedin', 'x', 'medium', 'substack', 'devto', 'hashnode
 }
 eq(outcomeOrigin({utm_source:'private'}, ''), 'unattributed:unattributed:unknown', 'reject arbitrary campaigns');
 
+const longPost = 'scaling-ai-batch-processing-enhancing-235-plugins-with-vertex-ai-gemini-on-the-free-tier';
+for (const length of [79,80,81,88,100,101]) {
+  const slug = length === 88 ? longPost : 'a'.repeat(length);
+  const query = '?src=sat&art=post&slug='+slug;
+  const win = fakeWindow(query+'&utm_source=linkedin&utm_content=li_company&utm_campaign='+slug);
+  const ctx = captureLeadContext(win);
+  eq(ctx.artifact_slug, length <= 100 ? slug : undefined, 'bounded article');
+  eq(ctx.utm_campaign, length <= 100 ? slug.slice(0,80) : undefined, 'bounded paired campaign');
+  if (length <= 100) {
+    eq(outcomeOrigin(ctx, slug), 'startaitools.com:linkedin:'+slug+':li_company', 'valid placement');
+    win.location.search = query;
+    eq(captureLeadContext(win).utm_source, undefined, 'untagged same article resets source');
+  }
+}
+const revisit = fakeWindow('?src=sat&art=post&slug=demo&utm_source=x&utm_campaign=demo&utm_content=x_article');
+captureLeadContext(revisit);
+revisit.location.search = '?utm_source=x';
+eq(captureLeadContext(revisit).artifact_slug, undefined, 'new bare source clears article');
+revisit.location.search = '';
+revisit.location.origin = 'https://intentsolutions.io';
+revisit.document = {referrer:'https://example.org/'};
+eq(captureLeadContext(revisit), {}, 'external untagged acquisition');
+eq(captureLeadContext(fakeWindow('')), {}, 'empty session');
 console.log(`lead-context: ${checks} checks passed`);
