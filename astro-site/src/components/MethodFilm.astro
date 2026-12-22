@@ -1,5 +1,5 @@
 ---
-// The home page film: how an engagement runs (Frame, Build, Prove, Operate), about 75 seconds.
+// The company film: how we put AI to work (Frame, Build, Prove, Operate), on the home and About pages.
 // Inline, click to play, nothing loads before the click (preload="none"); full screen stays in
 // the native controls. Captions are a sidecar track, off by default, because every spoken claim
 // is also on screen as type. Self-hosted MP4 only.
@@ -7,7 +7,20 @@ import { region } from '../data/surfaces';
 import film from '../data/method-film.json';
 
 const v = `?v=${film.version}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'How Intent Solutions puts AI to work',
+  description: 'How Intent Solutions puts AI agents and automations to work in a business, in four steps: Frame, Build, Prove, Operate.',
+  thumbnailUrl: 'https://intentsolutions.io/media/method-film/poster.jpg',
+  contentUrl: 'https://intentsolutions.io/media/method-film/web.mp4',
+  uploadDate: film.uploadDate,
+  duration: film.duration,
+  transcript: film.transcript.join(' '),
+};
 ---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
 <section id="film" class="film-band" aria-labelledby="film-title" {...region('band')}>
   <div class="film-inner">
