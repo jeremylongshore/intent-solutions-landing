@@ -1,99 +1,167 @@
 ---
-// Firms door from the home page. Copy: CPN 054 v0.3 (2026-12-09), tracking the Alliance
-// Agreement and Contractor MSA, final per the owner on 2026-12-16 (no status banner since). No dollar figures, schedules or fee defaults belong here (054 publishing notes).
+// Firms door from the home page: a plain summary of what a firm signs. It covers the Mutual NDA 2.0,
+// the Alliance Agreement 5 and the Master Services Agreement 6, and the User Agreement 2.4 for the
+// firm's people. Order (owner, 2026-12-24): the firm's contact first signs the Mutual NDA and the User
+// Agreement as an individual; only then does Intent send the two agreements that the firm signs.
+// The signed agreements govern. The comment above each question names the clauses it
+// summarizes: when an agreement changes, check those answers and the guides at
+// learn.intentsolutions.io/agreements/, which say the same things in more detail.
+// Copy rules: no dollar figures, schedules or fee defaults; "you" and "Intent"; short sentences;
+// no em or en dash; at most about 90 words an answer. The economics pages link to #how-paid.
 import ExplainerLayout from '../layouts/ExplainerLayout.astro';
 import { region } from '../data/surfaces';
 
 const mailbox = 'partners@intentsolutions.io';
 
-const questions = [
-  {
-    id: 'what-we-get',
-    question: 'What do we get for joining?',
-    answer: ['A named alliance contact at Intent, a profile of your firm’s services and people, coordination on each opportunity we agree to pursue together, administration of your people’s access to the provider training and certification programs listed for your firm, and any additional resources listed for your firm when you join. Anything not listed for your firm is not a promised service. We do not promise a volume of leads, a customer award, a certification outcome or a provider-program tier or benefit.'],
-  },
-  {
-    id: 'cost',
-    question: 'What does it cost?',
-    answer: ['Nothing. Neither side pays the other a fee to join or to stay. There is no commission on your unrelated revenue, your existing customers or your people’s certifications.'],
-  },
-  {
-    id: 'how-paid',
-    question: 'How are we paid, and how much?',
-    answer: ['There is no universal percentage. Each opportunity gets its own written record stating who contracts with the customer, who delivers, and what each side is paid. On work where Intent holds the customer contract, the customer pays Intent and Intent pays your firm under a signed Statement of Work, within 30 days of an undisputed invoice. If Intent disputes an invoice, it says why within 15 days and pays the undisputed part on time. Payment is not conditioned on the customer having paid Intent, unless the Statement of Work says so. A referral fee exists only when the record states it, with its rate, base and trigger.'],
-  },
-  {
-    id: 'own-customer',
-    question: 'If we bring our own customer, do we lose them?',
-    answer: ['No. The record names your firm as the originator. For an originated customer, Intent will not go around your firm to that customer for the same kind of services for a protection period after the last work, and the Master Services Agreement’s client restriction does not apply to your firm for that customer. Your existing customers and unrelated business stay yours. An introduction does not give either side rights over all of that customer’s future business.'],
-  },
-  {
-    id: 'exclusive',
-    question: 'Is this exclusive?',
-    answer: ['No. Your firm stays independent: you keep your own customers, set your own prices and choose who you work with. Membership reserves no customer, territory or volume of work for either side. The only limits are the ones you accept for a specific opportunity.'],
-  },
-  {
-    id: 'claude-partner',
-    question: 'Can we call ourselves a Claude partner or use the badge?',
-    answer: ['No. Intent Solutions is a Select Services Partner in the Claude Partner Network; that standing is Intent’s. While you are a member, your firm may say accurately that it is a member of the Intent Solutions Alliance. Any use of a provider’s name, badges or marks, any claim about a program tier, and anything suggesting a provider’s endorsement need Intent’s written approval first. Your people may share credentials they earned themselves, as the provider allows. Case studies and anything public that names a customer need the customer’s written approval.'],
-  },
-  {
-    id: 'partner-standing',
-    question: 'Does our delivery count toward Intent’s partner standing?',
-    answer: ['It can. To administer program participation, Intent may submit your firm’s name and approved profile and your designated people’s names, roles and credentials. A customer name, engagement description or case study is submitted only when the opportunity record allows it and the required customer approvals are documented. Every submission describes your firm’s role accurately, and neither side claims the other’s customers, revenue or certified people as its own.'],
-  },
-  {
-    id: 'ip',
-    question: 'Who owns the intellectual property?',
-    answer: ['You keep your background IP, tools, prompts, templates and know-how. Joining assigns nothing. Alliance materials Intent shares are used only as Intent specifies. On paid work, the Master Services Agreement sets the defaults: work built for a customer goes to Intent or the customer, reusable assets built for Intent belong to Intent, and any background IP you build into a deliverable stays yours, licensed for that use.'],
-  },
-  {
-    id: 'engineers',
-    question: 'Our engineers get Intent email addresses and certify under Intent’s account. Who employs them, and what happens to their data?',
-    answer: ['You do. The affiliation is administrative: it exists so the vendor program records the person correctly. Each affiliated person signs Intent’s individual User Agreement for their account, uses only their own account with multi-factor sign-in, and never shares credentials. Your firm tells Intent within one business day when someone with access leaves, and Intent ends that access. Every credential belongs to the person who earned it. Intent uses their information only to administer the alliance and program participation and to meet legal or provider requirements; our data retention notice says how long it is kept.'],
-  },
-  {
-    id: 'leave',
-    question: 'How do we leave?',
-    answer: ['Either side can end membership on 30 days’ written notice, with no exit charge. Membership also ends if the Master Services Agreement ends. Signed Statements of Work continue on their own terms. Earned fees, and the records needed to verify them, survive. Both sides remove statements that your firm is a current member within ten days.'],
-  },
-  {
-    id: 'liability',
-    question: 'What are we liable for?',
-    answer: ['Delivery risk, warranties and project liability live in the Master Services Agreement and each Statement of Work. The alliance agreement itself carries a capped, mutual liability limit for claims about membership administration, records and program reporting. Your firm covers Intent against third-party claims caused by inaccurate information it supplies, commitments its people make for Intent without written authority, or misuse of program access.'],
-  },
-  {
-    id: 'hiring',
-    question: 'Will Intent hire our people?',
-    answer: ['No. Under the Master Services Agreement, neither side solicits the other’s employees or contractors who worked on a Statement of Work, during the agreement and for 12 months after. General advertising not aimed at them is fine.'],
-  },
-  {
-    id: 'msa',
-    question: 'Do we have to sign the Master Services Agreement to join?',
-    answer: ['Yes. Joining takes a mutual NDA, then the Alliance Agreement and the Master Services Agreement signed together; membership starts when both are signed. Signing the MSA commits your firm to no project: paid work starts only under a signed Statement of Work.'],
-  },
-  {
-    id: 'pipeline',
-    question: 'Who else is in the alliance, and will they see our pipeline?',
-    answer: ['Membership is bilateral between your firm and Intent. Your opportunity records, pricing and capacity are used only for the opportunity they describe and are not shared with other firms.'],
-  },
+const documents = [
+  ['Mutual NDA, then User Agreement', 'signed by you personally, as an individual. Intent sends the agreements for your firm only after that.'],
+  ['Alliance Agreement and Master Services Agreement', 'signed together and electronically, by your firm, in its own name. The first covers the membership: customers, referral fees, names, and the programs of technology providers such as Anthropic. The second covers any work you do for Intent.'],
+  ['User Agreement for your people', 'signed personally by each other person you name, before they get an Intent email account.'],
+  ['Opportunity record', 'for each opportunity you share: who brought the customer, who signs with them, who does what, and any referral fee. It counts only when a named person on each side signs it or confirms it by email.'],
+  ['Statement of Work', 'for each job you do for Intent: the work, the dates and your pay. No work starts before both sides sign it.'],
 ];
 
-const documents = [
-  ['Mutual NDA', 'between the two companies.'],
-  ['Alliance Agreement', 'with Schedule A (your firm, contacts, approvers, programs, designated people and any additional resources).'],
-  ['Master Services Agreement', 'signed with the Alliance Agreement; it governs all paid work.'],
-  ['Opportunity record', '(Schedule B) for each pursuit: originator, contracting route, roles, proposal terms and any referral fee.'],
-  ['Statement of Work', 'for each engagement.'],
-  ['Individual User Agreement', 'for each person who receives an Intent account.'],
+const questions = [
+  {
+    // Alliance 1.1, 13.2; Mutual NDA parties; User Agreement 1, 2
+    id: 'individual-member',
+    question: 'I joined as an individual. Is my company a member?',
+    answer: ['No. You signed for yourself, and that stays in place. But the first part is done. To bring your company in, write to partners@intentsolutions.io. The company then signs the Alliance Agreement and the Master Services Agreement together, even if you are its only person. Until both sides have signed, it is not a member and may not say that it is.'],
+  },
+  {
+    // Alliance 2.3, 3.1, 3.2, 8.2; MSA 4.3, 5.2, 14.1
+    id: 'what-we-get',
+    question: 'What do we get, and what does it cost?',
+    answer: ['Joining and staying are free. Intent names a contact, coordinates the opportunities you both accept, and manages your people’s access to the provider programs listed for your firm. It promises no leads, customers, certifications or program tier. On projects, you cover your own taxes and tools, and must carry insurance unless the Statement of Work says otherwise.'],
+  },
+  {
+    // Alliance 2.2, 4.2, 9.2, 10.3(d); MSA 8.4, 9.2, 10.1, 10.2
+    id: 'exclusive',
+    question: 'Is this exclusive, and what limits do we accept?',
+    answer: ['It is not exclusive, but it has limits. You keep your own customers, set your own prices, work with anyone and can decline any opportunity. Two limits are explained below: on customers that Intent brings, and on names and badges. Neither side may approach the other’s project people to hire them until 12 months after the Master Services Agreement ends. Subcontractors, and AI tools for confidential information, need Intent’s written approval.'],
+  },
+  {
+    // Alliance 5.4, 6.4(a); MSA 3.3
+    id: 'own-customer',
+    question: 'If we bring our own customer, do we keep them, and who signs with them?',
+    answer: ['You keep them. But for the opportunity you share, Intent signs with them and invoices them, unless the opportunity record says that your firm does. Settle that before you accept the record. While a Statement of Work for them is active, you may not ask them to take that work away from Intent. You also may not negotiate its scope or price, unless the Statement of Work allows it.'],
+  },
+  {
+    // Alliance 5.3, 6.1, 6.2, 6.3, 6.7
+    id: 'protected',
+    question: 'Can Intent go to our customer without us?',
+    answer: ['Not for the recorded opportunity, or work much like it, while it is protected. That is normally six months, or until 12 months after the last work if a contract is signed. Intent may still act if it was already pursuing that work, or if the customer asks first. If it does the job without you, any fee in the opportunity record normally stays payable, unless you declined, could not do your part or seriously failed.'],
+  },
+  {
+    // MSA 10.1; Alliance 6.2, 6.4(b)
+    id: 'intent-customer',
+    question: 'What if Intent brings the customer?',
+    answer: ['Once you do project work for them, you may not seek or accept similar work from them, except through Intent or with its written consent. This lasts while the Master Services Agreement runs and for 12 months after your last Statement of Work ends, even if you knew them before. Without project work, the only limit is this: you may not seek the recorded opportunity, or work much like it, while it is protected.'],
+  },
+  {
+    // Alliance 5.4, 7.1; MSA 5.1, 5.3, 5.4
+    id: 'how-paid',
+    question: 'How are we paid?',
+    answer: ['If Intent holds the customer contract, it pays what your Statement of Work says within 30 days of getting your invoice. It normally does not wait for the customer’s money. If it disputes part, it pays the rest on time, and you keep working. If you hold the contract, the customer pays you. A referral fee exists only if the opportunity record states it.'],
+  },
+  {
+    // MSA 2.5, 11.5(a), (b), (e)
+    id: 'acceptance',
+    question: 'How is our work accepted, and what if it has defects?',
+    answer: ['Intent has 10 business days to accept each deliverable in writing, or to reject it with reasons based on the agreed criteria. Silence is not acceptance. You fix a proper rejection within 10 business days at no extra cost. For 90 days after acceptance, Intent can also report real defects, and you fix those free of charge. After two failed tries, or a missed deadline, Intent can end the project, or the part affected, and get back what it paid for that deliverable.'],
+  },
+  {
+    // MSA 6.1, 6.2, 6.3; Alliance 10.1
+    id: 'ip',
+    question: 'Who owns what we build?',
+    answer: ['Intent does, or the customer if the Statement of Work says so, as soon as you create it, even before you are paid. Your own tools, code and know-how stay yours. List your own code before you build it in. Intent and the customer then get a permanent, free license to use, change and share it as part of that work.'],
+  },
+  {
+    // MSA 4.6, 9.5, 12.1; Alliance 4.3, 11.5
+    id: 'liability',
+    question: 'What are we liable for?',
+    answer: ['On projects, if someone outside makes a claim because of your work or your people, you pay the legal defense of Intent and the customer, and what the claim costs them. That covers infringement (using someone’s protected work without permission), leaked data, injury or damage, a broken law or customer rule, and your people’s pay. The customer can enforce some rules against you directly. As a member, you do the same for Intent over wrong information, missing permissions, promises made in its name without approval, and misuse of its accounts.'],
+  },
+  {
+    // MSA 12.2, 13.1 to 13.5; Alliance 11.1 to 11.6
+    id: 'caps',
+    question: 'Is there a limit, and what does Intent cover?',
+    answer: ['Ordinary claims are limited for both sides, and so are claims about confidentiality, data and membership. The agreements state the amounts, and normally exclude lost profits. Undisputed fees, infringement, most other outside claims from projects, fraud, gross negligence (extreme carelessness) and deliberate wrongdoing have no limit. On projects, Intent covers you against outside claims that come from its gross negligence, its deliberate wrongdoing, or its material infringing someone’s rights. For membership, it makes no matching promise.'],
+  },
+  {
+    // Alliance 8.2, 8.3; User Agreement 5
+    id: 'engineers',
+    question: 'Our people get Intent accounts. Who employs them?',
+    answer: ['You do. The account is only for provider training and certification, not for customer work. Each person uses only their own account. Tell Intent at once, within one business day at the latest, when someone leaves, no longer needs access or may have lost a login. If a login may be lost or misused, that person must also write to security@intentsolutions.io at once, within 24 hours at the latest.'],
+  },
+  {
+    // User Agreement 6, 7, 11, 12, Schedule A
+    id: 'people-promises',
+    question: 'What do our people take on when they sign the User Agreement?',
+    answer: ['Personal promises. If someone outside makes a claim because of how they took part or used the account, they must pay Intent’s legal defense and what the claim costs it, with no upper limit. They keep confidential information private, even after they leave. They follow the parts of Anthropic’s partner agreement (attached inside the User Agreement PDF) and public policies that apply to an individual. The signing page does not show attachments, so download the PDF there and open it in a PDF reader. They need Intent’s written approval before they announce that they take part.'],
+  },
+  {
+    // Alliance 10.1, 10.3(a) to (c), (e), (f); MSA 7.1, 7.3, 7.5, 8.3
+    id: 'confidential',
+    question: 'What must we keep confidential?',
+    answer: ['What Intent shares with you, and anything about its customers that is not public. Use it only for the membership or the job. Share it only with people who need it and are bound to keep it confidential. You are responsible for what they do. If someone gets access who should not, or something is lost, tell Intent in writing within 24 hours. On projects, do that even if you only suspect it. When Intent asks, or when the work or the membership ends, return or destroy it.'],
+  },
+  {
+    // Alliance 2.2, 8.6, 10.3
+    id: 'pipeline',
+    question: 'Who sees our prices, people and pipeline?',
+    answer: ['Intent’s staff, advisers and contractors who need them for membership or an opportunity, all bound to keep them confidential. A contractor can be another firm. Intent does not show another Alliance firm your membership details, opportunity records or fee terms. For providers, see the next answer. Do not send sensitive details of unrelated deals.'],
+  },
+  {
+    // Alliance 8.4, 9.1
+    id: 'partner-standing',
+    question: 'What can Intent say about us without asking again?',
+    answer: ['It may say that you are a member, list your name and services in its directory, and name you in proposals for opportunities you accepted. It may also send a provider your firm’s name, logo and profile, and your people’s names, roles and credentials, which can help Intent’s own standing. A customer’s name goes there only if the record allows it and the approvals are in place.'],
+  },
+  {
+    // Alliance 1.3, 9.1, 9.2; MSA 6.6(a) to (c), 16.7
+    id: 'claude-partner',
+    question: 'Can we call ourselves a Claude partner or use the badge?',
+    answer: ['Not through Intent. Intent Solutions is a Select Services Partner in the Claude Partner Network, and that standing is Intent’s alone. You may say that you are a member of the Intent Solutions Alliance. A provider’s name, badge or tier needs Intent’s written approval. So do Intent’s logo and press releases, except where the Master Services Agreement allows them. Naming a shared customer in public needs written consent from Intent and the customer. Your people may share credentials they earned, as the provider’s rules allow.'],
+  },
+  {
+    // Alliance 8.1, 8.5, 9.2
+    id: 'own-partner',
+    question: 'Can we be a provider’s partner in our own name?',
+    answer: ['Yes. Your firm may join any provider’s program in its own name. But if Intent lists that provider’s program for your firm, the approval rule above also covers a standing you earned yourself. Ask for that approval in writing before you sign.'],
+  },
+  {
+    // Alliance 13.1; MSA 16.1, 16.2; Mutual NDA 10
+    id: 'disputes',
+    question: 'What happens if we disagree?',
+    answer: ['Senior people talk first. Then either side can ask for mediation: a neutral person helps both sides agree. If that fails, an arbitrator (a private judge) in Baldwin County, Alabama, decides under Delaware law. The decision is binding, and the loser pays the winner’s reasonable legal fees. Urgent orders, claims about confidentiality, data or infringement, and undisputed invoices more than 90 days late can go to court instead. The Mutual NDA that you sign yourself is different: Alabama law applies, and a case goes to the courts in Baldwin County, without a jury.'],
+  },
+  {
+    // Alliance 12.2 to 12.4, 13.5; MSA 15.2, 15.3, 16.4
+    id: 'leave',
+    question: 'How do we leave?',
+    answer: ['To end only the membership, give 30 days’ written notice. To end both agreements, give 15 days’ written notice on the Master Services Agreement: the membership then ends too. If you send a notice by email, send it by courier too. You need no reason and pay no exit charge. Neither notice releases you from a project you signed. Either side can end sooner for a serious breach, and Intent can pause your access at once, for example if it suspects misuse.'],
+  },
+  {
+    // MSA 15.2(b), (c), 15.3(a), 15.4, 15.5(a)
+    id: 'project-end',
+    question: 'Can a project end early?',
+    answer: ['Yes. Intent can end it for any reason with 15 days’ written notice, or at once if the customer ends or pauses its own contract. You can end it with the same notice if the Statement of Work allows it, or if Intent reasonably finds that it can still keep its promises to the customer. Either side can also end it over a serious breach not fixed within 10 business days. The Statement of work guide lists more cases. Intent pays for accepted work, approved expenses and a proportional share of a fixed fee.'],
+  },
+  {
+    // Alliance 9.4, 10.5, 12.5, 12.6; MSA 7.6, 10.1, 10.2, 15.2(d), 15.6; Mutual NDA 6(b), (c)
+    id: 'after-leaving',
+    question: 'What continues after we leave?',
+    answer: ['Signed projects, fees already earned, fees in accepted records until their end date, protection already running, and your promises to cover outside claims. Confidentiality lasts three years after the Mutual NDA and the Alliance Agreement, and five after the Master Services Agreement, longer for trade secrets and personal data. The limits on Intent’s customers and on hiring last until the Master Services Agreement and your last project have ended, and up to 12 months more. Both sides stop calling you a member within 10 days.'],
+  },
 ];
 ---
 
 <ExplainerLayout
   title="Working with Intent Solutions as a Firm | Intent Solutions"
-  description="How independent engineering and consulting firms work with Intent Solutions through the Intent Solutions Alliance. Plain-language answers on payment, customers, exclusivity, IP and leaving."
+  description="How independent engineering and consulting firms work with Intent Solutions: what you sign, who keeps the customer, payment, limits, liability, disputes and leaving."
   heading="Working with Intent Solutions as a firm"
-  standfirst="Independent engineering and consulting firms work with Intent Solutions through the Intent Solutions Alliance: a non-exclusive arrangement for referrals, subcontracting and joint delivery. Here are the answers firms ask for before they sign."
+  standfirst="Independent engineering and consulting firms work with Intent Solutions through the Intent Solutions Alliance: a non-exclusive arrangement for referrals, subcontracting and joint delivery. This page explains what you sign, what you take on and what you get."
 >
   <section class="section" aria-labelledby="for-title" {...region('section')}>
     <div class="wrap section-layout">
@@ -101,33 +169,18 @@ const documents = [
         <h2 id="for-title">Who this page is for</h2>
       </div>
       <ul class="ledger">
-        <li><p><strong>A firm</strong> (an LLC, corporation or equivalent, including a one-person company) that wants to deliver work with us or bring us into its own customer work. Read on.</p></li>
-        <li><p><strong>An individual engineer</strong> who wants to join the practitioner community and prepare for Claude Certified Architect (CCA): Foundations. Start at <a href="https://learn.intentsolutions.io/request-access">learn.intentsolutions.io/request-access</a> instead, or read <a href="/how-it-works/">how joining works</a>. Joining as an individual does not make your employer a member, and a company email address or a certification does not make a firm a member.</p></li>
+        <li><p><strong>A firm</strong>: an LLC, corporation or equivalent, a one-person company included. You join as an individual first. Then your firm signs in its own name. Read on.</p></li>
+        <li><p><strong>Joining without a firm?</strong> Then you sign only for yourself. Read <a href="/how-it-works/">how joining works</a> instead.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="section surface" aria-labelledby="questions-title" {...region('section-alt')}>
+  <section class="section surface" aria-labelledby="documents-title" {...region('section-alt')}>
     <div class="wrap section-layout">
       <div class="section-head">
-        <h2 id="questions-title">The questions</h2>
-        <p>Every answer summarizes the Alliance Agreement.</p>
-      </div>
-      <div class="ledger">
-        {questions.map((item, i) => (
-          <article id={item.id}>
-            <h3>{i + 1}. {item.question}</h3>
-            {item.answer.map((paragraph) => <p>{paragraph}</p>)}
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="documents-title" {...region('section')}>
-    <div class="wrap section-layout">
-      <div class="section-head">
-        <h2 id="documents-title">How the documents fit together</h2>
+        <h2 id="documents-title">What you sign, and in what order</h2>
+        <p>Your firm is a member once both sides have signed the Alliance Agreement and the Master Services Agreement. That commits you to no project and no minimum amount of work.</p>
+        <p><a class="follow-link" href="https://learn.intentsolutions.io/agreements/">Each document in plain English</a></p>
       </div>
       <ol class="ledger steps">
         {documents.map(([name, text], i) => (
@@ -140,6 +193,23 @@ const documents = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="questions-title" {...region('section')}>
+    <div class="wrap section-layout">
+      <div class="section-head">
+        <h2 id="questions-title">What firms ask before they sign</h2>
+        <p>The answers summarize the Alliance Agreement, the Master Services Agreement, the Mutual NDA and the User Agreement.</p>
+      </div>
+      <div class="ledger">
+        {questions.map((item, i) => (
+          <article id={item.id}>
+            <h3>{i + 1}. {item.question}</h3>
+            {item.answer.map((paragraph) => <p>{paragraph}</p>)}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section surface" aria-labelledby="not-title" {...region('section-alt')}>
     <div class="wrap section-layout">
       <div class="section-head">
@@ -147,7 +217,7 @@ const documents = [
       </div>
       <div class="ledger">
         <article>
-          <p>This page summarizes the Alliance Agreement. The signed agreement governs. Work is agreed project by project.</p>
+          <p>This page is a summary, not legal advice. The signed agreements govern.</p>
         </article>
       </div>
     </div>
@@ -159,12 +229,12 @@ const documents = [
       <div class="doors-grid">
         <div class="door">
           <h3>Firms</h3>
-          <p>Email <span class="mailbox">{mailbox}</span> with your company name, what you do and the work you have in mind. We’ll send the agreement and set up a short call.</p>
+          <p>Email <span class="mailbox">{mailbox}</span> with your company name, what you do and the work you have in mind, and Intent sets up a short call. You sign the Mutual NDA and the User Agreement as an individual first. Then Intent sends the two agreements for your firm.</p>
           <a class="button primary" href={`mailto:${mailbox}?subject=Firm%20inquiry`}>Email {mailbox}</a>
         </div>
         <div class="door">
           <h3>Individuals</h3>
-          <p>Engineers apply on the practitioner site, not here.</p>
+          <p>Everyone starts here, with or without a firm. Request access in your own name on the practitioner site.</p>
           <a class="button secondary" href="https://learn.intentsolutions.io/request-access">Request access</a>
         </div>
       </div>
