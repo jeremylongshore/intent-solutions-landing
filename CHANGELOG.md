@@ -1,3 +1,14 @@
+# Release v4.32.1
+
+**Release Date**: 2026-12-24
+
+## Changes since v4.32.0
+
+- chore: release v4.32.1 [skip ci] (ce3cd56)
+- content(alliance): match the signed agreements and start every firm with a person (#133) (1ae503c)
+
+---
+
 # Release v4.32.0
 
 **Release Date**: 2026-12-22
