@@ -17,7 +17,7 @@ Primary customer journey: Home -> inspect in-page evidence or Projects -> About 
 | /about/ | People evaluating the company | Understand the team and its responsibilities. | /contact/?door=outcome | true |
 | /contact/ | Prospective customers | Describe the work and request a fit review. | Form confirmation on this page | true |
 | /how-it-works/ | Individual engineers | Read the whole joining process, in order, with what to expect at each step, before you apply. | https://learn.intentsolutions.io/request-access | true |
-| /alliance/ | Independent engineering and consulting firms | Read the proposed alliance for firms in plain language: payment, customers you introduce, exclusivity and how to leave. | mailto:partners@intentsolutions.io | true |
+| /alliance/ | Independent engineering and consulting firms | Read the alliance for firms in plain language: what you sign, customers, payment, limits, liability, disputes and how to leave. | mailto:partners@intentsolutions.io | true |
 | /support/ | Existing customers and tool users | Find the correct support channel without assuming service entitlements. | /contact/ | true |
 | /field-notes/ | Technical evaluators and readers | Read the development record and lessons from the work. | /field-notes/[...slug]/ | true |
 | /field-notes/[...slug]/ | Readers | Understand one piece of work with its source attribution. | /field-notes/ | self-canonical only |
@@ -50,9 +50,10 @@ Primary customer journey: Home -> inspect in-page evidence or Projects -> About 
 Source: the CPN web journey review (claude-partner-network `055`, copy docs `056` and `054`).
 The home page keeps Request an outcome as the primary action and adds two doors beneath it:
 "Engineers: how joining works" to `/how-it-works/` and "Firms: work with us" to `/alliance/`.
-The quiet "Explore the practice" link to the Learn root is retired. `/alliance/` stays labelled
-Proposed until the Alliance Agreement is final, carries no dollar figures, and routes firms to
-the `partners@intentsolutions.io` role mailbox. The footer Network group and `/site-map/` list
+The quiet "Explore the practice" link to the Learn root is retired. `/alliance/` lost its
+Proposed label when the Alliance Agreement became final (2026-12-16). It carries no dollar figures
+and routes firms to the `partners@intentsolutions.io` role mailbox. A firm's contact first joins as
+an individual (NDA, then User Agreement); the firm's two agreements come after that (2026-12-24). The footer Network group and `/site-map/` list
 both pages plus the estate atlas and the financial atlas. Atlas chapters 06 and 07 end with the
 matching door; economics chapters 3, 5 and 6 and atlas 07 share one customer-contract statement
 (`contractRoute` in `src/data/economics-teaching.mjs`). Worked figures are called

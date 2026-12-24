@@ -177,7 +177,7 @@ Identity on screen: Night & Gold, night-led (the Night & Gold amendment to `000-
 | `/assessment/` | Five-minute AI readiness self-assessment; result with stage, three service links and a 90-day direction |
 | `/about/` | Team and operating responsibilities |
 | `/how-it-works/` | Engineers door: the joining process in order (CPN copy doc 056) |
-| `/alliance/` | Firms door: proposed alliance FAQ, labelled Proposed until the agreement is final (CPN copy doc 054) |
+| `/alliance/` | Firms door: what a firm signs and in what order, in plain answers (CPN copy doc 054) |
 | `/support/` | Existing agreements and repository support channels |
 | `/projects/` | Public work and evidence discovery, not a sales catalog |
 | `/estate/` | Connected company and operating atlas entry point |

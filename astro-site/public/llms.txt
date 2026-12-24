@@ -36,8 +36,8 @@ Our method has four steps: Frame (pick one job and agree what good looks like), 
 
 ## Working with us
 
-- [How joining works](https://intentsolutions.io/how-it-works/): How engineers join the practitioner community: free to apply, reviewed, a mutual NDA and User Agreement, a company mailbox, and the path to the Claude certification exams.
-- [Firms and the Alliance](https://intentsolutions.io/alliance/): How independent engineering and consulting firms work with Intent Solutions, with plain answers on payment, customers, exclusivity, IP and leaving.
+- [How joining works](https://intentsolutions.io/how-it-works/): How an individual engineer joins the practitioner community, in order: request, email confirmation, review, Mutual NDA, User Agreement, company mailbox. Free to apply. You sign for yourself, not for a company. The mailbox is for the Claude certification exams (Associate, Developer and Architect).
+- [Firms and the Alliance](https://intentsolutions.io/alliance/): How a firm (a one-person company included) works with Intent Solutions. Its contact first joins as an individual (Mutual NDA, then User Agreement). The firm then signs the Alliance Agreement and the Master Services Agreement together. Plain answers on payment, customers, limits, liability, IP, disputes and leaving.
 - [AI readiness assessment](https://intentsolutions.io/assessment/): A five-minute self-assessment with your stage, three places to start and a 90-day direction.
 - [Learn](https://learn.intentsolutions.io/): The front door for engineers and firms, with plain-English guides to each agreement.
 

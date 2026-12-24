@@ -1,7 +1,8 @@
 ---
-// Engineers door from the home page. Copy: CPN 056 v0.1 (2026-11-07), which records each
-// statement as true of the live onboarding on that date. Keep every disclaimer; when the
-// decline/hold note ships, step 2 changes to "You hear back either way" (056 publishing notes).
+// Engineers door from the home page: the joining process as it runs on the date in `status`.
+// When a wait, a reminder or a link's lifetime changes, change it here and move the date.
+// Keep every disclaimer. A decline normally gets a short email, but a request can also wait
+// without one, so never promise that everyone hears back. Say "you" and "Intent".
 import ExplainerLayout from '../layouts/ExplainerLayout.astro';
 import { region } from '../data/surfaces';
 
@@ -11,61 +12,75 @@ const steps = [
   {
     title: 'Request access',
     paragraphs: [
-      'Fill in the short form at <a href="https://learn.intentsolutions.io/request-access">learn.intentsolutions.io/request-access</a>: who you are, what you have built, any credentials, and which track interests you. It is free. You get a receipt email within a few minutes from our agreements mailbox.',
-      'Only individuals apply here; a firm that wants to work with us starts at the <a href="/alliance/">firm page</a> instead.',
+      'Fill in the form at <a href="https://learn.intentsolutions.io/request-access">learn.intentsolutions.io/request-access</a>. It asks who you are, how to reach you, what interests you, and your education and certifications, if you have any. Describe one piece of work and what you did in it yourself. A public link is welcome but not needed. You must be at least 18. If you want to take an exam, first check that you can <a href="https://learn.intentsolutions.io/start#register">take it and pay for it from your country</a>.',
+      'An email from agreements@intentsolutions.io follows, usually within a few minutes. Open its link within 24 hours, check your answers and choose Confirm. Nobody reviews the request before that. If the link runs out, you get a new one, up to three times. If you use none of them, the request closes a week after the last one runs out, and you can apply again.',
+      'Use the same address for every step. If you write from another one, Intent may ask you to confirm both, with a link to each.',
+      'You apply as an individual, even if you want to bring in a firm. The <a href="/alliance/">firm page</a> says what your firm signs after that.',
     ],
   },
   {
     title: 'Review',
     paragraphs: [
-      'Every request is reviewed, with an automated first pass and the founder’s decision on anything that is not routine. We may send up to three short clarifying questions; if you do not reply, we send one reminder after five business days and keep the request on file after ten more.',
-      'If your request advances, the next email is the NDA. Requests we do not advance are kept for twelve months and then deleted.',
+      'The review looks for three things: one concrete example of your work, what you did in it yourself, and what you want to learn or build. An automated review can move a clear, routine request straight to the NDA, at first or after you answer our questions. A person decides every other request, and every decline.',
+      'If something is missing, Intent may email you up to three short questions at a time. Answer by replying. If you do not, you get one reminder after five business days. After ten more business days, Intent sends a note and sets the request aside. Your reply opens it again. Sending the form again does not. If nothing comes for 30 days after that note, the request is closed, and you can apply again.',
+      'If your request moves forward, the next email is the Mutual NDA. If Intent declines it, you normally get a short email. You can reply to it, but sending the form again does not start a new review. The review has no fixed time, and some requests wait for a decision without an email. To ask where yours stands, or to ask for a person to review it, write to agreements@intentsolutions.io.',
+      'Intent keeps the record of a closed request for twelve months, or for 90 days if you never confirmed your address. A signed agreement is kept longer.',
     ],
   },
   {
-    title: 'Sign the mutual NDA',
+    title: 'Sign the Mutual NDA',
     paragraphs: [
-      'The NDA arrives by email as an e-signature link. Sign it online; our countersignature is automatic and usually lands within minutes. A reminder goes out after five business days if it is still unsigned. There is no deadline.',
+      'The Mutual NDA (version 2.0) is the first of two agreements. You sign it online, from a link in an email, for yourself and not for a company. It asks for your legal name and address. If a box does not fit you, reply and ask before you sign.',
+      'It protects private information on both sides, and it commits nobody to go further. You may show it to a lawyer or another adviser who must keep it confidential. Apart from that, neither side may tell others about the talks or the agreement without the other’s written consent, unless the law requires it.',
+      'Intent then signs too, usually within minutes.',
+      'If you have not signed after five business days, you get the link once more. After ten more business days, Intent sends a note and sets the request aside. Sign or reply later, and it opens again. If the link no longer works, reply to the email.',
     ],
   },
   {
     title: 'Sign the User Agreement',
     paragraphs: [
-      'The User Agreement covers your company mailbox and your use of Anthropic’s Partner Academy under our standing. It asks for your legal name and address. Sign it the same way; countersignature is automatic.',
+      'The User Agreement (version 2.4) comes once both sides have signed the NDA. You sign it for yourself too. It sets the rules for your mailbox and for Anthropic’s Partner Academy (courses and exam registration). It asks for your legal name, country, state or province, mailing address and phone number.',
+      'You must tell Intent some things before you get access: any conviction, open investigation or official action for bribery, corruption, fraud or money laundering, and any sanctions or export restriction. Also any government role, ownership interest, close family link or other conflict that matters for taking part. If one of these applies to you, write to notices@intentsolutions.io and wait for an answer before you sign, because your mailbox is created soon after. If none applies, send nothing.',
+      'Know two things before you sign. First, you promise to follow the parts of Anthropic’s partner agreement and public policies that apply to an individual. The partner agreement is attached inside the User Agreement PDF. The signing page does not show attachments. Choose Download PDF there, under Actions, and open the file in a PDF reader.',
+      'Second, if someone outside makes a claim against Intent because of how you took part or used the account, you must pay its reasonable legal costs and any judgment or agreed settlement, with no upper limit. The User Agreement guide lists the exceptions.',
+      'Intent then signs too, and the same reminders apply.',
+      '<a class="follow-link" href="https://learn.intentsolutions.io/agreements/">Both agreements in plain English</a>',
     ],
   },
   {
     title: 'Your mailbox and welcome',
     paragraphs: [
-      'Once both documents are complete we create your company mailbox, the only account we issue, and send the welcome email: how to sign in, how to register for the exam, the invitation to the private Discord, and a link to book a conversation with the founder if you want one.',
+      'When both agreements are complete, Intent creates your company mailbox, the only account it issues. The welcome email goes to the address you applied with. It has your new address and a link.',
+      'The link works once, for 24 hours, and shows your password one time. Copy it, sign in and change it. If the link runs out before you open it, you get a new one, up to three in all. If anything else goes wrong, reply to the email. If you lose your login, or think someone else has it, also write to security@intentsolutions.io at once, within 24 hours at the latest.',
     ],
   },
 ];
 
 const boundaries = [
-  ['Selective.', 'Reviewed on the quality of your work, not on a payment.'],
+  ['Selective.', 'The review looks at your work and your goals, not at a payment.'],
   ['Free to apply and free to join.', 'No fee at any step except the exam fee you pay to the testing provider.'],
-  ['Not a job, and no guaranteed work.', 'Joining does not promise projects. Project work, when it exists, is agreed in writing each time.'],
+  ['For you, not your company.', 'You join as a person. Your company or employer does not become a member and may not say that it is. To bring your company in too, write to partners@intentsolutions.io.'],
+  ['Not a job, and no guaranteed work.', 'Joining promises no projects. Paid work, if it is agreed later, needs a Master Services Agreement, and then a Statement of Work for each project.'],
   ['Not a certification sale.', 'Intent Solutions does not sell partner-program membership, exam access or guaranteed certification.'],
-  ['Your choice to stay.', 'Leave any time; your mailbox is closed and your data handled under our <a href="/data-retention/">data-retention notice</a>.'],
+  ['Your choice to stay.', 'Leave any time: write to notices@intentsolutions.io and stop using the account. Intent can also end your access at any time, with or without a reason. Your mailbox is then closed. Your duties on confidentiality, records and outside claims continue. The Data Retention Policy, linked below, says what is kept.'],
+  ['A summary.', 'This page is not legal advice. The signed agreements govern.'],
 ];
 ---
 
 <ExplainerLayout
   title="How Joining Works | Intent Solutions"
-  description="How engineers join the Intent Solutions practitioner community: free to apply, reviewed, a mutual NDA and User Agreement, a company mailbox, and the Claude Certified Architect (CCA): Foundations exam path."
-  heading="How joining works"
-  standfirst="Intent Solutions runs a selective practitioner community for engineers who want to deliver dependable AI work and, if they choose, earn Claude Certified Architect (CCA): Foundations. Applying is free. This page is the whole process, in order, with what to expect at each step."
-  status="Current process as of November 7, 2026"
+  description="How engineers join the Intent Solutions practitioner community: free to apply, reviewed, a Mutual NDA and User Agreement, a company mailbox, and the path to the Claude certification exams (Associate, Developer and Architect)."
+  heading="How joining works for individual engineers"
+  standfirst="Intent Solutions runs a selective practitioner community for engineers who want to deliver dependable AI work and, if they choose, take the Claude certification exams (Associate, Developer and Architect). This page is the whole process, in order, with what to expect at each step."
+  status="Current process as of December 24, 2026"
 >
   <section class="section" aria-labelledby="short-title" {...region('section')}>
     <div class="wrap section-layout">
       <div class="section-head">
         <h2 id="short-title">In one paragraph</h2>
-        <p>The same summary appears wherever we describe joining.</p>
       </div>
       <div class="summary">
-        <p>Applying is free. Requests are reviewed. Accepted members sign a mutual NDA and a User Agreement, receive a company mailbox, and use it to register for Claude Certified Architect (CCA): Foundations. The exam fee is paid by the member. Joining creates no employment relationship and guarantees no work, no certification and no partner-program standing.</p>
+        <p>Applying is free. Requests are reviewed. Accepted members sign a Mutual NDA and a User Agreement, receive a company mailbox, and can use it to register for the Claude certification exams (Associate, Developer and Architect). Members pay any exam fee. Joining is not a job. It promises no work and no certification, and it does not make you an Anthropic partner.</p>
       </div>
     </div>
   </section>
@@ -74,7 +89,7 @@ const boundaries = [
     <div class="wrap section-layout">
       <div class="section-head">
         <h2 id="steps-title">The five steps</h2>
-        <p>In order, with the reminders and waits that apply.</p>
+        <p>In order, with the reminders and waits that apply. Business days are Monday to Friday.</p>
       </div>
       <ol class="ledger steps">
         {steps.map((step, i) => (
@@ -97,8 +112,8 @@ const boundaries = [
       </div>
       <div class="ledger">
         <article>
-          <p>Register on Anthropic’s Partner Academy with your company mailbox (personal addresses are not accepted by the program), book the exam with Pearson VUE and pay the exam fee yourself, and claim the badge on Credly when you pass. Our <a href="https://learn.intentsolutions.io/start">start page</a> lists the official Anthropic links.</p>
-          <p>Nobody is pressed for progress or a date; reply and sit the exam whenever it suits you.</p>
+          <p>The Claude certification exams are Associate, Developer and Architect. Register on Anthropic’s Partner Academy with your company mailbox (the program does not accept personal addresses). Book an exam with Pearson VUE, pay its fee yourself, and claim the badge on Credly when you pass. The mailbox alone does not make you eligible: Anthropic’s rules decide that, and they also limit the countries you can take part from. Pearson can’t take payment from some countries either. The <a href="https://learn.intentsolutions.io/start">start page</a> says more about both, and lists the official Anthropic links.</p>
+          <p>Intent sets no deadline, but the exam provider may have its own timing rules. Take an exam when you are ready, or not at all.</p>
         </article>
       </div>
     </div>
@@ -118,11 +133,11 @@ const boundaries = [
   <section class="section" aria-labelledby="standing-title" {...region('section')}>
     <div class="wrap section-layout">
       <div class="section-head">
-        <h2 id="standing-title">Where we stand</h2>
+        <h2 id="standing-title">Where Intent stands</h2>
       </div>
       <div class="ledger">
         <article>
-          <p>Intent Solutions is a Select Services Partner in the Claude Partner Network. That standing is ours; members use the Partner Academy under it and are described accurately, never as partners themselves.</p>
+          <p>Intent Solutions is a Select Services Partner in the Claude Partner Network. That standing is Intent’s alone. Members use the Partner Academy under it. Joining does not make you an Anthropic partner or an Intent employee, so do not call yourself one. You may share a certification you earn, as Anthropic’s rules allow, and name Intent Solutions when you do, in a post or on your CV. Describe the connection accurately. For any other announcement that you take part through Intent, get its written approval first. Sometimes Anthropic must agree too.</p>
         </article>
       </div>
     </div>
@@ -134,16 +149,16 @@ const boundaries = [
       <div class="doors-grid">
         <div class="door">
           <h3>Engineers</h3>
-          <p>Apply on the practitioner site. It is free.</p>
+          <p>Apply on the Learn site with a short form, in your own name.</p>
           <a class="button primary" href={requestAccess}>Request access</a>
         </div>
         <div class="door">
           <h3>Firms</h3>
-          <p>A company that wants to deliver work with us starts at the firm page.</p>
+          <p>Bringing in a company? You still apply here first, in your own name. The firm page says what your company signs after that.</p>
           <a class="button secondary" href="/alliance/">Read the firm page</a>
         </div>
       </div>
-      <p class="related">How we handle application information: <a href="/privacy/">Privacy Policy</a> and <a href="/data-retention/">Data Retention Policy</a>.</p>
+      <p class="related">How Intent handles application information: <a href="/privacy/">Privacy Policy</a> and <a href="/data-retention/">Data Retention Policy</a>.</p>
     </div>
   </section>
 </ExplainerLayout>

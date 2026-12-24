@@ -2080,7 +2080,7 @@
     },
     {
       "id": "people/review",
-      "label": "Human review",
+      "label": "Review",
       "role": "external",
       "semanticRole": "A bounded decision",
       "color": "cyan",
@@ -5267,7 +5267,7 @@
       "diagram": {
         "width": 1320,
         "height": 760,
-        "description": "Current practice entry requires human review and verified agreements. The reviewer may request clarification, pause or decline. Proposed customer-work qualification checks role evidence and current fit separately; insufficient evidence returns for reassessment, while unavailable capacity pauses assignment. Practice access never grants customer-delivery authority.",
+        "description": "Current practice entry requires a review and verified agreements. A clear, routine request can move on after an automated review, and a person decides every other request and every decline. The review may also ask for clarification or pause. Proposed customer-work qualification checks role evidence and current fit separately; insufficient evidence returns for reassessment, while unavailable capacity pauses assignment. Practice access never grants customer-delivery authority.",
         "regions": [
           {
             "x": 20,
@@ -5314,15 +5314,15 @@
             "y": 65,
             "w": 250,
             "h": 180,
-            "title": "Human review",
+            "title": "Review",
             "eyebrow": "A bounded decision",
             "body": "Resolve material gaps and decide whether to continue the introduction.",
             "items": [
               {
-                "label": "AI can organize evidence"
+                "label": "Routine requests can pass"
               },
               {
-                "label": "A person retains the decision"
+                "label": "A person decides the rest"
               }
             ],
             "color": "cyan",
@@ -5595,7 +5595,7 @@
             "x": 40,
             "y": 290,
             "w": 280,
-            "text": "A human decision determines progression. A persuasive application does not bypass review."
+            "text": "Routine requests can pass an automated review. A person decides the rest, including every decline."
           },
           {
             "x": 675,
@@ -5623,7 +5623,7 @@
         },
         {
           "title": "What is real today",
-          "body": "Practice intake, human review and agreement-based onboarding exist. That operating capability is distinct from a fully calibrated international delivery network.",
+          "body": "Practice intake, review and agreement-based onboarding exist. That operating capability is distinct from a fully calibrated international delivery network.",
           "items": [
             "Current onboarding does not measure the entire community’s delivery capacity.",
             "A membership count is not an available engineering roster.",
@@ -5911,7 +5911,7 @@
         },
         {
           "title": "Who holds the customer contract",
-          "body": "By default, Intent holds the customer contract and engages the firm under a services agreement. Where both agree, the firm holds the contract and Intent supports or refers. The firm that introduced a customer stays its originator.",
+          "body": "By default, Intent holds the customer contract and engages the firm under a services agreement. Where both agree, the firm holds the contract and Intent supports or refers. A firm that introduces a customer is recorded as the originator of that opportunity.",
           "items": [
             "The Alliance Agreement sets this default.",
             "Each engagement still records who contracts, who delivers and who answers for the outcome."

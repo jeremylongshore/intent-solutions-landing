@@ -3,7 +3,7 @@ export const disclaimer = 'Illustrative examples only. These are possible commer
 // One statement of who holds the customer contract, reused by economics chapters 3, 5 and 6
 // and atlas chapter 07 so the public copy cannot drift. It tracks the Alliance Agreement
 // (final per the owner, 2026-12-16).
-export const contractRoute = 'By default, Intent holds the customer contract and engages the firm under a services agreement. Where both agree, the firm holds the contract and Intent supports or refers. The firm that introduced a customer stays its originator.';
+export const contractRoute = 'By default, Intent holds the customer contract and engages the firm under a services agreement. Where both agree, the firm holds the contract and Intent supports or refers. A firm that introduces a customer is recorded as the originator of that opportunity.';
 export const contractRouteStatus = 'The Alliance Agreement sets this default.';
 export const chapters = [
  {id:'network-economy',title:'The proposed network economy',question:'How can independent businesses create and earn together without giving up their independence?',summary:'See the institution: participation, delegated authority, shared assets, project teams, earning rights and exit.',cases:[]},
@@ -35,7 +35,7 @@ export function projectCash({delay=0,missFinal=false}={}) {
  return {points,ledger,minimum:Math.min(0,...points.map(p=>p.balance)),final:balance,costs:costs.reduce((s,x)=>s+x.amount,0),collected:receipts.reduce((s,x)=>s+x.amount,0)};
 }
 export const relationshipRoutes = [
- ['Existing customer','An independent already holds the relationship.','The independent stays the originator. By default Intent holds the customer contract; where both agree, the independent keeps it and buys a bounded specialist package from Intent.','Under the default, Intent pays the independent for its agreed scope. Where the independent keeps the contract, it earns on its own engagement and Intent earns on the purchased scope.'],
+ ['Existing customer','An independent already holds the relationship.','The independent is recorded as the originator of that opportunity. By default Intent holds the customer contract; where both agree, the independent keeps it and buys a bounded specialist package from Intent.','Under the default, Intent pays the independent for its agreed scope. Where the independent keeps the contract, it earns on its own engagement and Intent earns on the purchased scope.'],
  ['Rekindled contact','A previous contact has a new problem or sponsor.','Record who reopened access, developed the need and is doing current work.','Negotiate current contributions; a historical contact does not create a perpetual account fee.'],
  ['New relationship','Someone introduces a buyer or develops a new account.','Separate introduction, discovery, domain expertise, proposal and negotiation.','A fixed referral fee, funded presales or a bounded success term could each fit different work.'],
  ['Two overlapping relationships','Several people know the same customer.','Resolve consent, roles and attribution before proposing obligations.','Pay distinct approved contributions from one affordable budget; do not stack duplicate commissions.'],

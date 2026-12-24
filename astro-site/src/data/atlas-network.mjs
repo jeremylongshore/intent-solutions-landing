@@ -10,14 +10,14 @@ export const networkPages = [
     status: 'mixed',
     diagram: {
       width: 1320, height: 760,
-      description: 'Current practice entry requires human review and verified agreements. The reviewer may request clarification, pause or decline. Proposed customer-work qualification checks role evidence and current fit separately; insufficient evidence returns for reassessment, while unavailable capacity pauses assignment. Practice access never grants customer-delivery authority.',
+      description: 'Current practice entry requires a review and verified agreements. A clear, routine request can move on after an automated review, and a person decides every other request and every decline. The review may also ask for clarification or pause. Proposed customer-work qualification checks role evidence and current fit separately; insufficient evidence returns for reassessment, while unavailable capacity pauses assignment. Practice access never grants customer-delivery authority.',
       regions: [
         { x: 20, y: 18, w: 1280, h: 360, label: '01 / PRACTICE ENTRY · CURRENT ONBOARDING CAPABILITY', color: 'cyan' },
         { x: 20, y: 400, w: 1280, h: 350, label: '02 / CUSTOMER RESPONSIBILITY · PROPOSED QUALIFICATION AND AUTHORIZATION', color: 'amber' },
       ],
       nodes: [
         { id: 'request', x: 40, y: 65, w: 250, h: 180, title: 'Request access', eyebrow: 'An introduction', body: 'Share relevant work, your contribution and why the practice fits.', items: [{ label: 'Public or sanitized private work' }, { label: 'Purpose and permission to continue' }], color: 'cyan', status: 'existing', href: 'https://learn.intentsolutions.io/request-access' },
-        { id: 'review', x: 365, y: 65, w: 250, h: 180, title: 'Human review', eyebrow: 'A bounded decision', body: 'Resolve material gaps and decide whether to continue the introduction.', items: [{ label: 'AI can organize evidence' }, { label: 'A person retains the decision' }], color: 'cyan', status: 'existing' },
+        { id: 'review', x: 365, y: 65, w: 250, h: 180, title: 'Review', eyebrow: 'A bounded decision', body: 'Resolve material gaps and decide whether to continue the introduction.', items: [{ label: 'Routine requests can pass' }, { label: 'A person decides the rest' }], color: 'cyan', status: 'existing' },
         { id: 'agreements', x: 690, y: 65, w: 250, h: 180, title: 'Onboarding agreements', eyebrow: 'Documented relationship', body: 'Complete the applicable NDA and User Agreement before access release.', items: [{ label: 'Verify actual completion' }, { label: 'Retain the agreement evidence' }], color: 'green', shape: 'artifact', status: 'existing' },
         { id: 'practice', x: 1015, y: 65, w: 265, h: 180, title: 'Join the practice', eyebrow: 'Access and welcome', body: 'Receive the welcome, resources and approved account access.', items: [{ label: 'Shared method and peers' }, { label: 'Optional vendor proof paths' }], color: 'purple', status: 'existing', href: 'https://learn.intentsolutions.io/' },
         { id: 'review-alternative', x: 365, y: 268, w: 250, h: 107, title: 'Clarify, pause or decline', eyebrow: '', body: 'A request can stop here. New evidence can be reviewed.', items: [], color: 'slate' },
@@ -44,14 +44,14 @@ export const networkPages = [
         { from: 'capacity', to: 'no-fit', path: 'M790 620 V642', kind: 'flow' },
       ],
       notes: [
-        { x: 40, y: 290, w: 280, text: 'A human decision determines progression. A persuasive application does not bypass review.' },
+        { x: 40, y: 290, w: 280, text: 'Routine requests can pass an automated review. A person decides the rest, including every decline.' },
         { x: 675, y: 290, w: 595, text: 'Practice access supports learning and relationships. It does not promise work or authorize representation of Intent Solutions.' },
         { x: 985, y: 655, w: 280, text: 'Delivery evidence informs future assessments. Recheck capacity for every engagement.' },
       ],
     },
     panels: [
       { title: 'Many ways to contribute', body: 'Engineers, architects, commercial originators, domain experts and independent firms can contribute different kinds of value. A code-only admission test would miss much of that value.', items: ['Assess the contribution relevant to the role.', 'Allow private-work descriptions when public artifacts are unavailable.', 'Treat credentials as optional evidence within a wider record.'] },
-      { title: 'What is real today', body: 'Practice intake, human review and agreement-based onboarding exist. That operating capability is distinct from a fully calibrated international delivery network.', items: ['Current onboarding does not measure the entire community’s delivery capacity.', 'A membership count is not an available engineering roster.', 'Further assessment, commercial readiness and project authorization remain separate.'] },
+      { title: 'What is real today', body: 'Practice intake, review and agreement-based onboarding exist. That operating capability is distinct from a fully calibrated international delivery network.', items: ['Current onboarding does not measure the entire community’s delivery capacity.', 'A membership count is not an available engineering roster.', 'Further assessment, commercial readiness and project authorization remain separate.'] },
       { title: 'What the stronger gate must establish', body: 'Before assigning customer responsibility, the proposed model needs evidence for the work, the capacity and the agreement. The acceptance standard follows the responsibility.', items: ['Comparable work reviewed against role-specific criteria.', 'A current commitment for a bounded engagement.', 'An accountable lead, signed scope and a defined escalation path.'] },
     ],
     door: { kicker: 'FOR ENGINEERS', title: 'How joining works', body: 'The whole process in order, with what to expect at each step: request access, review, the mutual NDA, the User Agreement, your company mailbox and the exam path. Applying is free.', href: '/how-it-works/', label: 'Engineers: how joining works' },
@@ -62,7 +62,7 @@ export const networkPages = [
     ],
     mermaid: `flowchart LR
       subgraph Entry[Current practice entry]
-        A[Request access] --> B[Human review]
+        A[Request access] --> B[Review]
         B -->|Approve| C[Onboarding agreements]
         B --> X[Clarify pause or decline]
         X -.->|New evidence| B

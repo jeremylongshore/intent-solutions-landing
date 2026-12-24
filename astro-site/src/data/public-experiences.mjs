@@ -83,10 +83,10 @@ export const experiences = [
   {
     "id": "learn",
     "name": "Learn & practice",
-    "description": "Explore practitioner education, peer review and three practice tracks for people building AI systems. Access requires an application.",
+    "description": "The way in for engineers and independent firms: two doors, each agreement in plain English, and official links for the Claude certification exams (Associate, Developer and Architect). An engineer joins with a request, a review and two agreements.",
     "audience": "AI practitioners and teams",
     "category": "learn",
-    "status": "Application required",
+    "status": "Reference",
     "href": "https://learn.intentsolutions.io/",
     "action": "Explore the practice",
     "tags": [
@@ -100,12 +100,12 @@ export const experiences = [
     ],
     "links": [
       {
-        "label": "View practice tracks",
-        "href": "https://learn.intentsolutions.io/course/explore"
-      },
-      {
         "label": "Certification study links",
         "href": "https://learn.intentsolutions.io/start"
+      },
+      {
+        "label": "Read the agreement guides",
+        "href": "https://learn.intentsolutions.io/agreements/"
       },
       {
         "label": "Request access",
@@ -116,8 +116,8 @@ export const experiences = [
         "href": "https://demos.intentsolutions.io/platform-review/"
       }
     ],
-    "verifiedAt": "2026-10-16",
-    "source": "now-lms/intent_learn; public overview and tracks"
+    "verifiedAt": "2026-12-24",
+    "source": "Learn front door and agreement guides"
   },
   {
     "id": "blue-gold-blue",
