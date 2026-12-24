@@ -1,8 +1,9 @@
 ---
 // Firms door from the home page: a plain summary of what a firm signs. It covers the Mutual NDA 2.0,
 // the Alliance Agreement 5 and the Master Services Agreement 6, and the User Agreement 2.4 for the
-// firm's people. Order (owner, 2026-12-24): the firm's contact first signs the Mutual NDA and the User
-// Agreement as an individual; only then does Intent send the two agreements that the firm signs.
+// firm's people. Order (owner, 2026-12-24): the firm's contact first requests access and signs the Mutual
+// NDA and the User Agreement as an individual; only then does Intent send the two agreements that the firm
+// signs. The firm's other people take the same steps: onboarding issues no User Agreement before an NDA.
 // The signed agreements govern. The comment above each question names the clauses it
 // summarizes: when an agreement changes, check those answers and the guides at
 // learn.intentsolutions.io/agreements/, which say the same things in more detail.
@@ -16,7 +17,7 @@ const mailbox = 'partners@intentsolutions.io';
 const documents = [
   ['Mutual NDA, then User Agreement', 'signed by you personally, as an individual. Intent sends the agreements for your firm only after that.'],
   ['Alliance Agreement and Master Services Agreement', 'signed together and electronically, by your firm, in its own name. The first covers the membership: customers, referral fees, names, and the programs of technology providers such as Anthropic. The second covers any work you do for Intent.'],
-  ['User Agreement for your people', 'signed personally by each other person you name, before they get an Intent email account.'],
+  ['Mutual NDA, then User Agreement, for your people', 'signed personally by each other person you name, before they get an Intent email account. Each of them first requests access in their own name.'],
   ['Opportunity record', 'for each opportunity you share: who brought the customer, who signs with them, who does what, and any referral fee. It counts only when a named person on each side signs it or confirms it by email.'],
   ['Statement of Work', 'for each job you do for Intent: the work, the dates and your pay. No work starts before both sides sign it.'],
 ];
@@ -41,10 +42,10 @@ const questions = [
     answer: ['It is not exclusive, but it has limits. You keep your own customers, set your own prices, work with anyone and can decline any opportunity. Two limits are explained below: on customers that Intent brings, and on names and badges. Neither side may approach the other’s project people to hire them until 12 months after the Master Services Agreement ends. Subcontractors, and AI tools for confidential information, need Intent’s written approval.'],
   },
   {
-    // Alliance 5.4, 6.4(a); MSA 3.3
+    // Alliance 5.4, 6.1, 6.4(a); MSA 3.3, 10.1
     id: 'own-customer',
     question: 'If we bring our own customer, do we keep them, and who signs with them?',
-    answer: ['You keep them. But for the opportunity you share, Intent signs with them and invoices them, unless the opportunity record says that your firm does. Settle that before you accept the record. While a Statement of Work for them is active, you may not ask them to take that work away from Intent. You also may not negotiate its scope or price, unless the Statement of Work allows it.'],
+    answer: ['You keep them if the accepted opportunity record says that your firm brought them. Without that record, the limit in answer 6 can reach them too. For the opportunity you share, Intent signs with them and invoices them, unless the record says that your firm does. Settle both points before you accept the record. While a Statement of Work for them is active, you may not ask them to take that work away from Intent. You also may not negotiate its scope or price, unless the Statement of Work allows it.'],
   },
   {
     // Alliance 5.3, 6.1, 6.2, 6.3, 6.7
@@ -53,10 +54,10 @@ const questions = [
     answer: ['Not for the recorded opportunity, or work much like it, while it is protected. That is normally six months, or until 12 months after the last work if a contract is signed. Intent may still act if it was already pursuing that work, or if the customer asks first. If it does the job without you, any fee in the opportunity record normally stays payable, unless you declined, could not do your part or seriously failed.'],
   },
   {
-    // MSA 10.1; Alliance 6.2, 6.4(b)
+    // MSA 2.7, 10.1; Alliance 6.1, 6.2, 6.4(b)
     id: 'intent-customer',
     question: 'What if Intent brings the customer?',
-    answer: ['Once you do project work for them, you may not seek or accept similar work from them, except through Intent or with its written consent. This lasts while the Master Services Agreement runs and for 12 months after your last Statement of Work ends, even if you knew them before. Without project work, the only limit is this: you may not seek the recorded opportunity, or work much like it, while it is protected.'],
+    answer: ['Once you do project work for them, you may not seek or accept similar work from them, except through Intent or with its written consent. This lasts while the Master Services Agreement runs and for 12 months after your last Statement of Work ends, even if you knew them before. With an accepted opportunity record and no project work, the only limit is this: you may not seek the recorded opportunity, or work much like it, while it is protected. Without a record, the wider limit starts when Intent introduces you.'],
   },
   {
     // Alliance 5.4, 7.1; MSA 5.1, 5.3, 5.4
@@ -80,13 +81,13 @@ const questions = [
     // MSA 4.6, 9.5, 12.1; Alliance 4.3, 11.5
     id: 'liability',
     question: 'What are we liable for?',
-    answer: ['On projects, if someone outside makes a claim because of your work or your people, you pay the legal defense of Intent and the customer, and what the claim costs them. That covers infringement (using someone’s protected work without permission), leaked data, injury or damage, a broken law or customer rule, and your people’s pay. The customer can enforce some rules against you directly. As a member, you do the same for Intent over wrong information, missing permissions, promises made in its name without approval, and misuse of its accounts.'],
+    answer: ['On projects, if your work or your people cause an outside claim, you pay the legal defense of Intent and the customer, and what the claim costs them. That includes infringement (using someone’s protected work without permission), a broken confidentiality, data or customer rule, a broken law, injury or damage, gross negligence (extreme carelessness), deliberate wrongdoing, and your people’s pay. The customer can enforce some rules against you directly. As a member, you do the same for Intent over wrong information, missing permissions, unapproved promises in its name, and misuse of its accounts.'],
   },
   {
-    // MSA 12.2, 13.1 to 13.5; Alliance 11.1 to 11.6
+    // MSA 12.2, 13.1 to 13.5; Alliance 11.1 to 11.6; Mutual NDA 8; User Agreement 11, 12
     id: 'caps',
     question: 'Is there a limit, and what does Intent cover?',
-    answer: ['Ordinary claims are limited for both sides, and so are claims about confidentiality, data and membership. The agreements state the amounts, and normally exclude lost profits. Undisputed fees, infringement, most other outside claims from projects, fraud, gross negligence (extreme carelessness) and deliberate wrongdoing have no limit. On projects, Intent covers you against outside claims that come from its gross negligence, its deliberate wrongdoing, or its material infringing someone’s rights. For membership, it makes no matching promise.'],
+    answer: ['The Mutual NDA and the User Agreement that you sign yourself set no limit on what you could have to pay. Your firm’s two agreements limit ordinary claims for both sides, and claims about confidentiality, data and membership. They state the amounts, and normally exclude lost profits. Undisputed fees, infringement, most other outside claims from projects, fraud, gross negligence and deliberate wrongdoing have no limit. On projects, Intent covers you against outside claims that come from its gross negligence, its deliberate wrongdoing, or its material infringing someone’s rights. For membership, it makes no matching promise.'],
   },
   {
     // Alliance 8.2, 8.3; User Agreement 5
@@ -98,13 +99,19 @@ const questions = [
     // User Agreement 6, 7, 11, 12, Schedule A
     id: 'people-promises',
     question: 'What do our people take on when they sign the User Agreement?',
-    answer: ['Personal promises. If someone outside makes a claim because of how they took part or used the account, they must pay Intent’s legal defense and what the claim costs it, with no upper limit. They keep confidential information private, even after they leave. They follow the parts of Anthropic’s partner agreement (attached inside the User Agreement PDF) and public policies that apply to an individual. The signing page does not show attachments, so download the PDF there and open it in a PDF reader. They need Intent’s written approval before they announce that they take part.'],
+    answer: ['Personal promises. If how they took part or used the account leads to an outside claim, they must pay Intent’s legal defense and what the claim costs it, with no upper limit. They keep confidential information private, even after they leave. They follow the parts of Anthropic’s partner agreement and public policies that apply to an individual. The partner agreement is attached inside the User Agreement PDF: download it on the signing page and open it in a PDF reader. Apart from sharing a certification, they need Intent’s written approval before they announce that they take part.'],
   },
   {
-    // Alliance 10.1, 10.3(a) to (c), (e), (f); MSA 7.1, 7.3, 7.5, 8.3
+    // Alliance 10.1, 10.3(a) to (c), (e), (f), 13.5; MSA 7.1, 7.3, 7.5, 8.3, 16.4
     id: 'confidential',
     question: 'What must we keep confidential?',
-    answer: ['What Intent shares with you, and anything about its customers that is not public. Use it only for the membership or the job. Share it only with people who need it and are bound to keep it confidential. You are responsible for what they do. If someone gets access who should not, or something is lost, tell Intent in writing within 24 hours. On projects, do that even if you only suspect it. When Intent asks, or when the work or the membership ends, return or destroy it.'],
+    answer: ['What Intent shares with you, and anything about its customers that is not public. Use it only for the membership or the job. Share it only with people who need it and must keep it confidential. You are responsible for what they do. If the wrong person gets access, or something is lost, tell Intent in writing within 24 hours, at the address in your agreement or Statement of Work. On projects, do that even if you only suspect it. When Intent asks, or when the work or the membership ends, return or destroy it.'],
+  },
+  {
+    // Alliance 10.5; MSA 7.6; Mutual NDA 6(b), (c); User Agreement 6
+    id: 'how-long',
+    question: 'How long must we keep information confidential?',
+    answer: ['Under the Alliance Agreement, until three years after it ends. Under the Master Services Agreement, until five years after it ends. Under the Mutual NDA that you sign yourself, three years more. For trade secrets and personal data, longer. Under the User Agreement, the duty has no end date.'],
   },
   {
     // Alliance 2.2, 8.6, 10.3
@@ -122,7 +129,7 @@ const questions = [
     // Alliance 1.3, 9.1, 9.2; MSA 6.6(a) to (c), 16.7
     id: 'claude-partner',
     question: 'Can we call ourselves a Claude partner or use the badge?',
-    answer: ['Not through Intent. Intent Solutions is a Select Services Partner in the Claude Partner Network, and that standing is Intent’s alone. You may say that you are a member of the Intent Solutions Alliance. A provider’s name, badge or tier needs Intent’s written approval. So do Intent’s logo and press releases, except where the Master Services Agreement allows them. Naming a shared customer in public needs written consent from Intent and the customer. Your people may share credentials they earned, as the provider’s rules allow.'],
+    answer: ['Not through Intent. Intent Solutions is a Select Services Partner in the Claude Partner Network, and that standing is Intent’s alone. You may say that you are a member of the Intent Solutions Alliance. A provider’s name, badge or tier needs Intent’s written approval. So do Intent’s logo and press releases, except where the Master Services Agreement allows them. Naming a shared customer in public needs written consent from Intent and the customer. Your people may share credentials they earned, as the provider’s rules allow, and name Intent when they do.'],
   },
   {
     // Alliance 8.1, 8.5, 9.2
@@ -131,10 +138,10 @@ const questions = [
     answer: ['Yes. Your firm may join any provider’s program in its own name. But if Intent lists that provider’s program for your firm, the approval rule above also covers a standing you earned yourself. Ask for that approval in writing before you sign.'],
   },
   {
-    // Alliance 13.1; MSA 16.1, 16.2; Mutual NDA 10
+    // Alliance 13.1; MSA 16.1, 16.2; Mutual NDA 10; User Agreement 13
     id: 'disputes',
     question: 'What happens if we disagree?',
-    answer: ['Senior people talk first. Then either side can ask for mediation: a neutral person helps both sides agree. If that fails, an arbitrator (a private judge) in Baldwin County, Alabama, decides under Delaware law. The decision is binding, and the loser pays the winner’s reasonable legal fees. Urgent orders, claims about confidentiality, data or infringement, and undisputed invoices more than 90 days late can go to court instead. The Mutual NDA that you sign yourself is different: Alabama law applies, and a case goes to the courts in Baldwin County, without a jury.'],
+    answer: ['Senior people talk first. Then either side can ask for mediation (a neutral person helps both agree). If that fails, an arbitrator (a private judge) in Baldwin County, Alabama, decides under Delaware law. The decision is binding, and the loser pays the winner’s reasonable legal fees. Urgent orders, claims about confidentiality, data or infringement, and undisputed invoices more than 90 days late can go to court instead. The two agreements you sign yourself are different: a court in Alabama decides, under Alabama law. For the Mutual NDA, that is in Baldwin County, without a jury.'],
   },
   {
     // Alliance 12.2 to 12.4, 13.5; MSA 15.2, 15.3, 16.4
@@ -146,13 +153,13 @@ const questions = [
     // MSA 15.2(b), (c), 15.3(a), 15.4, 15.5(a)
     id: 'project-end',
     question: 'Can a project end early?',
-    answer: ['Yes. Intent can end it for any reason with 15 days’ written notice, or at once if the customer ends or pauses its own contract. You can end it with the same notice if the Statement of Work allows it, or if Intent reasonably finds that it can still keep its promises to the customer. Either side can also end it over a serious breach not fixed within 10 business days. The Statement of work guide lists more cases. Intent pays for accepted work, approved expenses and a proportional share of a fixed fee.'],
+    answer: ['Yes. Intent can end it for any reason with 15 days’ written notice, or at once if the customer ends or pauses its own contract. You can end it with the same notice if the Statement of Work allows it, or if Intent reasonably finds that it can still keep its promises to the customer. Either side can also end it over a serious breach not fixed within 10 business days. The Statement of Work guide lists more cases. Intent pays for accepted work, approved expenses and a proportional share of a fixed fee.'],
   },
   {
-    // Alliance 9.4, 10.5, 12.5, 12.6; MSA 7.6, 10.1, 10.2, 15.2(d), 15.6; Mutual NDA 6(b), (c)
+    // Alliance 6.4(a), 9.4, 12.5, 12.6; MSA 10.1, 10.2, 15.2(d), 15.6
     id: 'after-leaving',
     question: 'What continues after we leave?',
-    answer: ['Signed projects, fees already earned, fees in accepted records until their end date, protection already running, and your promises to cover outside claims. Confidentiality lasts three years after the Mutual NDA and the Alliance Agreement, and five after the Master Services Agreement, longer for trade secrets and personal data. The limits on Intent’s customers and on hiring last until the Master Services Agreement and your last project have ended, and up to 12 months more. Both sides stop calling you a member within 10 days.'],
+    answer: ['Signed projects, fees already earned, fees in accepted records until their end date, protection already running, and your promises to cover outside claims. The limits on customers and on hiring last until the Master Services Agreement and your last project have ended, and up to 12 months more. Once the protection of a customer you brought has ended, the customer limit can reach that customer too. Confidentiality also continues: see answer 15. Both sides stop calling you a member within 10 days.'],
   },
 ];
 ---
@@ -169,8 +176,8 @@ const questions = [
         <h2 id="for-title">Who this page is for</h2>
       </div>
       <ul class="ledger">
-        <li><p><strong>A firm</strong>: an LLC, corporation or equivalent, a one-person company included. You join as an individual first. Then your firm signs in its own name. Read on.</p></li>
-        <li><p><strong>Joining without a firm?</strong> Then you sign only for yourself. Read <a href="/how-it-works/">how joining works</a> instead.</p></li>
+        <li><p><strong>A firm</strong>: an LLC, corporation or equivalent, a one-person company included. You join as an individual first: <a href="/how-it-works/">how joining works</a> explains those steps. Then your firm signs in its own name, and this page explains that part.</p></li>
+        <li><p><strong>Joining without a firm?</strong> Then you sign only for yourself, and <a href="/how-it-works/">how joining works</a> is the page for you.</p></li>
       </ul>
     </div>
   </section>
@@ -228,14 +235,14 @@ const questions = [
       <h2 id="next-title">Next step</h2>
       <div class="doors-grid">
         <div class="door">
-          <h3>Firms</h3>
-          <p>Email <span class="mailbox">{mailbox}</span> with your company name, what you do and the work you have in mind, and Intent sets up a short call. You sign the Mutual NDA and the User Agreement as an individual first. Then Intent sends the two agreements for your firm.</p>
-          <a class="button primary" href={`mailto:${mailbox}?subject=Firm%20inquiry`}>Email {mailbox}</a>
+          <h3>First, join yourself</h3>
+          <p>Everyone starts here, with or without a firm. Request access in your own name on the Learn site. After the review, you sign the Mutual NDA and the User Agreement.</p>
+          <a class="button primary" href="https://learn.intentsolutions.io/request-access">Request access</a>
         </div>
         <div class="door">
-          <h3>Individuals</h3>
-          <p>Everyone starts here, with or without a firm. Request access in your own name on the practitioner site.</p>
-          <a class="button secondary" href="https://learn.intentsolutions.io/request-access">Request access</a>
+          <h3>Then, bring in your firm</h3>
+          <p>Email <span class="mailbox">{mailbox}</span> with your company name and what you do, and Intent sends the two agreements for your firm. You can also write before you join, to ask for a short call.</p>
+          <a class="button secondary" href={`mailto:${mailbox}?subject=Firm%20inquiry`}>Email {mailbox}</a>
         </div>
       </div>
     </div>
