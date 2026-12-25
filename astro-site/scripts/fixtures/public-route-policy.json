@@ -108,11 +108,15 @@
       "classification": "reviewed public collection/detail or policy",
       "paths": [
         "/",
-        "/course/explore",
         "/request-access",
-        "/page/about-us",
         "/start",
-        "/page/privacy-policy"
+        "/agreements/",
+        "/agreements/alliance-agreement/",
+        "/agreements/msa/",
+        "/agreements/nda/",
+        "/agreements/opportunity-record/",
+        "/agreements/statement-of-work/",
+        "/agreements/user-agreement/"
       ]
     },
     "labs.intentsolutions.io": {
@@ -217,7 +221,10 @@
   },
   "exclusions": {
     "https://learn.intentsolutions.io/home": "Duplicate legacy Learn home; not advertised as a separate offering.",
-    "https://learn.intentsolutions.io/program/explore": "Archived empty program browser; current catalog is /course/explore.",
+    "https://learn.intentsolutions.io/course/explore": "Retired course catalog of the old platform; redirects to the Learn front page.",
+    "https://learn.intentsolutions.io/page/about-us": "Retired page of the old platform; redirects to the Learn front page.",
+    "https://learn.intentsolutions.io/page/privacy-policy": "Retired page of the old platform; answers 410. The company privacy policy is https://intentsolutions.io/privacy/.",
+    "https://learn.intentsolutions.io/program/explore": "Retired program browser of the old platform; redirects to the Learn front page.",
     "https://demos.intentsolutions.io/dental-billing-mcp-architecture.html": "Retired duplicate architecture artifact; canonical demo is /dentalmcp/.",
     "https://demos.intentsolutions.io/databricks-cost-leak-hunter/build/docs_shell.html": "Build template, not an approved public experience."
   },
