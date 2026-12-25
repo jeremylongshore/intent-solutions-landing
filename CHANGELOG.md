@@ -1,3 +1,14 @@
+# Release v4.32.2
+
+**Release Date**: 2026-12-25
+
+## Changes since v4.32.1
+
+- chore: release v4.32.2 [skip ci] (97aba20)
+- fix(routes): follow the Learn site after its old course pages were retired (#134) (ee4635b)
+
+---
+
 # Release v4.32.1
 
 **Release Date**: 2026-12-24
